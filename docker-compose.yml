@@ -1,0 +1,102 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: threadtrace-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-threadtrace}
+      POSTGRES_USER: ${POSTGRES_USER:-threadtrace}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-threadtrace_dev_pass}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-threadtrace} -d ${POSTGRES_DB:-threadtrace}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  redis:
+    image: redis:7-alpine
+    container_name: threadtrace-redis
+    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 192M
+
+  minio:
+    image: minio/minio:latest
+    container_name: threadtrace-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-threadtrace_minio}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-threadtrace_minio_pass}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: threadtrace-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-docker}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-threadtrace}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-threadtrace}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-threadtrace_dev_pass}
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      THREADTRACE_SECURITY_JWT_SECRET: ${JWT_SECRET:-dGhyZWFkdHJhY2UtZGV2LWp3dC1zZWNyZXQta2V5LW11c3QtYmUtMzItYnl0ZXMtbG9uZyE=}
+      THREADTRACE_SECURITY_JWT_ISSUER: ${JWT_ISSUER:-threadtrace}
+      THREADTRACE_STORAGE_MODE: minio
+      THREADTRACE_STORAGE_MINIO_ENDPOINT: http://minio:9000
+      THREADTRACE_STORAGE_MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-threadtrace_minio}
+      THREADTRACE_STORAGE_MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-threadtrace_minio_pass}
+      THREADTRACE_STORAGE_MINIO_BUCKET: ${MINIO_BUCKET:-threadtrace-evidence}
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health/readiness || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:
