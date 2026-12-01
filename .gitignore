@@ -1,0 +1,28 @@
+HELP.md
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### Environment & Local Storage (C2: Never commit secrets) ###
+.env
+.env.local
+storage/
+*.log
+
+### STS / IntelliJ / VS Code ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+.vscode/
+.DS_Store
+Thumbs.db
