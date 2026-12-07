@@ -8,7 +8,8 @@ import org.junit.jupiter.api.Test;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 
 /**
- * C6: Architecture rules as automated tests enforcing clean modular & layered boundaries.
+ * C6: Architecture rules as automated tests enforcing clean modular & layered boundaries
+ * and QA5 adaptability (lineage & mass balance remain isolated from passport & importer).
  */
 class ArchitectureRulesTest {
 
@@ -40,6 +41,25 @@ class ArchitectureRulesTest {
                 .that().resideInAPackage("..shared..")
                 .should().dependOnClassesThat().resideInAnyPackage(
                         "..party..", "..lineage..", "..compliance..", "..footprint..", "..passport..", "..importer..")
+                .allowEmptyShould(true)
+                .check(classes);
+    }
+
+    @Test
+    void partyModuleShouldStayIndependentOfDownstreamModules() {
+        noClasses()
+                .that().resideInAPackage("..party..")
+                .should().dependOnClassesThat().resideInAnyPackage(
+                        "..lineage..", "..compliance..", "..footprint..", "..passport..", "..importer..")
+                .allowEmptyShould(true)
+                .check(classes);
+    }
+
+    @Test
+    void lineageAndComplianceShouldNotDependOnPassportOrImporter() {
+        noClasses()
+                .that().resideInAnyPackage("..lineage..", "..compliance..")
+                .should().dependOnClassesThat().resideInAnyPackage("..passport..", "..importer..")
                 .allowEmptyShould(true)
                 .check(classes);
     }
