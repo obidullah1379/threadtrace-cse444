@@ -9,7 +9,9 @@ RUN ./mvnw package -DskipTests -B
 
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
-RUN addgroup -S threadtrace && adduser -S threadtrace -G threadtrace
+RUN addgroup -S threadtrace && adduser -S threadtrace -G threadtrace \
+    && mkdir -p /app/storage/evidence \
+    && chown -R threadtrace:threadtrace /app
 USER threadtrace:threadtrace
 COPY --from=builder /workspace/target/*.jar app.jar
 EXPOSE 8080
