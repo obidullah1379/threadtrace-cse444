@@ -12,4 +12,4 @@
 
 | # | Date | What Was Wrong / Incomplete | How It Was Found | How It Was Fixed |
 |---|---|---|---|---|
-| 1 | *(To be recorded as encountered during build, testing, and benchmarking)* | | | |
+| 1 | 2026-12-07 | Generated `.github/workflows/ci.yml` called `./mvnw test -B`, but `mvnw` was committed on Windows with file mode `100644` (non-executable on Linux), causing CI to fail in 6 seconds. | GitHub Actions email notification (`Run failed: ThreadTrace CI - main (48ac97b)`). | Ran `git update-index --chmod=+x mvnw`, added `chmod +x mvnw` in `ci.yml`, and pinned Testcontainers images to `postgres:17-alpine` & `redis:7-alpine`. |
