@@ -160,4 +160,4 @@ spring:
       on-profile: docker
 threadtrace:
   storage:
-    mode: minio
+    mode: ${THREADTRACE_STORAGE_MODE:local}
