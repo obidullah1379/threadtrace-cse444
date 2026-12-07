@@ -7,7 +7,7 @@ target/
 ### Environment & Local Storage (C2: Never commit secrets) ###
 .env
 .env.local
-storage/
+/storage/
 *.log
 
 ### STS / IntelliJ / VS Code ###
