@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="'Digital Product Passport — ' + ${passport.passportCode}">ThreadTrace Digital Product Passport</title>
+    <style>
+        :root { --bg: #f6f8f7; --card: #ffffff; --primary: #0f5132; --accent: #198754; --text: #1c2420; --muted: #5c6b63; --border: #dde5e0; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 16px; }
+        .wrap { max-width: 720px; margin: 0 auto; }
+        .hero { background: linear-gradient(135deg, var(--primary), #157347); color: #fff; border-radius: 14px; padding: 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+        .hero h1 { font-size: 1.35rem; margin-bottom: 4px; }
+        .meta { font-size: 0.85rem; opacity: 0.92; }
+        .qr { background: #fff; padding: 6px; border-radius: 10px; width: 108px; height: 108px; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 14px; }
+        .card h2 { font-size: 1rem; color: var(--primary); margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+        .kpi { background: var(--bg); border-radius: 8px; padding: 10px; text-align: center; }
+        .kpi strong { display: block; font-size: 1.15rem; color: var(--primary); }
+        .kpi span { font-size: 0.78rem; color: var(--muted); }
+        .badge { display: inline-block; background: #e8f5ee; color: var(--primary); border: 1px solid #b7dfc9; border-radius: 999px; padding: 3px 10px; font-size: 0.78rem; font-weight: 600; margin: 3px 4px 3px 0; }
+        .step { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed var(--border); font-size: 0.88rem; }
+        .step:last-child { border-bottom: none; }
+        .footer { text-align: center; font-size: 0.76rem; color: var(--muted); margin-top: 18px; }
+        a { color: var(--accent); }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="hero">
+        <div>
+            <div class="meta">EU TEXTILE DIGITAL PRODUCT PASSPORT · v<span th:text="${passport.version}">1</span></div>
+            <h1 th:text="${passport.styleCode} + ' — ' + ${passport.passportCode}">STYLE-01</h1>
+            <div class="meta">
+                Shipment: <span th:text="${passport.shipmentRef}">SHP-01</span> ·
+                Lot: <span th:text="${passport.lotCode}">LOT-01</span>
+            </div>
+            <div style="margin-top:8px;">
+                <span class="badge" th:if="${passport.integrityVerified}">&#10003; Hash-Chain Integrity Verified</span>
+                <span class="badge" th:if="${servedFromCache}">Served from Edge Cache</span>
+            </div>
+        </div>
+        <img class="qr" th:src="${qrUrl}" alt="Passport QR Code" loading="lazy"/>
+    </div>
+
+    <div class="card">
+        <h2>Fibre Composition &amp; Verified Sustainability Claims</h2>
+        <p th:text="${passport.fibreComposition}" style="font-weight:600; margin-bottom:8px;">Composition</p>
+        <div class="grid">
+            <div class="kpi"><strong th:text="${passport.verifiedOrganicPct} + '%'">0%</strong><span>Verified Organic</span></div>
+            <div class="kpi"><strong th:text="${passport.verifiedRecycledPct} + '%'">0%</strong><span>Verified Recycled</span></div>
+        </div>
+    </div>
+
+    <div class="card" th:if="${passport.footprint != null}">
+        <h2>Environmental Footprint (Per Piece)</h2>
+        <div class="grid">
+            <div class="kpi"><strong th:text="${passport.footprint.waterLitersPerPiece} + ' L'">0 L</strong><span>Water Usage</span></div>
+            <div class="kpi"><strong th:text="${passport.footprint.energyKwhPerPiece} + ' kWh'">0 kWh</strong><span>Energy Usage</span></div>
+            <div class="kpi"><strong th:text="${passport.footprint.co2eKgPerPiece} + ' kg'">0 kg</strong><span>CO2e Emissions</span></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Origin by Supply-Chain Step</h2>
+        <div class="step" th:each="s : ${passport.originSteps}">
+            <strong th:text="${s.step}">STEP</strong>
+            <span th:text="${s.facilityName} + ' (' + ${s.regionCity} + ', ' + ${s.country} + ')'">Facility</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Active Certifications</h2>
+        <div th:if="${#lists.isEmpty(passport.certifications)}" style="color:var(--muted); font-size:0.88rem;">
+            No active third-party certifications attached.
+        </div>
+        <div th:each="c : ${passport.certifications}">
+            <span class="badge" th:text="${c.certificateType} + ' · ' + ${c.claimType} + ' (valid until ' + ${c.validUntil} + ')'">CERT</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Care, Repair &amp; End-of-Life</h2>
+        <p style="font-size:0.88rem; margin-bottom:6px;"><strong>Care &amp; Repair:</strong> <span th:text="${passport.careAndRepair}">Care</span></p>
+        <p style="font-size:0.88rem;"><strong>End-of-Life:</strong> <span th:text="${passport.endOfLifeGuidance}">Recycle</span></p>
+    </div>
+
+    <div class="card" th:if="${passport.additionalAttributes != null and !passport.additionalAttributes.isEmpty()}">
+        <h2>Additional Passport Attributes</h2>
+        <div class="step" th:each="entry : ${passport.additionalAttributes}">
+            <strong th:text="${entry.key}">Key</strong>
+            <span th:text="${entry.value}">Value</span>
+        </div>
+    </div>
+
+    <div class="footer">
+        Powered by <strong>ThreadTrace</strong> (CSE 444) · Audience: PUBLIC · <a th:href="${jsonUrl}">Download JSON</a>
+    </div>
+</div>
+</body>
+</html>
