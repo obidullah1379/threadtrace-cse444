@@ -124,9 +124,17 @@ public class DemoDataSeeder implements CommandLineRunner {
                         LotUnit.KG, new BigDecimal("900"), new BigDecimal("60"), new BigDecimal("40"))),
                 null));
 
+        var washResult = lineageService.transformLots(new TransformLotsRequest(
+                "WASH", AuthController.BRAND_NORDIC_ID, factory.id(), sewLine.id(),
+                List.of(new ParentAllocation(sewResult.createdLots().get(0).id(), new BigDecimal("900"))),
+                List.of(new OutputLotSpec(
+                        "LOT-WASH-2026-251", "ST-2026-HOODIE", "ORGANIC_RECYCLED_FLEECE",
+                        LotUnit.KG, new BigDecimal("890"), new BigDecimal("60"), new BigDecimal("40"))),
+                null));
+
         var packResult = lineageService.transformLots(new TransformLotsRequest(
                 "PACK", AuthController.BRAND_NORDIC_ID, factory.id(), sewLine.id(),
-                List.of(new ParentAllocation(sewResult.createdLots().get(0).id(), new BigDecimal("900"))),
+                List.of(new ParentAllocation(washResult.createdLots().get(0).id(), new BigDecimal("890"))),
                 List.of(new OutputLotSpec(
                         "LOT-CTN-2026-301", "ST-2026-HOODIE", "FINISHED_HOODIE",
                         LotUnit.PIECES, new BigDecimal("2000"), new BigDecimal("60"), new BigDecimal("40"))),
