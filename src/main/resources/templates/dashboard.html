@@ -204,6 +204,19 @@
         .data-table th { background: var(--soft-plum); color: var(--plum); text-align: left; padding: 9px 10px; font-weight: 700; }
         .data-table td { padding: 8px 10px; border-top: 1px solid var(--border); color: var(--ink-2); }
 
+        /* Live SVG Analytics Charts */
+        .charts-grid { display: grid; grid-template-columns: 280px 1fr; gap: 22px; align-items: center; }
+        @media (max-width: 820px) { .charts-grid { grid-template-columns: 1fr; } }
+        .donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+        .legend-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; font-size: 0.76rem; font-weight: 600; color: var(--ink-2); }
+        .leg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+        .bar-chart-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 11px; }
+        .bc-row { display: grid; grid-template-columns: 155px 1fr 78px; align-items: center; gap: 12px; font-size: 0.8rem; }
+        .bc-label { font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .bc-track { height: 14px; background: var(--stone); border-radius: 999px; overflow: hidden; }
+        .bc-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--plum), var(--mauve), var(--orchid)); transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+        .bc-val { text-align: right; font-weight: 700; color: var(--mauve); font-family: ui-monospace, Consolas, monospace; }
+
         .output {
             background: var(--bg); border: 1px solid var(--border); border-radius: 11px;
             padding: 14px 16px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
@@ -304,6 +317,18 @@
     </section>
 
     <div class="grid">
+        <!-- Live SVG Supply-Chain & Sustainability Analytics Charts -->
+        <section id="panelCharts" class="card span-12">
+            <div class="card-head">
+                <div class="card-title-wrap">
+                    <span class="icon-badge"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+                    <h2>Live Supply-Chain &amp; Sustainability Analytics</h2>
+                </div>
+                <span class="tag">Real-Time SVG Charts · Auto-Updates with New Lots</span>
+            </div>
+            <div id="liveChartsContainer" class="charts-grid">Loading live charts...</div>
+        </section>
+
         <!-- 3-Column Audience Comparison Matrix (ADMIN & AUDITOR ONLY) -->
         <section id="panelAudienceMatrix" class="card span-12 hidden">
             <div class="card-head">
@@ -809,8 +834,75 @@ async function loadLots() {
     const items = res.data.content || [];
     cachedLots = items;
     document.getElementById('kpiLots').textContent = res.data.totalElements ?? items.length;
-    if (items.length === 0) { sel.innerHTML = `<option value="">No lots visible for ${currentUser.username}</option>`; return; }
+    if (items.length === 0) { sel.innerHTML = `<option value="">No lots visible for ${currentUser.username}</option>`; renderLiveCharts([]); return; }
     sel.innerHTML = items.map(l => `<option value="${l.id}">${l.lotCode} — ${l.materialType} (${l.quantity} ${l.unit}) [${l.status}]</option>`).join('');
+    // Prefer the finished carton lot for the auto-rendered full-depth lineage graph
+    const finished = items.find(l => l.lotCode === 'LOT-CTN-2026-301') || items[0];
+    if (finished) {
+        sel.value = finished.id;
+        runTrace('backward');
+    }
+    renderLiveCharts(items);
+}
+
+function renderLiveCharts(lots) {
+    const container = document.getElementById('liveChartsContainer');
+    if (!lots || lots.length === 0) {
+        container.innerHTML = `<div class="error-box" style="grid-column:1/-1;">No lot data accessible for ${currentUser.username} (Tenant Isolation Active).</div>`;
+        return;
+    }
+    let avgOrg = 0, avgRec = 0;
+    lots.forEach(l => { avgOrg += Number(l.certifiedOrganicPct || 0); avgRec += Number(l.certifiedRecycledPct || 0); });
+    avgOrg = Math.round(avgOrg / lots.length);
+    avgRec = Math.round(avgRec / lots.length);
+    const avgConv = Math.max(0, 100 - avgOrg - avgRec);
+
+    const r = 56, c = 2 * Math.PI * r;
+    const orgLen = (avgOrg / 100) * c;
+    const recLen = (avgRec / 100) * c;
+    const convLen = (avgConv / 100) * c;
+
+    const topLots = lots.slice(0, 6);
+    const maxQty = Math.max(...topLots.map(l => Number(l.quantity || 1)), 1);
+
+    const barsHtml = topLots.map(l => {
+        const pct = Math.max(8, Math.round((Number(l.quantity) / maxQty) * 100));
+        return `
+            <div class="bc-row">
+                <div class="bc-label" title="${l.lotCode}">${l.lotCode}</div>
+                <div class="bc-track"><div class="bc-fill" style="width:${pct}%"></div></div>
+                <div class="bc-val">${l.quantity} ${l.unit}</div>
+            </div>`;
+    }).join('');
+
+    container.innerHTML = `
+        <div class="donut-wrap">
+            <div style="font-size:0.82rem; font-weight:700; color:var(--plum);">Avg Certified Fibre Mix</div>
+            <svg width="150" height="150" viewBox="0 0 150 150">
+                <circle cx="75" cy="75" r="${r}" fill="none" stroke="#E4DFD9" stroke-width="18"/>
+                <circle cx="75" cy="75" r="${r}" fill="none" stroke="#522157" stroke-width="18"
+                        stroke-dasharray="${orgLen} ${c}" transform="rotate(-90 75 75)"/>
+                <circle cx="75" cy="75" r="${r}" fill="none" stroke="#C2649A" stroke-width="18"
+                        stroke-dasharray="${recLen} ${c}" stroke-dashoffset="${-orgLen}" transform="rotate(-90 75 75)"/>
+                <circle cx="75" cy="75" r="${r}" fill="none" stroke="#E4C7B7" stroke-width="18"
+                        stroke-dasharray="${convLen} ${c}" stroke-dashoffset="${-(orgLen + recLen)}" transform="rotate(-90 75 75)"/>
+                <text x="75" y="72" text-anchor="middle" font-size="18" font-weight="800" fill="#522157">${avgOrg + avgRec}%</text>
+                <text x="75" y="90" text-anchor="middle" font-size="10" font-weight="600" fill="#78667B">Certified</text>
+            </svg>
+            <div class="legend-row">
+                <span><span class="leg-dot" style="background:#522157"></span>Organic ${avgOrg}%</span>
+                <span><span class="leg-dot" style="background:#C2649A"></span>Recycled ${avgRec}%</span>
+                <span><span class="leg-dot" style="background:#E4C7B7"></span>Other ${avgConv}%</span>
+            </div>
+        </div>
+        <div class="bar-chart-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <strong style="font-size:0.86rem; color:var(--plum);">Lot Volume Distribution Across Supply-Chain Stages</strong>
+                <span style="font-size:0.75rem; color:var(--muted);">Showing ${topLots.length} of ${lots.length} tracked lots</span>
+            </div>
+            ${barsHtml}
+        </div>
+    `;
 }
 
 async function loadAlerts() {
