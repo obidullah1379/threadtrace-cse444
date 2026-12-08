@@ -49,6 +49,7 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/",
                                 "/dashboard",
+                                "/images/**",
                                 "/api/v1/auth/token",
                                 "/api/v1/public/**",
                                 "/passports/**",
