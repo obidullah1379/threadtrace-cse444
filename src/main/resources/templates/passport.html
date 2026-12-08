@@ -6,243 +6,335 @@
     <title th:text="'Digital Product Passport — ' + ${passport.passportCode}">ThreadTrace Digital Product Passport</title>
     <style>
         :root {
-            --bg: #f1f5f3;
-            --card: #ffffff;
-            --primary: #0b462b;
-            --primary-2: #157347;
-            --accent: #10b981;
-            --text: #111c16;
-            --muted: #5a6b62;
-            --border: #dce5e0;
-            --soft: #ebf7f1;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --surface-2: #f1f5f9;
+            --ink: #0f172a;
+            --ink-2: #334155;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --accent: #2563eb;
+            --accent-soft: #eff6ff;
+            --accent-border: #bfdbfe;
+            --indigo: #4f46e5;
+            --verified: #0f766e;
+            --verified-bg: #f0fdfa;
+            --verified-border: #99f6e4;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-            background: radial-gradient(circle at top right, #e2f2ea 0%, var(--bg) 55%);
-            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", sans-serif;
+            background: var(--bg);
+            color: var(--ink);
             line-height: 1.55;
-            padding: 20px 14px 40px;
+            -webkit-font-smoothing: antialiased;
         }
-        .wrap { max-width: 780px; margin: 0 auto; }
-        .topbar {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 14px; font-size: 0.84rem; color: var(--muted);
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; z-index: 20;
         }
-        .topbar a {
-            color: var(--primary); text-decoration: none; font-weight: 600;
-            background: #fff; border: 1px solid var(--border); padding: 6px 12px;
-            border-radius: 999px; transition: 0.15s;
+        .header-inner {
+            max-width: 1400px; margin: 0 auto; padding: 14px 28px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
         }
-        .topbar a:hover { background: var(--soft); border-color: var(--accent); }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+        .logo-mark {
+            width: 30px; height: 30px; border-radius: 8px; background: var(--ink); color: #fff;
+            display: grid; place-items: center; font-size: 0.85rem; font-weight: 800;
+        }
+        .nav-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 0.84rem; font-weight: 600; padding: 8px 14px; border-radius: 8px;
+            border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+            text-decoration: none; cursor: pointer; transition: all 0.15s ease;
+        }
+        .btn:hover { background: var(--surface-2); border-color: #cbd5e1; color: var(--ink); }
+        .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+        .btn-primary:hover { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 28px 28px 56px; }
+
+        /* Full-width Clean White Hero Banner */
         .hero {
-            background: linear-gradient(135deg, #07331f 0%, var(--primary) 45%, var(--primary-2) 100%);
-            color: #fff; border-radius: 18px; padding: 24px;
-            display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
-            box-shadow: 0 14px 34px rgba(11, 70, 43, 0.18);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px 36px;
+            display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 10px 30px rgba(15, 23, 42, 0.03);
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--ink) 0%, var(--accent) 55%, var(--indigo) 100%);
         }
         .eyebrow {
-            display: inline-flex; align-items: center; gap: 6px;
-            font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
-            background: rgba(255,255,255,0.14); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+            color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border);
+            padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
         }
-        .hero h1 { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
-        .hero-meta { font-size: 0.88rem; opacity: 0.9; }
-        .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .hero h1 { font-size: 2.05rem; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 8px; }
+        .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.9rem; color: var(--muted); }
+        .hero-meta strong { color: var(--ink-2); }
+        .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
         .pill {
-            display: inline-flex; align-items: center; gap: 5px;
-            background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
-            color: #fff; border-radius: 999px; padding: 4px 11px; font-size: 0.76rem; font-weight: 600;
+            display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600;
+            padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--ink-2);
         }
-        .qr-box {
-            background: #fff; padding: 10px; border-radius: 14px; text-align: center;
-            color: var(--text); box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+        .pill.verified { background: var(--verified-bg); border-color: var(--verified-border); color: var(--verified); }
+        .pill.accent { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+
+        .qr-panel {
+            display: flex; align-items: center; gap: 16px;
+            background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
         }
-        .qr-box img { display: block; width: 118px; height: 118px; border-radius: 6px; }
-        .qr-actions { display: flex; gap: 6px; justify-content: center; margin-top: 7px; }
-        .qr-btn {
-            font-size: 0.7rem; font-weight: 600; padding: 4px 8px; border-radius: 6px;
-            border: 1px solid var(--border); background: var(--bg); color: var(--primary);
-            cursor: pointer; text-decoration: none;
+        .qr-panel img {
+            width: 112px; height: 112px; border-radius: 8px; background: #fff; padding: 4px;
+            border: 1px solid var(--border); display: block;
         }
-        .qr-btn:hover { background: var(--soft); }
+        .qr-info { display: flex; flex-direction: column; gap: 8px; }
+        .qr-info-title { font-size: 0.85rem; font-weight: 700; color: var(--ink); }
+        .qr-info-sub { font-size: 0.76rem; color: var(--muted); max-width: 170px; }
+        .qr-btns { display: flex; gap: 6px; }
+        .btn-sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 6px; }
+
+        /* Full-width 12-column Bento Grid */
+        .bento {
+            display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; margin-top: 22px;
+        }
+        .col-7 { grid-column: span 7; }
+        .col-5 { grid-column: span 5; }
+        .col-6 { grid-column: span 6; }
+        .col-12 { grid-column: span 12; }
+        @media (max-width: 960px) {
+            .col-7, .col-5, .col-6 { grid-column: span 12; }
+            .container, .header-inner { padding-left: 16px; padding-right: 16px; }
+            .hero { padding: 24px 20px; }
+            .hero h1 { font-size: 1.55rem; }
+        }
+
         .card {
-            background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-            padding: 20px; margin-top: 16px; box-shadow: 0 4px 14px rgba(17, 28, 22, 0.04);
+            background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+            padding: 24px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
         }
         .card-head {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
         }
-        .card h2 { font-size: 1.02rem; font-weight: 700; color: var(--primary); }
-        .comp-title { font-size: 0.96rem; font-weight: 600; margin-bottom: 12px; }
-        .bar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-        .bar-card { background: var(--bg); border-radius: 12px; padding: 12px 14px; }
-        .bar-top { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 700; margin-bottom: 6px; }
-        .track { height: 9px; background: #d6e4dc; border-radius: 999px; overflow: hidden; }
-        .fill { height: 100%; background: linear-gradient(90deg, var(--primary-2), var(--accent)); border-radius: 999px; }
-        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+        .card h2 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+        .subtitle { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+
+        .comp-headline { font-size: 1.02rem; font-weight: 600; color: var(--ink-2); margin-bottom: 16px; }
+        .bar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+        .bar-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+        .bar-top { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 700; margin-bottom: 8px; }
+        .bar-top .pct { color: var(--accent); }
+        .track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+        .fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--indigo)); border-radius: 999px; }
+
+        .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        @media (max-width: 560px) { .kpi-row { grid-template-columns: 1fr; } }
         .kpi {
-            background: linear-gradient(180deg, #fafdfb 0%, var(--bg) 100%);
-            border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center;
+            background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+            padding: 18px 14px; text-align: center;
         }
-        .kpi strong { display: block; font-size: 1.3rem; font-weight: 800; color: var(--primary); margin-bottom: 2px; }
-        .kpi span { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
-        .timeline { position: relative; padding-left: 24px; }
+        .kpi strong { display: block; font-size: 1.45rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+        .kpi span { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+
+        .timeline { position: relative; padding-left: 26px; }
         .timeline::before {
-            content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px;
-            width: 2px; background: #cde3d7;
+            content: ""; position: absolute; left: 7px; top: 8px; bottom: 10px; width: 2px; background: var(--border);
         }
-        .t-item { position: relative; padding: 0 0 14px 10px; }
+        .t-item { position: relative; padding: 0 0 18px 12px; }
         .t-item:last-child { padding-bottom: 0; }
         .t-dot {
-            position: absolute; left: -22px; top: 5px; width: 12px; height: 12px;
+            position: absolute; left: -24px; top: 5px; width: 12px; height: 12px;
             border-radius: 50%; background: var(--accent); border: 2px solid #fff;
-            box-shadow: 0 0 0 2px var(--primary-2);
+            box-shadow: 0 0 0 2px var(--accent-border);
         }
-        .t-step { font-size: 0.72rem; font-weight: 800; color: var(--primary-2); letter-spacing: 0.05em; text-transform: uppercase; }
-        .t-fac { font-size: 0.94rem; font-weight: 700; }
-        .t-loc { font-size: 0.82rem; color: var(--muted); }
-        .cert-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+        .t-step { font-size: 0.72rem; font-weight: 800; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; }
+        .t-fac { font-size: 0.96rem; font-weight: 700; color: var(--ink); margin-top: 1px; }
+        .t-loc { font-size: 0.84rem; color: var(--muted); }
+
+        .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
         .cert {
-            background: var(--soft); border: 1px solid #bfe5d0; border-radius: 12px; padding: 12px 14px;
+            background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+            border-radius: 10px; padding: 14px 16px;
         }
-        .cert-top { font-weight: 800; color: var(--primary); font-size: 0.92rem; }
-        .cert-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
-        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-        .info-box { background: var(--bg); border-radius: 12px; padding: 13px 14px; font-size: 0.88rem; }
-        .info-box strong { display: block; color: var(--primary); margin-bottom: 4px; font-size: 0.85rem; }
-        .attr-row {
-            display: flex; justify-content: space-between; padding: 8px 0;
-            border-bottom: 1px dashed var(--border); font-size: 0.88rem;
+        .cert-title { font-size: 0.92rem; font-weight: 700; color: var(--ink); }
+        .cert-meta { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+
+        .info-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+        .info-tile { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; font-size: 0.88rem; color: var(--ink-2); }
+        .info-tile strong { display: block; font-size: 0.84rem; color: var(--ink); margin-bottom: 6px; }
+
+        .attr-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+        .attr-table tr { border-bottom: 1px solid var(--border); }
+        .attr-table tr:last-child { border-bottom: none; }
+        .attr-table td { padding: 10px 4px; }
+        .attr-table td:first-child { font-weight: 600; color: var(--ink); }
+        .attr-table td:last-child { text-align: right; color: var(--muted); font-family: ui-monospace, Consolas, monospace; }
+
+        footer {
+            max-width: 1400px; margin: 0 auto; padding: 20px 28px 36px;
+            border-top: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+            font-size: 0.8rem; color: var(--muted);
         }
-        .attr-row:last-child { border-bottom: none; }
-        .footer {
-            text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 22px;
-            display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
-        }
-        .footer a { color: var(--primary-2); font-weight: 600; text-decoration: none; }
+        footer a { color: var(--accent); font-weight: 600; text-decoration: none; }
     </style>
 </head>
 <body>
-<div class="wrap">
-    <div class="topbar">
-        <span><strong>ThreadTrace</strong> · EU Digital Product Passport</span>
-        <div style="display:flex; gap:8px;">
-            <a href="/">← Open Control Portal</a>
-            <a th:href="${jsonUrl}">JSON</a>
+<header>
+    <div class="header-inner">
+        <a class="brand" href="/">
+            <span class="logo-mark">TT</span>
+            <span>ThreadTrace <span style="font-weight:500; color:var(--muted);">· Digital Product Passport</span></span>
+        </a>
+        <div class="nav-actions">
+            <a class="btn" href="/">Control Portal</a>
+            <a class="btn" href="/swagger-ui.html">API Docs</a>
+            <a class="btn btn-primary" th:href="${jsonUrl}">Download JSON</a>
         </div>
     </div>
+</header>
 
-    <div class="hero">
-        <div style="flex:1; min-width:250px;">
-            <div class="eyebrow">EU Textile DPP · Version <span th:text="${passport.version}">1</span></div>
+<div class="container">
+    <section class="hero">
+        <div style="flex:1; min-width:280px;">
+            <div class="eyebrow">EU Textile Digital Product Passport · Version <span th:text="${passport.version}">1</span></div>
             <h1 th:text="${passport.styleCode}">ST-2026-HOODIE</h1>
             <div class="hero-meta">
-                Passport: <strong th:text="${passport.passportCode}">DPP-001</strong> ·
-                Shipment: <span th:text="${passport.shipmentRef}">SHP-01</span> ·
-                Lot: <span th:text="${passport.lotCode}">LOT-01</span>
+                <span>Passport ID: <strong th:text="${passport.passportCode}">DPP-001</strong></span>
+                <span>Shipment: <strong th:text="${passport.shipmentRef}">SHP-01</strong></span>
+                <span>Batch Lot: <strong th:text="${passport.lotCode}">LOT-01</strong></span>
             </div>
             <div class="pills">
-                <span class="pill" th:if="${passport.integrityVerified}">&#10003; SHA-256 Hash-Chain Verified</span>
-                <span class="pill" th:if="${servedFromCache}">&#9889; Served from Redis Edge Cache</span>
-                <span class="pill">Audience: PUBLIC (Redacted)</span>
+                <span class="pill verified" th:if="${passport.integrityVerified}">&#10003; SHA-256 Hash-Chain Verified</span>
+                <span class="pill accent" th:if="${servedFromCache}">&#9889; Redis Edge Cache HIT</span>
+                <span class="pill">Audience View: PUBLIC</span>
             </div>
         </div>
-        <div class="qr-box">
+        <div class="qr-panel">
             <img th:src="${qrUrl}" alt="Passport QR Code" loading="lazy"/>
-            <div class="qr-actions">
-                <a class="qr-btn" th:href="${qrUrl}" th:download="${passport.passportCode + '-qr.png'}">Download QR</a>
-                <button class="qr-btn" type="button" onclick="copyLink(this)">Copy Link</button>
+            <div class="qr-info">
+                <div class="qr-info-title">Garment Label QR</div>
+                <div class="qr-info-sub">Scan on mobile or download high-res PNG for garment hangtags.</div>
+                <div class="qr-btns">
+                    <a class="btn btn-sm btn-primary" th:href="${qrUrl}" th:download="${passport.passportCode + '-qr.png'}">Download PNG</a>
+                    <button class="btn btn-sm" type="button" onclick="copyLink(this)">Copy URL</button>
+                </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <div class="card">
-        <div class="card-head">
-            <h2>Fibre Composition &amp; Verified Sustainability Claims</h2>
-            <span style="font-size:0.76rem; color:var(--muted);">Backed by Active Evidence</span>
-        </div>
-        <p class="comp-title" th:text="${passport.fibreComposition}">Composition</p>
-        <div class="bar-grid">
-            <div class="bar-card">
-                <div class="bar-top"><span>Verified Organic</span><span th:text="${passport.verifiedOrganicPct} + '%'">0%</span></div>
-                <div class="track"><div class="fill" th:style="'width:' + ${passport.verifiedOrganicPct} + '%'"></div></div>
+    <div class="bento">
+        <section class="card col-7">
+            <div class="card-head">
+                <h2>Fibre Composition &amp; Verified Sustainability Claims</h2>
+                <span class="subtitle">Mass-Balance Substantiated</span>
             </div>
-            <div class="bar-card">
-                <div class="bar-top"><span>Verified Recycled</span><span th:text="${passport.verifiedRecycledPct} + '%'">0%</span></div>
-                <div class="track"><div class="fill" th:style="'width:' + ${passport.verifiedRecycledPct} + '%'"></div></div>
+            <p class="comp-headline" th:text="${passport.fibreComposition}">Composition</p>
+            <div class="bar-grid">
+                <div class="bar-box">
+                    <div class="bar-top"><span>Certified Organic Content</span><span class="pct" th:text="${passport.verifiedOrganicPct} + '%'">0%</span></div>
+                    <div class="track"><div class="fill" th:style="'width:' + ${passport.verifiedOrganicPct} + '%'"></div></div>
+                </div>
+                <div class="bar-box">
+                    <div class="bar-top"><span>Certified Recycled Content</span><span class="pct" th:text="${passport.verifiedRecycledPct} + '%'">0%</span></div>
+                    <div class="track"><div class="fill" th:style="'width:' + ${passport.verifiedRecycledPct} + '%'"></div></div>
+                </div>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <div class="card" th:if="${passport.footprint != null}">
-        <div class="card-head">
-            <h2>Environmental Footprint (Per Piece)</h2>
-            <span style="font-size:0.76rem; color:var(--muted);" th:text="'Allocation: ' + ${passport.footprint.allocationStrategy}">BY_MASS</span>
-        </div>
-        <div class="kpi-grid">
-            <div class="kpi"><strong th:text="${passport.footprint.waterLitersPerPiece} + ' L'">0 L</strong><span>Water Usage</span></div>
-            <div class="kpi"><strong th:text="${passport.footprint.energyKwhPerPiece} + ' kWh'">0 kWh</strong><span>Energy Consumed</span></div>
-            <div class="kpi"><strong th:text="${passport.footprint.co2eKgPerPiece} + ' kg'">0 kg</strong><span>CO2e Emissions</span></div>
-        </div>
-    </div>
-
-    <div class="card">
-        <div class="card-head">
-            <h2>Supply-Chain Origin Journey</h2>
-            <span style="font-size:0.76rem; color:var(--muted);">Verified Lineage</span>
-        </div>
-        <div class="timeline">
-            <div class="t-item" th:each="s : ${passport.originSteps}">
-                <div class="t-dot"></div>
-                <div class="t-step" th:text="${s.step}">STEP</div>
-                <div class="t-fac" th:text="${s.facilityName}">Facility</div>
-                <div class="t-loc" th:text="${s.regionCity} + ', ' + ${s.country}">Location</div>
+        <section class="card col-5" th:if="${passport.footprint != null}">
+            <div class="card-head">
+                <h2>Environmental Footprint (Per Piece)</h2>
+                <span class="subtitle" th:text="${passport.footprint.allocationStrategy}">BY_MASS</span>
             </div>
-        </div>
-    </div>
-
-    <div class="card">
-        <div class="card-head">
-            <h2>Active Third-Party Certifications</h2>
-            <span style="font-size:0.76rem; color:var(--muted);">Auto-drops on Expiry</span>
-        </div>
-        <div th:if="${#lists.isEmpty(passport.certifications)}" style="color:var(--muted); font-size:0.88rem;">
-            No active third-party certifications attached.
-        </div>
-        <div class="cert-list">
-            <div class="cert" th:each="c : ${passport.certifications}">
-                <div class="cert-top" th:text="${c.certificateType} + ' — ' + ${c.claimType}">CERT</div>
-                <div class="cert-sub" th:text="'Issuer: ' + ${c.issuer} + ' · #' + ${c.certificateNumber}">Issuer</div>
-                <div class="cert-sub" th:text="'Valid until ' + ${c.validUntil}">Valid</div>
+            <div class="kpi-row">
+                <div class="kpi"><strong th:text="${passport.footprint.waterLitersPerPiece} + ' L'">0 L</strong><span>Water Usage</span></div>
+                <div class="kpi"><strong th:text="${passport.footprint.energyKwhPerPiece} + ' kWh'">0 kWh</strong><span>Energy Used</span></div>
+                <div class="kpi"><strong th:text="${passport.footprint.co2eKgPerPiece} + ' kg'">0 kg</strong><span>CO2e Impact</span></div>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <div class="card">
-        <div class="card-head"><h2>Care, Repair &amp; Circularity</h2></div>
-        <div class="info-grid">
-            <div class="info-box"><strong>Care &amp; Repair Instructions</strong><span th:text="${passport.careAndRepair}">Care</span></div>
-            <div class="info-box"><strong>End-of-Life Recycling Guidance</strong><span th:text="${passport.endOfLifeGuidance}">Recycle</span></div>
-        </div>
-    </div>
+        <section class="card col-6">
+            <div class="card-head">
+                <h2>Supply-Chain Origin Journey</h2>
+                <span class="subtitle">Tier-1 to Mill Lineage</span>
+            </div>
+            <div class="timeline">
+                <div class="t-item" th:each="s : ${passport.originSteps}">
+                    <div class="t-dot"></div>
+                    <div class="t-step" th:text="${s.step}">STEP</div>
+                    <div class="t-fac" th:text="${s.facilityName}">Facility</div>
+                    <div class="t-loc" th:text="${s.regionCity} + ', ' + ${s.country}">Location</div>
+                </div>
+            </div>
+        </section>
 
-    <div class="card" th:if="${passport.additionalAttributes != null and !passport.additionalAttributes.isEmpty()}">
-        <div class="card-head"><h2>Additional Product Attributes</h2></div>
-        <div class="attr-row" th:each="entry : ${passport.additionalAttributes}">
-            <strong th:text="${entry.key}">Key</strong>
-            <span th:text="${entry.value}">Value</span>
-        </div>
-    </div>
+        <section class="card col-6">
+            <div class="card-head">
+                <h2>Active Third-Party Certifications</h2>
+                <span class="subtitle">Auto-Invalidated on Expiry</span>
+            </div>
+            <div th:if="${#lists.isEmpty(passport.certifications)}" style="color:var(--muted); font-size:0.88rem;">
+                No active third-party certifications attached.
+            </div>
+            <div class="cert-grid">
+                <div class="cert" th:each="c : ${passport.certifications}">
+                    <div class="cert-title" th:text="${c.certificateType} + ' — ' + ${c.claimType}">CERT</div>
+                    <div class="cert-meta" th:text="'Issuer: ' + ${c.issuer}">Issuer</div>
+                    <div class="cert-meta" th:text="'Cert #' + ${c.certificateNumber} + ' · Valid until ' + ${c.validUntil}">Valid</div>
+                </div>
+            </div>
+        </section>
 
-    <div class="footer">
-        <span>Powered by <strong>ThreadTrace</strong> (CSE 444)</span>
-        <a href="/">Control Portal</a>
-        <a href="/swagger-ui.html">API Docs</a>
-        <a th:href="${jsonUrl}">Raw JSON</a>
+        <section class="card col-7">
+            <div class="card-head">
+                <h2>Care, Repair &amp; Circularity Guidance</h2>
+                <span class="subtitle">EU ESPR Textile Standard</span>
+            </div>
+            <div class="info-stack">
+                <div class="info-tile">
+                    <strong>Care &amp; Repair Instructions</strong>
+                    <span th:text="${passport.careAndRepair}">Care</span>
+                </div>
+                <div class="info-tile">
+                    <strong>End-of-Life &amp; Recycling</strong>
+                    <span th:text="${passport.endOfLifeGuidance}">Recycle</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="card col-5" th:if="${passport.additionalAttributes != null and !passport.additionalAttributes.isEmpty()}">
+            <div class="card-head">
+                <h2>Additional Product Attributes</h2>
+                <span class="subtitle">Extensible Schema</span>
+            </div>
+            <table class="attr-table">
+                <tr th:each="entry : ${passport.additionalAttributes}">
+                    <td th:text="${entry.key}">Key</td>
+                    <td th:text="${entry.value}">Value</td>
+                </tr>
+            </table>
+        </section>
     </div>
 </div>
+
+<footer>
+    <span><strong>ThreadTrace</strong> · CSE 444 Software Architecture &amp; Design Patterns</span>
+    <div style="display:flex; gap:16px;">
+        <a href="/">Control Portal</a>
+        <a href="/swagger-ui.html">OpenAPI / Swagger</a>
+        <a th:href="${jsonUrl}">Public JSON</a>
+    </div>
+</footer>
+
 <script>
 function copyLink(btn) {
     navigator.clipboard.writeText(window.location.href).then(() => {

@@ -3,144 +3,232 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ThreadTrace — Supply-Chain Traceability &amp; DPP Portal</title>
+    <title>ThreadTrace — Enterprise Supply-Chain &amp; DPP Portal</title>
     <style>
         :root {
-            --bg: #0f1714;
-            --surface: #16221d;
-            --surface-2: #1d2d26;
-            --border: #2a3f36;
-            --primary: #10b981;
-            --primary-dark: #059669;
-            --text: #eef6f2;
-            --muted: #93aba0;
-            --danger: #ef4444;
-            --warn: #f59e0b;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --surface-2: #f1f5f9;
+            --ink: #0f172a;
+            --ink-2: #334155;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-soft: #eff6ff;
+            --accent-border: #bfdbfe;
+            --indigo: #4f46e5;
+            --ok: #0f766e;
+            --ok-bg: #f0fdfa;
+            --ok-border: #99f6e4;
+            --warn: #b45309;
+            --warn-bg: #fffbeb;
+            --warn-border: #fde68a;
+            --danger: #b91c1c;
+            --danger-bg: #fef2f2;
+            --danger-border: #fecaca;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-            background: radial-gradient(circle at top left, #153125 0%, var(--bg) 52%);
-            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", sans-serif;
+            background: var(--bg);
+            color: var(--ink);
             min-height: 100vh;
             line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
         }
         header {
-            background: rgba(15, 23, 20, 0.85);
-            backdrop-filter: blur(10px);
+            background: var(--surface);
             border-bottom: 1px solid var(--border);
-            padding: 14px 24px;
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-            position: sticky; top: 0; z-index: 10;
+            position: sticky; top: 0; z-index: 20;
         }
-        .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
-        .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 12px var(--primary); }
+        .header-inner {
+            max-width: 1440px; margin: 0 auto; padding: 14px 28px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+        }
+        .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; color: var(--ink); }
+        .logo-mark {
+            width: 32px; height: 32px; border-radius: 9px; background: var(--ink); color: #fff;
+            display: grid; place-items: center; font-size: 0.85rem; font-weight: 800;
+        }
         .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
-        .nav-links a {
-            color: var(--text); text-decoration: none; font-size: 0.84rem; font-weight: 600;
-            padding: 7px 13px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border);
-        }
-        .nav-links a:hover { border-color: var(--primary); color: var(--primary); }
-        main { max-width: 1180px; margin: 0 auto; padding: 22px 18px 48px; }
-        .role-bar {
-            background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-            padding: 16px 20px; margin-bottom: 20px;
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-        }
-        .role-btns { display: flex; gap: 8px; flex-wrap: wrap; }
         .btn {
-            background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-            padding: 8px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 600;
-            cursor: pointer; transition: 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+            display: inline-flex; align-items: center; gap: 6px;
+            background: var(--surface); color: var(--ink-2); border: 1px solid var(--border);
+            padding: 8px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 600;
+            cursor: pointer; transition: all 0.15s ease; text-decoration: none;
         }
-        .btn:hover { border-color: var(--primary); background: #21362d; }
-        .btn.primary { background: var(--primary-dark); border-color: var(--primary); color: #fff; }
-        .btn.primary:hover { background: var(--primary); color: #052014; }
-        .btn.active { background: var(--primary); color: #052014; border-color: var(--primary); }
+        .btn:hover { background: var(--surface-2); border-color: #cbd5e1; color: var(--ink); }
+        .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+        .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+        .btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+        main { max-width: 1440px; margin: 0 auto; padding: 24px 28px 56px; }
+        @media (max-width: 768px) {
+            main, .header-inner { padding-left: 16px; padding-right: 16px; }
+        }
+
+        /* Top Executive KPI Strip */
+        .kpi-strip {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px;
+        }
+        @media (max-width: 900px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 520px) { .kpi-strip { grid-template-columns: 1fr; } }
+        .stat-card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+            padding: 18px 20px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        }
+        .stat-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+        .stat-value { font-size: 1.55rem; font-weight: 800; color: var(--ink); margin-top: 4px; letter-spacing: -0.02em; }
+        .stat-sub { font-size: 0.78rem; color: var(--accent); font-weight: 600; margin-top: 2px; }
+
+        /* Role Switcher Bar */
+        .role-bar {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+            padding: 16px 22px; margin-bottom: 22px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        }
+        .role-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
         .status-pill {
-            font-size: 0.8rem; font-weight: 700; padding: 5px 12px; border-radius: 999px;
-            background: rgba(16, 185, 129, 0.14); color: var(--primary); border: 1px solid rgba(16, 185, 129, 0.35);
+            font-size: 0.8rem; font-weight: 700; padding: 6px 14px; border-radius: 999px;
+            background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);
         }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 18px; }
-        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+
+        /* Full-width 12-col Dashboard Grid */
+        .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+        .span-6 { grid-column: span 6; }
+        .span-7 { grid-column: span 7; }
+        .span-5 { grid-column: span 5; }
+        @media (max-width: 1024px) { .span-6, .span-7, .span-5 { grid-column: span 12; } }
+
         .card {
             background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-            padding: 20px; display: flex; flex-direction: column; gap: 14px;
+            padding: 22px 24px; display: flex; flex-direction: column; gap: 14px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
         }
-        .card h2 { font-size: 1.05rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
-        .tag { font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+        .card-head {
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            padding-bottom: 12px; border-bottom: 1px solid var(--border);
+        }
+        .card h2 { font-size: 1.04rem; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+        .tag {
+            font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+            background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+        }
+
         select, input[type="file"] {
-            width: 100%; padding: 9px 12px; border-radius: 10px; background: var(--bg);
-            color: var(--text); border: 1px solid var(--border); font-size: 0.88rem;
+            width: 100%; padding: 10px 12px; border-radius: 9px;
+            background: var(--bg); color: var(--ink); border: 1px solid var(--border);
+            font-size: 0.88rem; font-weight: 500;
         }
         .output {
-            background: #09100d; border: 1px solid var(--border); border-radius: 12px;
-            padding: 14px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-            font-size: 0.8rem; color: #bfead7; max-height: 310px; overflow: auto; white-space: pre-wrap;
+            background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+            padding: 14px 16px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: 0.79rem; color: var(--ink-2); max-height: 320px; overflow: auto; white-space: pre-wrap;
+        }
+        .passport-row {
+            background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+            padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
         }
         .alert-item {
-            background: var(--surface-2); border-left: 3px solid var(--warn);
-            padding: 10px 12px; border-radius: 8px; font-size: 0.84rem;
+            background: var(--warn-bg); border: 1px solid var(--warn-border); border-left: 4px solid var(--warn);
+            color: var(--ink); padding: 11px 14px; border-radius: 10px; font-size: 0.84rem;
         }
-        .alert-item.crit { border-left-color: var(--danger); }
-        .passport-row {
-            background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
-            padding: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+        .alert-item.crit {
+            background: var(--danger-bg); border-color: var(--danger-border); border-left-color: var(--danger);
         }
         .error-box {
-            background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45);
-            color: #fecaca; padding: 12px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+            background: var(--danger-bg); border: 1px solid var(--danger-border);
+            color: var(--danger); padding: 12px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
         }
         .ok-box {
-            background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45);
-            color: #a7f3d0; padding: 12px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+            background: var(--ok-bg); border: 1px solid var(--ok-border);
+            color: var(--ok); padding: 12px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
         }
         .qr-tip {
-            font-size: 0.8rem; color: var(--muted); background: var(--surface-2);
-            border: 1px dashed var(--border); border-radius: 10px; padding: 10px 12px;
+            font-size: 0.8rem; color: var(--muted); background: var(--bg);
+            border: 1px dashed #cbd5e1; border-radius: 10px; padding: 10px 14px;
         }
+        code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; color: var(--ink); font-size: 0.78rem; }
     </style>
 </head>
 <body>
 <header>
-    <div class="brand"><span class="dot"></span> ThreadTrace · CSE 444 Control Portal</div>
-    <div class="nav-links">
-        <a href="/passports/DPP-NORDIC-2026-001" target="_blank">Public QR Passport ↗</a>
-        <a href="/swagger-ui.html" target="_blank">Swagger API Docs ↗</a>
-        <a href="/actuator/health" target="_blank">Health Status ↗</a>
+    <div class="header-inner">
+        <div class="brand">
+            <span class="logo-mark">TT</span>
+            <span>ThreadTrace <span style="font-weight:500; color:var(--muted);">· Supply-Chain &amp; DPP Platform</span></span>
+        </div>
+        <div class="nav-links">
+            <a class="btn primary" href="/passports/DPP-NORDIC-2026-001" target="_blank">Open Public Passport ↗</a>
+            <a class="btn" href="/swagger-ui.html" target="_blank">Swagger API Docs ↗</a>
+            <a class="btn" href="/actuator/health" target="_blank">System Health ↗</a>
+        </div>
     </div>
 </header>
 
 <main>
-    <div class="role-bar">
+    <!-- Executive Summary KPIs -->
+    <section class="kpi-strip">
+        <div class="stat-card">
+            <div class="stat-label">Active Passports</div>
+            <div class="stat-value" id="kpiPassports">—</div>
+            <div class="stat-sub">Redis Edge Cached (QA4)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Tracked Supply Lots</div>
+            <div class="stat-value" id="kpiLots">—</div>
+            <div class="stat-sub">SHA-256 Hash-Chained</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Compliance Alerts</div>
+            <div class="stat-value" id="kpiAlerts">—</div>
+            <div class="stat-sub">30-Day Expiry Observer</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Active Audience Scope</div>
+            <div class="stat-value" id="kpiRole" style="font-size:1.25rem;">ADMIN</div>
+            <div class="stat-sub" id="kpiUser">JWT Authenticated</div>
+        </div>
+    </section>
+
+    <!-- One-Click JWT Role Switcher -->
+    <section class="role-bar">
         <div>
-            <div style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">One-Click JWT Role Switcher (FR8 / QA3 Demo)</div>
+            <div style="font-weight:700; font-size:0.94rem;">One-Click JWT Role Switcher <span style="font-weight:500; color:var(--muted);">— Test FR8 Audience Views &amp; QA3 Cross-Brand Isolation</span></div>
             <div class="role-btns">
                 <button class="btn" onclick="loginAs('admin','admin123', this)">Admin</button>
                 <button class="btn" onclick="loginAs('factory','factory123', this)">Factory Ops</button>
                 <button class="btn" onclick="loginAs('brand_nordic','nordic123', this)">Brand Nordic</button>
-                <button class="btn" onclick="loginAs('brand_verde','verde123', this)">Brand Verde (Cross-Brand Test)</button>
+                <button class="btn" onclick="loginAs('brand_verde','verde123', this)">Brand Verde (403 Test)</button>
                 <button class="btn" onclick="loginAs('auditor','auditor123', this)">EU Auditor</button>
             </div>
         </div>
         <span id="roleBadge" class="status-pill">Connecting...</span>
-    </div>
+    </section>
 
     <div class="grid">
         <!-- Panel 1: Passports & Audience Proxy -->
-        <div class="card">
-            <h2>Digital Product Passports &amp; Audience Views <span class="tag">FR7 · FR8 · QA3 · QA4</span></h2>
+        <section class="card span-6">
+            <div class="card-head">
+                <h2>Digital Product Passports &amp; Audience Proxy</h2>
+                <span class="tag">FR7 · FR8 · QA3 · QA4</span>
+            </div>
             <div id="passportList">Loading passports...</div>
             <div class="qr-tip">
-                <strong>QR Code Tip:</strong> QR codes encode <code th:text="${publicBaseUrl} + '/passports/{code}'">http://localhost:8080/passports/{code}</code>.
+                <strong>Mobile QR Tip:</strong> QR encodes <code th:text="${publicBaseUrl} + '/passports/{code}'">http://localhost:8080/passports/{code}</code>.
                 To scan from a phone on the same Wi-Fi, set <code>THREADTRACE_PUBLIC_BASE_URL=http://&lt;your-PC-IP&gt;:8080</code> in <code>.env</code>.
             </div>
-            <div id="passportAudienceOut" class="output">Click "Inspect Role View" on a passport above to compare PUBLIC vs BRAND vs AUDITOR fields (or test Brand Verde 403 refusal).</div>
-        </div>
+            <div id="passportAudienceOut" class="output">Click "Inspect Role View" above to compare PUBLIC vs BRAND vs AUDITOR projections (or test Brand Verde 403 cross-brand refusal).</div>
+        </section>
 
         <!-- Panel 2: Traceability, Integrity & Footprint -->
-        <div class="card">
-            <h2>Lineage Trace, SHA-256 Verify &amp; Footprint <span class="tag">FR2 · FR3 · FR6 · FR10</span></h2>
+        <section class="card span-6">
+            <div class="card-head">
+                <h2>Lineage Tracer, SHA-256 Verifier &amp; Footprint</h2>
+                <span class="tag">FR2 · FR3 · FR6 · FR10</span>
+            </div>
             <select id="lotSelect"></select>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button class="btn primary" onclick="runTrace('backward')">&#8592; Backward Trace</button>
@@ -149,29 +237,35 @@
                 <button class="btn" onclick="runFootprint('BY_MASS')">Footprint (Mass)</button>
                 <button class="btn" onclick="runFootprint('BY_PIECE_COUNT')">Footprint (Pieces)</button>
             </div>
-            <div id="traceOut" class="output">Select a lot above and run Backward Trace, Forward Trace, SHA-256 Integrity Verification, or Footprint Roll-up.</div>
-        </div>
+            <div id="traceOut" class="output">Select a lot above to run Recursive CTE Backward/Forward Trace, SHA-256 Integrity Check, or Visitor Footprint Roll-up.</div>
+        </section>
 
         <!-- Panel 3: Evidence & Expiry Alerts -->
-        <div class="card">
-            <h2>Compliance Evidence &amp; 30-Day Expiry Alerts <span class="tag">FR5 · Observer</span></h2>
+        <section class="card span-7">
+            <div class="card-head">
+                <h2>Compliance Evidence &amp; 30-Day Expiry Alerts</h2>
+                <span class="tag">FR5 · Observer Pattern</span>
+            </div>
             <div style="display:flex; gap:8px;">
                 <button class="btn primary" onclick="scanExpiry()">Run Expiry Scan Now</button>
                 <button class="btn" onclick="loadAlerts()">Refresh Alerts</button>
             </div>
-            <div id="alertsList" style="display:flex; flex-direction:column; gap:8px;">Loading alerts...</div>
-        </div>
+            <div id="alertsList" style="display:flex; flex-direction:column; gap:10px;">Loading alerts...</div>
+        </section>
 
         <!-- Panel 4: Bulk CSV/Excel Import -->
-        <div class="card">
-            <h2>Bulk Factory Report Import (CSV / Excel .xlsx) <span class="tag">FR9 · Adapter</span></h2>
+        <section class="card span-5">
+            <div class="card-head">
+                <h2>Bulk Factory Import (CSV / Excel)</h2>
+                <span class="tag">FR9 · Adapter Pattern</span>
+            </div>
             <p style="font-size:0.84rem; color:var(--muted);">
-                Upload a factory cutting report or packing list (<code>.csv</code> or <code>.xlsx</code>). Invalid rows are rejected with row numbers and reasons.
+                Upload daily factory cutting reports or packing lists (<code>.csv</code> or <code>.xlsx</code>). Rejected rows return exact row numbers and validation reasons.
             </p>
             <input type="file" id="importFile" accept=".csv,.xlsx"/>
-            <div><button class="btn primary" onclick="uploadImport()">Upload &amp; Validate Report</button></div>
+            <div><button class="btn primary" onclick="uploadImport()">Upload &amp; Validate File</button></div>
             <div id="importOut" class="output">No file uploaded yet.</div>
-        </div>
+        </section>
     </div>
 </main>
 
@@ -200,8 +294,9 @@ async function loginAs(username, password, btnEl) {
     if (res.ok) {
         jwtToken = res.data.accessToken;
         currentUser = res.data;
-        document.getElementById('roleBadge').textContent =
-            `Logged in: ${res.data.username} [${res.data.roles.join(', ')}]`;
+        document.getElementById('roleBadge').textContent = `${res.data.username} · [${res.data.roles.join(', ')}]`;
+        document.getElementById('kpiRole').textContent = res.data.roles[0];
+        document.getElementById('kpiUser').textContent = 'Signed in as ' + res.data.username;
         await Promise.all([loadPassports(), loadLots(), loadAlerts()]);
     }
 }
@@ -211,12 +306,14 @@ async function loadPassports() {
     const res = await api('/api/v1/passports?size=10');
     if (!res.ok) {
         el.innerHTML = `<div class="error-box">HTTP ${res.status}: ${JSON.stringify(res.data)}</div>`;
+        document.getElementById('kpiPassports').textContent = '0';
         return;
     }
     const items = res.data.content || [];
+    document.getElementById('kpiPassports').textContent = res.data.totalElements ?? items.length;
     if (items.length === 0) {
         el.innerHTML = `
-            <div class="error-box">No passports visible for ${currentUser.username} (Per-Brand Isolation Active!).</div>
+            <div class="error-box">0 passports visible for ${currentUser.username} — Per-Brand Isolation is active.</div>
             <div style="margin-top:8px;">
                 <button class="btn" onclick="inspectPassport('DPP-NORDIC-2026-001')">Test Cross-Brand Access on DPP-NORDIC-2026-001 (Expect 403)</button>
             </div>`;
@@ -225,11 +322,11 @@ async function loadPassports() {
     el.innerHTML = items.map(p => `
         <div class="passport-row">
             <div>
-                <div style="font-weight:700;">${p.passportCode} <span class="tag">v${p.version}</span></div>
+                <div style="font-weight:700; color:var(--ink);">${p.passportCode} <span class="tag">v${p.version}</span></div>
                 <div style="font-size:0.8rem; color:var(--muted);">Style: ${p.styleCode} · Shipment: ${p.shipmentRef}</div>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <a class="btn primary" href="/passports/${p.passportCode}" target="_blank">Open Public UI</a>
+                <a class="btn primary" href="/passports/${p.passportCode}" target="_blank">Public Passport</a>
                 <a class="btn" href="/passports/${p.passportCode}/qr.png" download="${p.passportCode}-qr.png">QR PNG</a>
                 <button class="btn" onclick="inspectPassport('${p.passportCode}')">Inspect Role View</button>
             </div>
@@ -248,9 +345,11 @@ async function loadLots() {
     const res = await api('/api/v1/lots?size=50');
     if (!res.ok) {
         sel.innerHTML = `<option value="">HTTP ${res.status} — No accessible lots</option>`;
+        document.getElementById('kpiLots').textContent = '0';
         return;
     }
     const items = res.data.content || [];
+    document.getElementById('kpiLots').textContent = res.data.totalElements ?? items.length;
     if (items.length === 0) {
         sel.innerHTML = `<option value="">No lots visible for ${currentUser.username}</option>`;
         return;
@@ -289,9 +388,11 @@ async function loadAlerts() {
     const res = await api('/api/v1/evidence/alerts?size=10');
     if (!res.ok) {
         el.innerHTML = `<div class="error-box">HTTP ${res.status}</div>`;
+        document.getElementById('kpiAlerts').textContent = '0';
         return;
     }
     const items = res.data.content || [];
+    document.getElementById('kpiAlerts').textContent = res.data.totalElements ?? items.length;
     if (items.length === 0) {
         el.innerHTML = `<div class="ok-box">No active compliance alerts.</div>`;
         return;
@@ -323,7 +424,6 @@ async function uploadImport() {
     await loadLots();
 }
 
-// Auto-login as Admin on page load for instant interactive exploration
 window.addEventListener('DOMContentLoaded', () => {
     const firstBtn = document.querySelector('.role-btns .btn');
     loginAs('admin', 'admin123', firstBtn);
