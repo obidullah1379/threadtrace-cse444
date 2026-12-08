@@ -74,10 +74,14 @@
         .kv-item { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; }
         .kv-item span { display: block; font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
         .kv-item strong { color: var(--plum); font-size: 0.86rem; }
+        .kv-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+        .kv-pill { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: var(--soft-plum); color: var(--plum); border: 1px solid #DFC5DC; white-space: nowrap; }
         .ev-form {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;
             background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
         }
+        .ev-form .field { min-width: 0; }
+        .ev-form select, .ev-form input { min-width: 0; width: 100%; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
         .view-switcher {
             display: inline-flex; align-items: center; padding: 4px;
             background: var(--bg); border: 1px solid var(--border); border-radius: 999px; gap: 4px;
@@ -949,8 +953,9 @@ async function inspectPassport(code) {
     const d = res.data;
     const bd = d.brandDetails || null;
     const ad = d.auditorDetails || null;
+    const audienceLabel = d.audience || d.audienceTier || (ad ? 'AUDITOR' : bd ? 'BRAND' : 'PUBLIC');
     const pills = [
-        `<span class="kv-pill">Audience: ${d.audience}</span>`,
+        `<span class="kv-pill">Audience: ${audienceLabel}</span>`,
         `<span class="kv-pill">Version: v${d.version}</span>`,
         `<span class="kv-pill">Integrity: ${d.integrityVerified ? '&#10003; SHA-256 Verified' : '&#9888; Unverified'}</span>`,
         `<span class="kv-pill">Organic: ${d.verifiedOrganicPct}%</span>`,
