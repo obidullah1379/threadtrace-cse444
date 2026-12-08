@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThreadTrace — Supply-Chain Traceability &amp; DPP Portal</title>
+    <style>
+        :root {
+            --bg: #0f1714;
+            --surface: #16221d;
+            --surface-2: #1d2d26;
+            --border: #2a3f36;
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --text: #eef6f2;
+            --muted: #93aba0;
+            --danger: #ef4444;
+            --warn: #f59e0b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            background: radial-gradient(circle at top left, #153125 0%, var(--bg) 52%);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+        header {
+            background: rgba(15, 23, 20, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 24px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+            position: sticky; top: 0; z-index: 10;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
+        .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 12px var(--primary); }
+        .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+        .nav-links a {
+            color: var(--text); text-decoration: none; font-size: 0.84rem; font-weight: 600;
+            padding: 7px 13px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border);
+        }
+        .nav-links a:hover { border-color: var(--primary); color: var(--primary); }
+        main { max-width: 1180px; margin: 0 auto; padding: 22px 18px 48px; }
+        .role-bar {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+            padding: 16px 20px; margin-bottom: 20px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+        }
+        .role-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn {
+            background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+            padding: 8px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 600;
+            cursor: pointer; transition: 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn:hover { border-color: var(--primary); background: #21362d; }
+        .btn.primary { background: var(--primary-dark); border-color: var(--primary); color: #fff; }
+        .btn.primary:hover { background: var(--primary); color: #052014; }
+        .btn.active { background: var(--primary); color: #052014; border-color: var(--primary); }
+        .status-pill {
+            font-size: 0.8rem; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+            background: rgba(16, 185, 129, 0.14); color: var(--primary); border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 18px; }
+        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+        .card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+            padding: 20px; display: flex; flex-direction: column; gap: 14px;
+        }
+        .card h2 { font-size: 1.05rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+        .tag { font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+        select, input[type="file"] {
+            width: 100%; padding: 9px 12px; border-radius: 10px; background: var(--bg);
+            color: var(--text); border: 1px solid var(--border); font-size: 0.88rem;
+        }
+        .output {
+            background: #09100d; border: 1px solid var(--border); border-radius: 12px;
+            padding: 14px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: 0.8rem; color: #bfead7; max-height: 310px; overflow: auto; white-space: pre-wrap;
+        }
+        .alert-item {
+            background: var(--surface-2); border-left: 3px solid var(--warn);
+            padding: 10px 12px; border-radius: 8px; font-size: 0.84rem;
+        }
+        .alert-item.crit { border-left-color: var(--danger); }
+        .passport-row {
+            background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+            padding: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+        }
+        .error-box {
+            background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45);
+            color: #fecaca; padding: 12px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+        }
+        .ok-box {
+            background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45);
+            color: #a7f3d0; padding: 12px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+        }
+        .qr-tip {
+            font-size: 0.8rem; color: var(--muted); background: var(--surface-2);
+            border: 1px dashed var(--border); border-radius: 10px; padding: 10px 12px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="brand"><span class="dot"></span> ThreadTrace · CSE 444 Control Portal</div>
+    <div class="nav-links">
+        <a href="/passports/DPP-NORDIC-2026-001" target="_blank">Public QR Passport ↗</a>
+        <a href="/swagger-ui.html" target="_blank">Swagger API Docs ↗</a>
+        <a href="/actuator/health" target="_blank">Health Status ↗</a>
+    </div>
+</header>
+
+<main>
+    <div class="role-bar">
+        <div>
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">One-Click JWT Role Switcher (FR8 / QA3 Demo)</div>
+            <div class="role-btns">
+                <button class="btn" onclick="loginAs('admin','admin123', this)">Admin</button>
+                <button class="btn" onclick="loginAs('factory','factory123', this)">Factory Ops</button>
+                <button class="btn" onclick="loginAs('brand_nordic','nordic123', this)">Brand Nordic</button>
+                <button class="btn" onclick="loginAs('brand_verde','verde123', this)">Brand Verde (Cross-Brand Test)</button>
+                <button class="btn" onclick="loginAs('auditor','auditor123', this)">EU Auditor</button>
+            </div>
+        </div>
+        <span id="roleBadge" class="status-pill">Connecting...</span>
+    </div>
+
+    <div class="grid">
+        <!-- Panel 1: Passports & Audience Proxy -->
+        <div class="card">
+            <h2>Digital Product Passports &amp; Audience Views <span class="tag">FR7 · FR8 · QA3 · QA4</span></h2>
+            <div id="passportList">Loading passports...</div>
+            <div class="qr-tip">
+                <strong>QR Code Tip:</strong> QR codes encode <code th:text="${publicBaseUrl} + '/passports/{code}'">http://localhost:8080/passports/{code}</code>.
+                To scan from a phone on the same Wi-Fi, set <code>THREADTRACE_PUBLIC_BASE_URL=http://&lt;your-PC-IP&gt;:8080</code> in <code>.env</code>.
+            </div>
+            <div id="passportAudienceOut" class="output">Click "Inspect Role View" on a passport above to compare PUBLIC vs BRAND vs AUDITOR fields (or test Brand Verde 403 refusal).</div>
+        </div>
+
+        <!-- Panel 2: Traceability, Integrity & Footprint -->
+        <div class="card">
+            <h2>Lineage Trace, SHA-256 Verify &amp; Footprint <span class="tag">FR2 · FR3 · FR6 · FR10</span></h2>
+            <select id="lotSelect"></select>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn primary" onclick="runTrace('backward')">&#8592; Backward Trace</button>
+                <button class="btn" onclick="runTrace('forward')">Forward Trace &#8594;</button>
+                <button class="btn" onclick="runVerify()">&#10003; Verify SHA-256</button>
+                <button class="btn" onclick="runFootprint('BY_MASS')">Footprint (Mass)</button>
+                <button class="btn" onclick="runFootprint('BY_PIECE_COUNT')">Footprint (Pieces)</button>
+            </div>
+            <div id="traceOut" class="output">Select a lot above and run Backward Trace, Forward Trace, SHA-256 Integrity Verification, or Footprint Roll-up.</div>
+        </div>
+
+        <!-- Panel 3: Evidence & Expiry Alerts -->
+        <div class="card">
+            <h2>Compliance Evidence &amp; 30-Day Expiry Alerts <span class="tag">FR5 · Observer</span></h2>
+            <div style="display:flex; gap:8px;">
+                <button class="btn primary" onclick="scanExpiry()">Run Expiry Scan Now</button>
+                <button class="btn" onclick="loadAlerts()">Refresh Alerts</button>
+            </div>
+            <div id="alertsList" style="display:flex; flex-direction:column; gap:8px;">Loading alerts...</div>
+        </div>
+
+        <!-- Panel 4: Bulk CSV/Excel Import -->
+        <div class="card">
+            <h2>Bulk Factory Report Import (CSV / Excel .xlsx) <span class="tag">FR9 · Adapter</span></h2>
+            <p style="font-size:0.84rem; color:var(--muted);">
+                Upload a factory cutting report or packing list (<code>.csv</code> or <code>.xlsx</code>). Invalid rows are rejected with row numbers and reasons.
+            </p>
+            <input type="file" id="importFile" accept=".csv,.xlsx"/>
+            <div><button class="btn primary" onclick="uploadImport()">Upload &amp; Validate Report</button></div>
+            <div id="importOut" class="output">No file uploaded yet.</div>
+        </div>
+    </div>
+</main>
+
+<script>
+let jwtToken = null;
+let currentUser = null;
+
+async function api(path, options = {}) {
+    const headers = Object.assign({}, options.headers || {});
+    if (jwtToken) headers['Authorization'] = 'Bearer ' + jwtToken;
+    const res = await fetch(path, Object.assign({}, options, { headers }));
+    const text = await res.text();
+    let json = null;
+    try { json = JSON.parse(text); } catch (e) {}
+    return { ok: res.ok, status: res.status, data: json || text };
+}
+
+async function loginAs(username, password, btnEl) {
+    document.querySelectorAll('.role-btns .btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    const res = await api('/api/v1/auth/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+    });
+    if (res.ok) {
+        jwtToken = res.data.accessToken;
+        currentUser = res.data;
+        document.getElementById('roleBadge').textContent =
+            `Logged in: ${res.data.username} [${res.data.roles.join(', ')}]`;
+        await Promise.all([loadPassports(), loadLots(), loadAlerts()]);
+    }
+}
+
+async function loadPassports() {
+    const el = document.getElementById('passportList');
+    const res = await api('/api/v1/passports?size=10');
+    if (!res.ok) {
+        el.innerHTML = `<div class="error-box">HTTP ${res.status}: ${JSON.stringify(res.data)}</div>`;
+        return;
+    }
+    const items = res.data.content || [];
+    if (items.length === 0) {
+        el.innerHTML = `
+            <div class="error-box">No passports visible for ${currentUser.username} (Per-Brand Isolation Active!).</div>
+            <div style="margin-top:8px;">
+                <button class="btn" onclick="inspectPassport('DPP-NORDIC-2026-001')">Test Cross-Brand Access on DPP-NORDIC-2026-001 (Expect 403)</button>
+            </div>`;
+        return;
+    }
+    el.innerHTML = items.map(p => `
+        <div class="passport-row">
+            <div>
+                <div style="font-weight:700;">${p.passportCode} <span class="tag">v${p.version}</span></div>
+                <div style="font-size:0.8rem; color:var(--muted);">Style: ${p.styleCode} · Shipment: ${p.shipmentRef}</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <a class="btn primary" href="/passports/${p.passportCode}" target="_blank">Open Public UI</a>
+                <a class="btn" href="/passports/${p.passportCode}/qr.png" download="${p.passportCode}-qr.png">QR PNG</a>
+                <button class="btn" onclick="inspectPassport('${p.passportCode}')">Inspect Role View</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+async function inspectPassport(code) {
+    const out = document.getElementById('passportAudienceOut');
+    const res = await api(`/api/v1/passports/${code}/view`);
+    out.textContent = `HTTP ${res.status} (${currentUser.username}):\n` + JSON.stringify(res.data, null, 2);
+}
+
+async function loadLots() {
+    const sel = document.getElementById('lotSelect');
+    const res = await api('/api/v1/lots?size=50');
+    if (!res.ok) {
+        sel.innerHTML = `<option value="">HTTP ${res.status} — No accessible lots</option>`;
+        return;
+    }
+    const items = res.data.content || [];
+    if (items.length === 0) {
+        sel.innerHTML = `<option value="">No lots visible for ${currentUser.username}</option>`;
+        return;
+    }
+    sel.innerHTML = items.map(l =>
+        `<option value="${l.id}">${l.lotCode} — ${l.materialType} (${l.quantity} ${l.unit}) [${l.status}]</option>`
+    ).join('');
+}
+
+async function runTrace(dir) {
+    const id = document.getElementById('lotSelect').value;
+    if (!id) return;
+    const out = document.getElementById('traceOut');
+    const res = await api(`/api/v1/lots/${id}/trace/${dir}?maxDepth=10`);
+    out.textContent = `HTTP ${res.status} — ${dir.toUpperCase()} TRACE:\n` + JSON.stringify(res.data, null, 2);
+}
+
+async function runVerify() {
+    const id = document.getElementById('lotSelect').value;
+    if (!id) return;
+    const out = document.getElementById('traceOut');
+    const res = await api(`/api/v1/lots/${id}/verify?includeLineage=true`);
+    out.textContent = `HTTP ${res.status} — SHA-256 HASH-CHAIN INTEGRITY:\n` + JSON.stringify(res.data, null, 2);
+}
+
+async function runFootprint(strategy) {
+    const id = document.getElementById('lotSelect').value;
+    if (!id) return;
+    const out = document.getElementById('traceOut');
+    const res = await api(`/api/v1/lots/${id}/footprint?strategy=${strategy}`);
+    out.textContent = `HTTP ${res.status} — FOOTPRINT ROLL-UP (${strategy}):\n` + JSON.stringify(res.data, null, 2);
+}
+
+async function loadAlerts() {
+    const el = document.getElementById('alertsList');
+    const res = await api('/api/v1/evidence/alerts?size=10');
+    if (!res.ok) {
+        el.innerHTML = `<div class="error-box">HTTP ${res.status}</div>`;
+        return;
+    }
+    const items = res.data.content || [];
+    if (items.length === 0) {
+        el.innerHTML = `<div class="ok-box">No active compliance alerts.</div>`;
+        return;
+    }
+    el.innerHTML = items.map(a => `
+        <div class="alert-item ${a.severity === 'CRITICAL' ? 'crit' : ''}">
+            <strong>[${a.severity}] ${a.alertType}</strong><br/>${a.message}
+        </div>
+    `).join('');
+}
+
+async function scanExpiry() {
+    const res = await api('/api/v1/evidence/scan-expiry', { method: 'POST' });
+    await loadAlerts();
+    alert(`Expiry scan complete (HTTP ${res.status}): ${JSON.stringify(res.data)}`);
+}
+
+async function uploadImport() {
+    const input = document.getElementById('importFile');
+    const out = document.getElementById('importOut');
+    if (!input.files || !input.files[0]) {
+        out.textContent = 'Please select a .csv or .xlsx file first.';
+        return;
+    }
+    const fd = new FormData();
+    fd.append('file', input.files[0]);
+    const res = await api('/api/v1/imports/factory-report', { method: 'POST', body: fd });
+    out.textContent = `HTTP ${res.status}:\n` + JSON.stringify(res.data, null, 2);
+    await loadLots();
+}
+
+// Auto-login as Admin on page load for instant interactive exploration
+window.addEventListener('DOMContentLoaded', () => {
+    const firstBtn = document.querySelector('.role-btns .btn');
+    loginAs('admin', 'admin123', firstBtn);
+});
+</script>
+</body>
+</html>

@@ -5,98 +5,252 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:text="'Digital Product Passport — ' + ${passport.passportCode}">ThreadTrace Digital Product Passport</title>
     <style>
-        :root { --bg: #f6f8f7; --card: #ffffff; --primary: #0f5132; --accent: #198754; --text: #1c2420; --muted: #5c6b63; --border: #dde5e0; }
+        :root {
+            --bg: #f1f5f3;
+            --card: #ffffff;
+            --primary: #0b462b;
+            --primary-2: #157347;
+            --accent: #10b981;
+            --text: #111c16;
+            --muted: #5a6b62;
+            --border: #dce5e0;
+            --soft: #ebf7f1;
+        }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 16px; }
-        .wrap { max-width: 720px; margin: 0 auto; }
-        .hero { background: linear-gradient(135deg, var(--primary), #157347); color: #fff; border-radius: 14px; padding: 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-        .hero h1 { font-size: 1.35rem; margin-bottom: 4px; }
-        .meta { font-size: 0.85rem; opacity: 0.92; }
-        .qr { background: #fff; padding: 6px; border-radius: 10px; width: 108px; height: 108px; }
-        .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 14px; }
-        .card h2 { font-size: 1rem; color: var(--primary); margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-        .kpi { background: var(--bg); border-radius: 8px; padding: 10px; text-align: center; }
-        .kpi strong { display: block; font-size: 1.15rem; color: var(--primary); }
-        .kpi span { font-size: 0.78rem; color: var(--muted); }
-        .badge { display: inline-block; background: #e8f5ee; color: var(--primary); border: 1px solid #b7dfc9; border-radius: 999px; padding: 3px 10px; font-size: 0.78rem; font-weight: 600; margin: 3px 4px 3px 0; }
-        .step { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed var(--border); font-size: 0.88rem; }
-        .step:last-child { border-bottom: none; }
-        .footer { text-align: center; font-size: 0.76rem; color: var(--muted); margin-top: 18px; }
-        a { color: var(--accent); }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            background: radial-gradient(circle at top right, #e2f2ea 0%, var(--bg) 55%);
+            color: var(--text);
+            line-height: 1.55;
+            padding: 20px 14px 40px;
+        }
+        .wrap { max-width: 780px; margin: 0 auto; }
+        .topbar {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 14px; font-size: 0.84rem; color: var(--muted);
+        }
+        .topbar a {
+            color: var(--primary); text-decoration: none; font-weight: 600;
+            background: #fff; border: 1px solid var(--border); padding: 6px 12px;
+            border-radius: 999px; transition: 0.15s;
+        }
+        .topbar a:hover { background: var(--soft); border-color: var(--accent); }
+        .hero {
+            background: linear-gradient(135deg, #07331f 0%, var(--primary) 45%, var(--primary-2) 100%);
+            color: #fff; border-radius: 18px; padding: 24px;
+            display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+            box-shadow: 0 14px 34px rgba(11, 70, 43, 0.18);
+        }
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+            background: rgba(255,255,255,0.14); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+        }
+        .hero h1 { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+        .hero-meta { font-size: 0.88rem; opacity: 0.9; }
+        .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .pill {
+            display: inline-flex; align-items: center; gap: 5px;
+            background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+            color: #fff; border-radius: 999px; padding: 4px 11px; font-size: 0.76rem; font-weight: 600;
+        }
+        .qr-box {
+            background: #fff; padding: 10px; border-radius: 14px; text-align: center;
+            color: var(--text); box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+        }
+        .qr-box img { display: block; width: 118px; height: 118px; border-radius: 6px; }
+        .qr-actions { display: flex; gap: 6px; justify-content: center; margin-top: 7px; }
+        .qr-btn {
+            font-size: 0.7rem; font-weight: 600; padding: 4px 8px; border-radius: 6px;
+            border: 1px solid var(--border); background: var(--bg); color: var(--primary);
+            cursor: pointer; text-decoration: none;
+        }
+        .qr-btn:hover { background: var(--soft); }
+        .card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+            padding: 20px; margin-top: 16px; box-shadow: 0 4px 14px rgba(17, 28, 22, 0.04);
+        }
+        .card-head {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+        }
+        .card h2 { font-size: 1.02rem; font-weight: 700; color: var(--primary); }
+        .comp-title { font-size: 0.96rem; font-weight: 600; margin-bottom: 12px; }
+        .bar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+        .bar-card { background: var(--bg); border-radius: 12px; padding: 12px 14px; }
+        .bar-top { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 700; margin-bottom: 6px; }
+        .track { height: 9px; background: #d6e4dc; border-radius: 999px; overflow: hidden; }
+        .fill { height: 100%; background: linear-gradient(90deg, var(--primary-2), var(--accent)); border-radius: 999px; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+        .kpi {
+            background: linear-gradient(180deg, #fafdfb 0%, var(--bg) 100%);
+            border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center;
+        }
+        .kpi strong { display: block; font-size: 1.3rem; font-weight: 800; color: var(--primary); margin-bottom: 2px; }
+        .kpi span { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+        .timeline { position: relative; padding-left: 24px; }
+        .timeline::before {
+            content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px;
+            width: 2px; background: #cde3d7;
+        }
+        .t-item { position: relative; padding: 0 0 14px 10px; }
+        .t-item:last-child { padding-bottom: 0; }
+        .t-dot {
+            position: absolute; left: -22px; top: 5px; width: 12px; height: 12px;
+            border-radius: 50%; background: var(--accent); border: 2px solid #fff;
+            box-shadow: 0 0 0 2px var(--primary-2);
+        }
+        .t-step { font-size: 0.72rem; font-weight: 800; color: var(--primary-2); letter-spacing: 0.05em; text-transform: uppercase; }
+        .t-fac { font-size: 0.94rem; font-weight: 700; }
+        .t-loc { font-size: 0.82rem; color: var(--muted); }
+        .cert-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+        .cert {
+            background: var(--soft); border: 1px solid #bfe5d0; border-radius: 12px; padding: 12px 14px;
+        }
+        .cert-top { font-weight: 800; color: var(--primary); font-size: 0.92rem; }
+        .cert-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+        .info-box { background: var(--bg); border-radius: 12px; padding: 13px 14px; font-size: 0.88rem; }
+        .info-box strong { display: block; color: var(--primary); margin-bottom: 4px; font-size: 0.85rem; }
+        .attr-row {
+            display: flex; justify-content: space-between; padding: 8px 0;
+            border-bottom: 1px dashed var(--border); font-size: 0.88rem;
+        }
+        .attr-row:last-child { border-bottom: none; }
+        .footer {
+            text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 22px;
+            display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
+        }
+        .footer a { color: var(--primary-2); font-weight: 600; text-decoration: none; }
     </style>
 </head>
 <body>
 <div class="wrap">
+    <div class="topbar">
+        <span><strong>ThreadTrace</strong> · EU Digital Product Passport</span>
+        <div style="display:flex; gap:8px;">
+            <a href="/">← Open Control Portal</a>
+            <a th:href="${jsonUrl}">JSON</a>
+        </div>
+    </div>
+
     <div class="hero">
-        <div>
-            <div class="meta">EU TEXTILE DIGITAL PRODUCT PASSPORT · v<span th:text="${passport.version}">1</span></div>
-            <h1 th:text="${passport.styleCode} + ' — ' + ${passport.passportCode}">STYLE-01</h1>
-            <div class="meta">
+        <div style="flex:1; min-width:250px;">
+            <div class="eyebrow">EU Textile DPP · Version <span th:text="${passport.version}">1</span></div>
+            <h1 th:text="${passport.styleCode}">ST-2026-HOODIE</h1>
+            <div class="hero-meta">
+                Passport: <strong th:text="${passport.passportCode}">DPP-001</strong> ·
                 Shipment: <span th:text="${passport.shipmentRef}">SHP-01</span> ·
                 Lot: <span th:text="${passport.lotCode}">LOT-01</span>
             </div>
-            <div style="margin-top:8px;">
-                <span class="badge" th:if="${passport.integrityVerified}">&#10003; Hash-Chain Integrity Verified</span>
-                <span class="badge" th:if="${servedFromCache}">Served from Edge Cache</span>
+            <div class="pills">
+                <span class="pill" th:if="${passport.integrityVerified}">&#10003; SHA-256 Hash-Chain Verified</span>
+                <span class="pill" th:if="${servedFromCache}">&#9889; Served from Redis Edge Cache</span>
+                <span class="pill">Audience: PUBLIC (Redacted)</span>
             </div>
         </div>
-        <img class="qr" th:src="${qrUrl}" alt="Passport QR Code" loading="lazy"/>
+        <div class="qr-box">
+            <img th:src="${qrUrl}" alt="Passport QR Code" loading="lazy"/>
+            <div class="qr-actions">
+                <a class="qr-btn" th:href="${qrUrl}" th:download="${passport.passportCode + '-qr.png'}">Download QR</a>
+                <button class="qr-btn" type="button" onclick="copyLink(this)">Copy Link</button>
+            </div>
+        </div>
     </div>
 
     <div class="card">
-        <h2>Fibre Composition &amp; Verified Sustainability Claims</h2>
-        <p th:text="${passport.fibreComposition}" style="font-weight:600; margin-bottom:8px;">Composition</p>
-        <div class="grid">
-            <div class="kpi"><strong th:text="${passport.verifiedOrganicPct} + '%'">0%</strong><span>Verified Organic</span></div>
-            <div class="kpi"><strong th:text="${passport.verifiedRecycledPct} + '%'">0%</strong><span>Verified Recycled</span></div>
+        <div class="card-head">
+            <h2>Fibre Composition &amp; Verified Sustainability Claims</h2>
+            <span style="font-size:0.76rem; color:var(--muted);">Backed by Active Evidence</span>
+        </div>
+        <p class="comp-title" th:text="${passport.fibreComposition}">Composition</p>
+        <div class="bar-grid">
+            <div class="bar-card">
+                <div class="bar-top"><span>Verified Organic</span><span th:text="${passport.verifiedOrganicPct} + '%'">0%</span></div>
+                <div class="track"><div class="fill" th:style="'width:' + ${passport.verifiedOrganicPct} + '%'"></div></div>
+            </div>
+            <div class="bar-card">
+                <div class="bar-top"><span>Verified Recycled</span><span th:text="${passport.verifiedRecycledPct} + '%'">0%</span></div>
+                <div class="track"><div class="fill" th:style="'width:' + ${passport.verifiedRecycledPct} + '%'"></div></div>
+            </div>
         </div>
     </div>
 
     <div class="card" th:if="${passport.footprint != null}">
-        <h2>Environmental Footprint (Per Piece)</h2>
-        <div class="grid">
+        <div class="card-head">
+            <h2>Environmental Footprint (Per Piece)</h2>
+            <span style="font-size:0.76rem; color:var(--muted);" th:text="'Allocation: ' + ${passport.footprint.allocationStrategy}">BY_MASS</span>
+        </div>
+        <div class="kpi-grid">
             <div class="kpi"><strong th:text="${passport.footprint.waterLitersPerPiece} + ' L'">0 L</strong><span>Water Usage</span></div>
-            <div class="kpi"><strong th:text="${passport.footprint.energyKwhPerPiece} + ' kWh'">0 kWh</strong><span>Energy Usage</span></div>
+            <div class="kpi"><strong th:text="${passport.footprint.energyKwhPerPiece} + ' kWh'">0 kWh</strong><span>Energy Consumed</span></div>
             <div class="kpi"><strong th:text="${passport.footprint.co2eKgPerPiece} + ' kg'">0 kg</strong><span>CO2e Emissions</span></div>
         </div>
     </div>
 
     <div class="card">
-        <h2>Origin by Supply-Chain Step</h2>
-        <div class="step" th:each="s : ${passport.originSteps}">
-            <strong th:text="${s.step}">STEP</strong>
-            <span th:text="${s.facilityName} + ' (' + ${s.regionCity} + ', ' + ${s.country} + ')'">Facility</span>
+        <div class="card-head">
+            <h2>Supply-Chain Origin Journey</h2>
+            <span style="font-size:0.76rem; color:var(--muted);">Verified Lineage</span>
+        </div>
+        <div class="timeline">
+            <div class="t-item" th:each="s : ${passport.originSteps}">
+                <div class="t-dot"></div>
+                <div class="t-step" th:text="${s.step}">STEP</div>
+                <div class="t-fac" th:text="${s.facilityName}">Facility</div>
+                <div class="t-loc" th:text="${s.regionCity} + ', ' + ${s.country}">Location</div>
+            </div>
         </div>
     </div>
 
     <div class="card">
-        <h2>Active Certifications</h2>
+        <div class="card-head">
+            <h2>Active Third-Party Certifications</h2>
+            <span style="font-size:0.76rem; color:var(--muted);">Auto-drops on Expiry</span>
+        </div>
         <div th:if="${#lists.isEmpty(passport.certifications)}" style="color:var(--muted); font-size:0.88rem;">
             No active third-party certifications attached.
         </div>
-        <div th:each="c : ${passport.certifications}">
-            <span class="badge" th:text="${c.certificateType} + ' · ' + ${c.claimType} + ' (valid until ' + ${c.validUntil} + ')'">CERT</span>
+        <div class="cert-list">
+            <div class="cert" th:each="c : ${passport.certifications}">
+                <div class="cert-top" th:text="${c.certificateType} + ' — ' + ${c.claimType}">CERT</div>
+                <div class="cert-sub" th:text="'Issuer: ' + ${c.issuer} + ' · #' + ${c.certificateNumber}">Issuer</div>
+                <div class="cert-sub" th:text="'Valid until ' + ${c.validUntil}">Valid</div>
+            </div>
         </div>
     </div>
 
     <div class="card">
-        <h2>Care, Repair &amp; End-of-Life</h2>
-        <p style="font-size:0.88rem; margin-bottom:6px;"><strong>Care &amp; Repair:</strong> <span th:text="${passport.careAndRepair}">Care</span></p>
-        <p style="font-size:0.88rem;"><strong>End-of-Life:</strong> <span th:text="${passport.endOfLifeGuidance}">Recycle</span></p>
+        <div class="card-head"><h2>Care, Repair &amp; Circularity</h2></div>
+        <div class="info-grid">
+            <div class="info-box"><strong>Care &amp; Repair Instructions</strong><span th:text="${passport.careAndRepair}">Care</span></div>
+            <div class="info-box"><strong>End-of-Life Recycling Guidance</strong><span th:text="${passport.endOfLifeGuidance}">Recycle</span></div>
+        </div>
     </div>
 
     <div class="card" th:if="${passport.additionalAttributes != null and !passport.additionalAttributes.isEmpty()}">
-        <h2>Additional Passport Attributes</h2>
-        <div class="step" th:each="entry : ${passport.additionalAttributes}">
+        <div class="card-head"><h2>Additional Product Attributes</h2></div>
+        <div class="attr-row" th:each="entry : ${passport.additionalAttributes}">
             <strong th:text="${entry.key}">Key</strong>
             <span th:text="${entry.value}">Value</span>
         </div>
     </div>
 
     <div class="footer">
-        Powered by <strong>ThreadTrace</strong> (CSE 444) · Audience: PUBLIC · <a th:href="${jsonUrl}">Download JSON</a>
+        <span>Powered by <strong>ThreadTrace</strong> (CSE 444)</span>
+        <a href="/">Control Portal</a>
+        <a href="/swagger-ui.html">API Docs</a>
+        <a th:href="${jsonUrl}">Raw JSON</a>
     </div>
 </div>
+<script>
+function copyLink(btn) {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = old, 1500);
+    });
+}
+</script>
 </body>
 </html>
