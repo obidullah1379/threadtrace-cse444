@@ -22,14 +22,25 @@
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", sans-serif;
+            font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Inter, sans-serif;
             background: var(--bg);
             color: var(--ink);
             line-height: 1.55;
             -webkit-font-smoothing: antialiased;
         }
+        h1, h2, .display-font {
+            font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes growBar {
+            from { width: 0; }
+        }
         header {
-            background: var(--surface);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border);
             position: sticky; top: 0; z-index: 20;
         }
@@ -39,85 +50,91 @@
         }
         .brand {
             display: flex; align-items: center; gap: 10px;
-            font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; color: var(--plum); text-decoration: none;
+            font-weight: 800; font-size: 1.12rem; letter-spacing: -0.01em; color: var(--plum); text-decoration: none;
         }
         .logo-mark {
-            width: 32px; height: 32px; border-radius: 9px;
+            width: 34px; height: 34px; border-radius: 10px;
             background: linear-gradient(135deg, var(--plum), var(--mauve)); color: #fff;
             display: grid; place-items: center; font-size: 0.85rem; font-weight: 800;
+            box-shadow: 0 4px 12px rgba(82, 33, 87, 0.25);
         }
-        /* Seamless View Switcher Pill */
         .view-switcher {
             display: inline-flex; align-items: center; padding: 4px;
             background: var(--bg); border: 1px solid var(--border); border-radius: 999px; gap: 4px;
         }
         .switch-tab {
-            padding: 7px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
-            text-decoration: none; color: var(--muted); transition: all 0.18s ease;
+            padding: 7px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+            text-decoration: none; color: var(--muted); transition: all 0.2s ease;
+            display: inline-flex; align-items: center; gap: 6px;
         }
-        .switch-tab:hover { color: var(--plum); }
+        .switch-tab:hover { color: var(--plum); background: rgba(82, 33, 87, 0.05); }
         .switch-tab.active {
             background: var(--plum); color: #fff;
-            box-shadow: 0 2px 8px rgba(82, 33, 87, 0.22);
+            box-shadow: 0 3px 10px rgba(82, 33, 87, 0.28);
         }
         .nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
         .btn {
             display: inline-flex; align-items: center; gap: 6px;
             font-size: 0.82rem; font-weight: 600; padding: 8px 14px; border-radius: 9px;
             border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
-            text-decoration: none; cursor: pointer; transition: all 0.15s ease;
+            text-decoration: none; cursor: pointer; transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .btn:hover { background: var(--soft-plum); border-color: var(--mauve); color: var(--plum); }
+        .btn:hover { background: var(--soft-plum); border-color: var(--mauve); color: var(--plum); transform: translateY(-1px); }
         .btn-primary { background: var(--plum); border-color: var(--plum); color: #fff; }
-        .btn-primary:hover { background: var(--mauve); border-color: var(--mauve); color: #fff; }
+        .btn-primary:hover { background: var(--mauve); border-color: var(--mauve); color: #fff; box-shadow: 0 6px 16px rgba(82, 33, 87, 0.22); }
 
         .container { max-width: 1440px; margin: 0 auto; padding: 26px 28px 56px; }
 
         .hero {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 32px 36px;
+            border-radius: 20px;
+            padding: 34px 38px;
             display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap;
-            box-shadow: 0 2px 6px rgba(82, 33, 87, 0.04), 0 12px 30px rgba(82, 33, 87, 0.03);
+            box-shadow: 0 4px 16px rgba(82, 33, 87, 0.05);
             position: relative; overflow: hidden;
+            animation: fadeUp 0.45s ease both;
+            transition: box-shadow 0.25s ease;
         }
+        .hero:hover { box-shadow: 0 16px 36px rgba(82, 33, 87, 0.09); }
         .hero::before {
             content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
             background: linear-gradient(90deg, var(--plum) 0%, var(--mauve) 38%, var(--orchid) 72%, var(--blush) 100%);
         }
         .eyebrow {
-            display: inline-flex; align-items: center; gap: 8px;
-            font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+            display: inline-flex; align-items: center; gap: 7px;
+            font-size: 0.74rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
             color: var(--plum); background: var(--soft-plum); border: 1px solid #E5CEE3;
-            padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+            padding: 5px 13px; border-radius: 999px; margin-bottom: 12px;
         }
-        .hero h1 { font-size: 2.1rem; font-weight: 800; letter-spacing: -0.03em; color: var(--plum); margin-bottom: 8px; }
-        .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.9rem; color: var(--muted); }
+        .hero h1 { font-size: 2.35rem; font-weight: 700; letter-spacing: -0.02em; color: var(--plum); margin-bottom: 8px; }
+        .hero-meta { display: flex; flex-wrap: wrap; gap: 20px; font-size: 0.9rem; color: var(--muted); }
         .hero-meta strong { color: var(--ink); }
         .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
         .pill {
             display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600;
-            padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--ink-2);
+            padding: 5px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--ink-2);
         }
         .pill.verified { background: var(--soft-plum); border-color: #DFC5DC; color: var(--plum); }
         .pill.accent { background: var(--soft-blush); border-color: var(--blush); color: var(--mauve); }
 
         .qr-panel {
             display: flex; align-items: center; gap: 16px;
-            background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+            background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 14px 18px;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
         }
+        .qr-panel:hover { transform: translateY(-2px); border-color: var(--orchid); box-shadow: 0 10px 24px rgba(82, 33, 87, 0.09); }
         .qr-panel img {
-            width: 114px; height: 114px; border-radius: 8px; background: #fff; padding: 4px;
+            width: 116px; height: 116px; border-radius: 10px; background: #fff; padding: 5px;
             border: 1px solid var(--border); display: block;
         }
         .qr-info { display: flex; flex-direction: column; gap: 8px; }
-        .qr-info-title { font-size: 0.86rem; font-weight: 700; color: var(--plum); }
-        .qr-info-sub { font-size: 0.76rem; color: var(--muted); max-width: 175px; }
+        .qr-info-title { font-size: 0.88rem; font-weight: 700; color: var(--plum); display: flex; align-items: center; gap: 6px; }
+        .qr-info-sub { font-size: 0.76rem; color: var(--muted); max-width: 180px; }
         .qr-btns { display: flex; gap: 6px; }
         .btn-sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 7px; }
 
-        .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; margin-top: 22px; }
+        .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px; margin-top: 22px; }
         .col-7 { grid-column: span 7; }
         .col-5 { grid-column: span 5; }
         .col-6 { grid-column: span 6; }
@@ -125,70 +142,95 @@
             .col-7, .col-5, .col-6 { grid-column: span 12; }
             .container, .header-inner { padding-left: 16px; padding-right: 16px; }
             .hero { padding: 24px 20px; }
-            .hero h1 { font-size: 1.55rem; }
+            .hero h1 { font-size: 1.7rem; }
         }
 
         .card {
-            background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-            padding: 24px; box-shadow: 0 1px 3px rgba(82, 33, 87, 0.03);
+            background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+            padding: 24px 26px; box-shadow: 0 2px 6px rgba(82, 33, 87, 0.03);
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+            animation: fadeUp 0.5s ease both;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--blush);
+            box-shadow: 0 14px 32px rgba(82, 33, 87, 0.08);
         }
         .card-head {
             display: flex; justify-content: space-between; align-items: center; gap: 10px;
             margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
         }
-        .card h2 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; color: var(--plum); }
-        .subtitle { font-size: 0.78rem; font-weight: 600; color: var(--mauve); }
+        .card-title-wrap { display: flex; align-items: center; gap: 10px; }
+        .icon-badge {
+            width: 34px; height: 34px; border-radius: 10px;
+            background: var(--soft-plum); color: var(--plum);
+            display: grid; place-items: center; flex-shrink: 0;
+        }
+        .card h2 { font-size: 1.15rem; font-weight: 700; color: var(--plum); letter-spacing: -0.01em; }
+        .subtitle { font-size: 0.76rem; font-weight: 700; color: var(--mauve); background: var(--soft-blush); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--blush); }
 
         .comp-headline { font-size: 1.02rem; font-weight: 600; color: var(--ink-2); margin-bottom: 16px; }
         .bar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-        .bar-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
-        .bar-top { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 700; margin-bottom: 8px; }
-        .bar-top .pct { color: var(--orchid); }
-        .track { height: 9px; background: var(--stone); border-radius: 999px; overflow: hidden; }
-        .fill { height: 100%; background: linear-gradient(90deg, var(--plum), var(--mauve), var(--orchid)); border-radius: 999px; }
+        .bar-box {
+            background: var(--bg); border: 1px solid var(--border); border-radius: 13px; padding: 15px 17px;
+            transition: border-color 0.2s ease;
+        }
+        .bar-box:hover { border-color: var(--orchid); }
+        .bar-top { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 700; margin-bottom: 9px; }
+        .bar-top .pct { color: var(--orchid); font-size: 0.94rem; }
+        .track { height: 10px; background: var(--stone); border-radius: 999px; overflow: hidden; }
+        .fill {
+            height: 100%; background: linear-gradient(90deg, var(--plum), var(--mauve), var(--orchid));
+            border-radius: 999px; animation: growBar 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
 
         .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
         @media (max-width: 560px) { .kpi-row { grid-template-columns: 1fr; } }
         .kpi {
-            background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+            background: var(--bg); border: 1px solid var(--border); border-radius: 13px;
             padding: 18px 14px; text-align: center;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
         }
-        .kpi strong { display: block; font-size: 1.45rem; font-weight: 800; color: var(--plum); letter-spacing: -0.02em; }
-        .kpi span { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+        .kpi:hover { transform: translateY(-2px); border-color: var(--orchid); background: var(--soft-plum); }
+        .kpi-ic { color: var(--mauve); margin-bottom: 6px; display: inline-flex; }
+        .kpi strong { display: block; font-size: 1.42rem; font-weight: 800; color: var(--plum); letter-spacing: -0.02em; }
+        .kpi span { font-size: 0.76rem; font-weight: 600; color: var(--muted); }
 
-        .timeline { position: relative; padding-left: 26px; }
+        .timeline { position: relative; padding-left: 28px; }
         .timeline::before {
-            content: ""; position: absolute; left: 7px; top: 8px; bottom: 10px; width: 2px; background: var(--blush);
+            content: ""; position: absolute; left: 8px; top: 8px; bottom: 10px; width: 2px;
+            background: linear-gradient(180deg, var(--plum), var(--orchid), var(--blush));
         }
-        .t-item { position: relative; padding: 0 0 18px 12px; }
-        .t-item:last-child { padding-bottom: 0; }
+        .t-item { position: relative; padding: 8px 12px 14px 14px; border-radius: 10px; transition: background 0.2s ease; }
+        .t-item:hover { background: var(--bg); }
         .t-dot {
-            position: absolute; left: -24px; top: 5px; width: 12px; height: 12px;
+            position: absolute; left: -25px; top: 13px; width: 12px; height: 12px;
             border-radius: 50%; background: var(--orchid); border: 2px solid #fff;
-            box-shadow: 0 0 0 2px var(--mauve);
+            box-shadow: 0 0 0 2px var(--plum);
         }
         .t-step { font-size: 0.72rem; font-weight: 800; color: var(--mauve); letter-spacing: 0.06em; text-transform: uppercase; }
-        .t-fac { font-size: 0.96rem; font-weight: 700; color: var(--ink); margin-top: 1px; }
+        .t-fac { font-size: 0.98rem; font-weight: 700; color: var(--ink); margin-top: 1px; }
         .t-loc { font-size: 0.84rem; color: var(--muted); }
 
         .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
         .cert {
             background: var(--soft-blush); border: 1px solid var(--blush); border-left: 4px solid var(--plum);
-            border-radius: 10px; padding: 14px 16px;
+            border-radius: 12px; padding: 15px 16px; transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-        .cert-title { font-size: 0.92rem; font-weight: 700; color: var(--plum); }
+        .cert:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(82, 33, 87, 0.08); }
+        .cert-title { font-size: 0.94rem; font-weight: 700; color: var(--plum); }
         .cert-meta { font-size: 0.8rem; color: var(--ink-2); margin-top: 3px; }
 
         .info-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-        .info-tile { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; font-size: 0.88rem; color: var(--ink-2); }
-        .info-tile strong { display: block; font-size: 0.84rem; color: var(--plum); margin-bottom: 6px; }
+        .info-tile { background: var(--bg); border: 1px solid var(--border); border-radius: 13px; padding: 16px 18px; font-size: 0.88rem; color: var(--ink-2); }
+        .info-tile strong { display: block; font-size: 0.86rem; color: var(--plum); margin-bottom: 6px; }
 
         .attr-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
         .attr-table tr { border-bottom: 1px solid var(--border); }
         .attr-table tr:last-child { border-bottom: none; }
-        .attr-table td { padding: 10px 4px; }
+        .attr-table td { padding: 11px 6px; }
         .attr-table td:first-child { font-weight: 600; color: var(--ink); }
-        .attr-table td:last-child { text-align: right; color: var(--mauve); font-family: ui-monospace, Consolas, monospace; font-weight: 600; }
+        .attr-table td:last-child { text-align: right; color: var(--mauve); font-family: ui-monospace, Consolas, monospace; font-weight: 700; }
 
         footer {
             max-width: 1440px; margin: 0 auto; padding: 20px 28px 36px;
@@ -197,18 +239,25 @@
             font-size: 0.8rem; color: var(--muted);
         }
         footer a { color: var(--plum); font-weight: 600; text-decoration: none; }
+        svg { vertical-align: middle; }
     </style>
 </head>
 <body>
 <header>
     <div class="header-inner">
-        <a class="brand" href="/">
+        <a class="brand display-font" href="/">
             <span class="logo-mark">TT</span>
             <span>ThreadTrace</span>
         </a>
         <nav class="view-switcher" aria-label="Workspace Switcher">
-            <a class="switch-tab active" th:href="'/passports/' + ${passport.passportCode}">Digital Product Passport</a>
-            <a class="switch-tab" href="/">Supply-Chain &amp; DPP Platform</a>
+            <a class="switch-tab active" th:href="'/passports/' + ${passport.passportCode}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM18 18h3v3h-3z"/></svg>
+                Digital Product Passport
+            </a>
+            <a class="switch-tab" href="/">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                Supply-Chain &amp; DPP Platform
+            </a>
         </nav>
         <div class="nav-actions">
             <a class="btn" href="/swagger-ui.html" target="_blank">API Docs</a>
@@ -220,7 +269,10 @@
 <div class="container">
     <section class="hero">
         <div style="flex:1; min-width:280px;">
-            <div class="eyebrow">EU Textile Digital Product Passport · Version <span th:text="${passport.version}">1</span></div>
+            <div class="eyebrow">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                EU Textile Digital Product Passport · Version <span th:text="${passport.version}">1</span>
+            </div>
             <h1 th:text="${passport.styleCode}">ST-2026-HOODIE</h1>
             <div class="hero-meta">
                 <span>Passport ID: <strong th:text="${passport.passportCode}">DPP-001</strong></span>
@@ -228,16 +280,25 @@
                 <span>Batch Lot: <strong th:text="${passport.lotCode}">LOT-01</strong></span>
             </div>
             <div class="pills">
-                <span class="pill verified" th:if="${passport.integrityVerified}">&#10003; SHA-256 Hash-Chain Verified</span>
-                <span class="pill accent" th:if="${servedFromCache}">&#9889; Redis Edge Cache HIT</span>
+                <span class="pill verified" th:if="${passport.integrityVerified}">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                    SHA-256 Hash-Chain Verified
+                </span>
+                <span class="pill accent" th:if="${servedFromCache}">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    Redis Edge Cache HIT
+                </span>
                 <span class="pill">Audience View: PUBLIC</span>
             </div>
         </div>
         <div class="qr-panel">
             <img th:src="${qrUrl}" alt="Passport QR Code" loading="lazy"/>
             <div class="qr-info">
-                <div class="qr-info-title">Garment Label QR</div>
-                <div class="qr-info-sub">Scan on mobile or download PNG for garment hangtags.</div>
+                <div class="qr-info-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h7v7h-7z"/></svg>
+                    Dynamic Garment QR
+                </div>
+                <div class="qr-info-sub">Unique QR generated for this passport. Download for hangtags.</div>
                 <div class="qr-btns">
                     <a class="btn btn-sm btn-primary" th:href="${qrUrl}" th:download="${passport.passportCode + '-qr.png'}">Download PNG</a>
                     <button class="btn btn-sm" type="button" onclick="copyLink(this)">Copy URL</button>
@@ -249,7 +310,10 @@
     <div class="bento">
         <section class="card col-7">
             <div class="card-head">
-                <h2>Fibre Composition &amp; Verified Sustainability Claims</h2>
+                <div class="card-title-wrap">
+                    <span class="icon-badge"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+                    <h2>Fibre Composition &amp; Verified Claims</h2>
+                </div>
                 <span class="subtitle">Mass-Balance Substantiated</span>
             </div>
             <p class="comp-headline" th:text="${passport.fibreComposition}">Composition</p>
@@ -267,19 +331,37 @@
 
         <section class="card col-5" th:if="${passport.footprint != null}">
             <div class="card-head">
-                <h2>Environmental Footprint (Per Piece)</h2>
+                <div class="card-title-wrap">
+                    <span class="icon-badge"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+                    <h2>Environmental Footprint</h2>
+                </div>
                 <span class="subtitle" th:text="${passport.footprint.allocationStrategy}">BY_MASS</span>
             </div>
             <div class="kpi-row">
-                <div class="kpi"><strong th:text="${passport.footprint.waterLitersPerPiece} + ' L'">0 L</strong><span>Water Usage</span></div>
-                <div class="kpi"><strong th:text="${passport.footprint.energyKwhPerPiece} + ' kWh'">0 kWh</strong><span>Energy Used</span></div>
-                <div class="kpi"><strong th:text="${passport.footprint.co2eKgPerPiece} + ' kg'">0 kg</strong><span>CO2e Impact</span></div>
+                <div class="kpi">
+                    <span class="kpi-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span>
+                    <strong th:text="${passport.footprint.waterLitersPerPiece} + ' L'">0 L</strong>
+                    <span>Water / Piece</span>
+                </div>
+                <div class="kpi">
+                    <span class="kpi-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+                    <strong th:text="${passport.footprint.energyKwhPerPiece} + ' kWh'">0 kWh</strong>
+                    <span>Energy / Piece</span>
+                </div>
+                <div class="kpi">
+                    <span class="kpi-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
+                    <strong th:text="${passport.footprint.co2eKgPerPiece} + ' kg'">0 kg</strong>
+                    <span>CO2e / Piece</span>
+                </div>
             </div>
         </section>
 
         <section class="card col-6">
             <div class="card-head">
-                <h2>Supply-Chain Origin Journey</h2>
+                <div class="card-title-wrap">
+                    <span class="icon-badge"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                    <h2>Supply-Chain Origin Journey</h2>
+                </div>
                 <span class="subtitle">Tier-1 to Mill Lineage</span>
             </div>
             <div class="timeline">
@@ -294,7 +376,10 @@
 
         <section class="card col-6">
             <div class="card-head">
-                <h2>Active Third-Party Certifications</h2>
+                <div class="card-title-wrap">
+                    <span class="icon-badge"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></span>
+                    <h2>Active Third-Party Certifications</h2>
+                </div>
                 <span class="subtitle">Auto-Invalidated on Expiry</span>
             </div>
             <div th:if="${#lists.isEmpty(passport.certifications)}" style="color:var(--muted); font-size:0.88rem;">
@@ -311,7 +396,10 @@
 
         <section class="card col-7">
             <div class="card-head">
-                <h2>Care, Repair &amp; Circularity Guidance</h2>
+                <div class="card-title-wrap">
+                    <span class="icon-badge"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
+                    <h2>Care, Repair &amp; Circularity Guidance</h2>
+                </div>
                 <span class="subtitle">EU ESPR Textile Standard</span>
             </div>
             <div class="info-stack">
@@ -328,7 +416,10 @@
 
         <section class="card col-5" th:if="${passport.additionalAttributes != null and !passport.additionalAttributes.isEmpty()}">
             <div class="card-head">
-                <h2>Additional Product Attributes</h2>
+                <div class="card-title-wrap">
+                    <span class="icon-badge"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+                    <h2>Additional Product Attributes</h2>
+                </div>
                 <span class="subtitle">Extensible Schema</span>
             </div>
             <table class="attr-table">

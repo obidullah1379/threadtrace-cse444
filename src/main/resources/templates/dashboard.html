@@ -25,15 +25,21 @@
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", sans-serif;
+            font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Inter, sans-serif;
             background: var(--bg);
             color: var(--ink);
             min-height: 100vh;
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
         }
+        h1, h2, .display-font { font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
         header {
-            background: var(--surface);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border);
             position: sticky; top: 0; z-index: 20;
         }
@@ -43,68 +49,68 @@
         }
         .brand {
             display: flex; align-items: center; gap: 10px;
-            font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; color: var(--plum); text-decoration: none;
+            font-weight: 800; font-size: 1.12rem; letter-spacing: -0.01em; color: var(--plum); text-decoration: none;
         }
         .logo-mark {
-            width: 32px; height: 32px; border-radius: 9px;
+            width: 34px; height: 34px; border-radius: 10px;
             background: linear-gradient(135deg, var(--plum), var(--mauve)); color: #fff;
             display: grid; place-items: center; font-size: 0.85rem; font-weight: 800;
+            box-shadow: 0 4px 12px rgba(82, 33, 87, 0.25);
         }
-        /* Seamless View Switcher Pill */
         .view-switcher {
             display: inline-flex; align-items: center; padding: 4px;
             background: var(--bg); border: 1px solid var(--border); border-radius: 999px; gap: 4px;
         }
         .switch-tab {
-            padding: 7px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
-            text-decoration: none; color: var(--muted); transition: all 0.18s ease;
+            padding: 7px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+            text-decoration: none; color: var(--muted); transition: all 0.2s ease;
+            display: inline-flex; align-items: center; gap: 6px;
         }
-        .switch-tab:hover { color: var(--plum); }
+        .switch-tab:hover { color: var(--plum); background: rgba(82, 33, 87, 0.05); }
         .switch-tab.active {
             background: var(--plum); color: #fff;
-            box-shadow: 0 2px 8px rgba(82, 33, 87, 0.22);
+            box-shadow: 0 3px 10px rgba(82, 33, 87, 0.28);
         }
         .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
         .btn {
             display: inline-flex; align-items: center; gap: 6px;
             background: var(--surface); color: var(--ink-2); border: 1px solid var(--border);
             padding: 8px 14px; border-radius: 9px; font-size: 0.82rem; font-weight: 600;
-            cursor: pointer; transition: all 0.15s ease; text-decoration: none;
+            cursor: pointer; transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1); text-decoration: none;
         }
-        .btn:hover { background: var(--soft-plum); border-color: var(--mauve); color: var(--plum); }
+        .btn:hover { background: var(--soft-plum); border-color: var(--mauve); color: var(--plum); transform: translateY(-1px); }
         .btn.primary { background: var(--plum); border-color: var(--plum); color: #fff; }
-        .btn.primary:hover { background: var(--mauve); border-color: var(--mauve); color: #fff; }
-        .btn.active { background: var(--orchid); border-color: var(--orchid); color: #fff; }
+        .btn.primary:hover { background: var(--mauve); border-color: var(--mauve); color: #fff; box-shadow: 0 6px 16px rgba(82, 33, 87, 0.22); }
+        .btn.active { background: var(--orchid); border-color: var(--orchid); color: #fff; box-shadow: 0 4px 12px rgba(194, 100, 154, 0.32); }
 
         main { max-width: 1440px; margin: 0 auto; padding: 24px 28px 56px; }
-        @media (max-width: 768px) {
-            main, .header-inner { padding-left: 16px; padding-right: 16px; }
-        }
+        @media (max-width: 768px) { main, .header-inner { padding-left: 16px; padding-right: 16px; } }
 
-        /* Executive KPI Strip */
         .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
         @media (max-width: 900px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 520px) { .kpi-strip { grid-template-columns: 1fr; } }
         .stat-card {
-            background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-            padding: 18px 20px; box-shadow: 0 1px 3px rgba(82, 33, 87, 0.03);
+            background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+            padding: 18px 22px; box-shadow: 0 2px 6px rgba(82, 33, 87, 0.03);
             position: relative; overflow: hidden;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+            animation: fadeUp 0.4s ease both;
         }
+        .stat-card:hover { transform: translateY(-3px); border-color: var(--blush); box-shadow: 0 12px 26px rgba(82, 33, 87, 0.08); }
         .stat-card::after {
             content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
             background: linear-gradient(90deg, var(--plum), var(--orchid), var(--blush));
-            opacity: 0.7;
         }
-        .stat-label { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-        .stat-value { font-size: 1.6rem; font-weight: 800; color: var(--plum); margin-top: 4px; letter-spacing: -0.02em; }
+        .stat-top { display: flex; justify-content: space-between; align-items: center; }
+        .stat-label { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+        .stat-value { font-size: 1.7rem; font-weight: 800; color: var(--plum); margin-top: 4px; letter-spacing: -0.02em; }
         .stat-sub { font-size: 0.78rem; color: var(--mauve); font-weight: 600; margin-top: 2px; }
 
-        /* Role Switcher Bar */
         .role-bar {
-            background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+            background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
             padding: 16px 22px; margin-bottom: 22px;
             display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
-            box-shadow: 0 1px 3px rgba(82, 33, 87, 0.03);
+            box-shadow: 0 2px 6px rgba(82, 33, 87, 0.03);
         }
         .role-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
         .status-pill {
@@ -112,74 +118,106 @@
             background: var(--soft-plum); color: var(--plum); border: 1px solid #DFC5DC;
         }
 
-        /* Full-width 12-col Dashboard Grid */
-        .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px; }
+        .span-12 { grid-column: span 12; }
         .span-6 { grid-column: span 6; }
         .span-7 { grid-column: span 7; }
         .span-5 { grid-column: span 5; }
         @media (max-width: 1024px) { .span-6, .span-7, .span-5 { grid-column: span 12; } }
 
         .card {
-            background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-            padding: 22px 24px; display: flex; flex-direction: column; gap: 14px;
-            box-shadow: 0 1px 3px rgba(82, 33, 87, 0.03);
+            background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+            padding: 24px 26px; display: flex; flex-direction: column; gap: 15px;
+            box-shadow: 0 2px 6px rgba(82, 33, 87, 0.03);
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+            animation: fadeUp 0.5s ease both;
         }
+        .card:hover { transform: translateY(-2px); border-color: var(--blush); box-shadow: 0 14px 30px rgba(82, 33, 87, 0.07); }
         .card-head {
             display: flex; justify-content: space-between; align-items: center; gap: 10px;
             padding-bottom: 12px; border-bottom: 1px solid var(--border);
         }
-        .card h2 { font-size: 1.04rem; font-weight: 700; color: var(--plum); letter-spacing: -0.01em; }
+        .card-title-wrap { display: flex; align-items: center; gap: 10px; }
+        .icon-badge {
+            width: 34px; height: 34px; border-radius: 10px;
+            background: var(--soft-plum); color: var(--plum);
+            display: grid; place-items: center; flex-shrink: 0;
+        }
+        .card h2 { font-size: 1.12rem; font-weight: 700; color: var(--plum); letter-spacing: -0.01em; }
         .tag {
             font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
             background: var(--soft-blush); color: var(--mauve); border: 1px solid var(--blush);
         }
 
-        select, input[type="file"] {
+        /* Interactive Blend & Mass-Balance Studio */
+        .studio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
+        @media (max-width: 960px) { .studio-grid { grid-template-columns: 1fr; } }
+        .field { display: flex; flex-direction: column; gap: 6px; }
+        .field label { font-size: 0.8rem; font-weight: 700; color: var(--ink-2); display: flex; justify-content: space-between; }
+        input[type="text"], input[type="number"], select, input[type="file"] {
             width: 100%; padding: 10px 12px; border-radius: 9px;
             background: var(--bg); color: var(--ink); border: 1px solid var(--border);
-            font-size: 0.88rem; font-weight: 500;
+            font-size: 0.88rem; font-weight: 500; transition: border-color 0.15s ease;
         }
+        input:focus, select:focus { outline: none; border-color: var(--orchid); background: #fff; }
+        input[type="range"] {
+            -webkit-appearance: none; appearance: none; width: 100%; height: 8px;
+            border-radius: 999px; background: var(--stone); outline: none; cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%;
+            background: var(--plum); border: 3px solid #fff;
+            box-shadow: 0 2px 8px rgba(82, 33, 87, 0.35); cursor: grab; transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); background: var(--orchid); }
+        .blend-preview {
+            height: 12px; border-radius: 999px; overflow: hidden; display: flex;
+            background: var(--stone); margin-top: 4px;
+        }
+        .blend-org { background: linear-gradient(90deg, var(--plum), var(--mauve)); transition: width 0.12s ease; }
+        .blend-rec { background: linear-gradient(90deg, var(--orchid), var(--blush)); transition: width 0.12s ease; }
+        .slider-box { background: var(--bg); border: 1px solid var(--border); border-radius: 13px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+        .loss-ok { color: var(--plum); font-weight: 700; font-size: 0.8rem; }
+        .loss-warn { color: var(--danger); font-weight: 700; font-size: 0.8rem; }
+
         .output {
-            background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+            background: var(--bg); border: 1px solid var(--border); border-radius: 11px;
             padding: 14px 16px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-            font-size: 0.79rem; color: var(--ink-2); max-height: 320px; overflow: auto; white-space: pre-wrap;
+            font-size: 0.79rem; color: var(--ink-2); max-height: 310px; overflow: auto; white-space: pre-wrap;
         }
         .passport-row {
             background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
             padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+            transition: border-color 0.2s ease;
         }
+        .passport-row:hover { border-color: var(--orchid); }
         .alert-item {
             background: var(--soft-blush); border: 1px solid var(--blush); border-left: 4px solid var(--mauve);
             color: var(--ink); padding: 11px 14px; border-radius: 10px; font-size: 0.84rem;
         }
-        .alert-item.crit {
-            background: var(--danger-bg); border-color: var(--danger-border); border-left-color: var(--danger);
-        }
-        .error-box {
-            background: var(--danger-bg); border: 1px solid var(--danger-border);
-            color: var(--danger); padding: 12px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
-        }
-        .ok-box {
-            background: var(--soft-plum); border: 1px solid #DFC5DC;
-            color: var(--plum); padding: 12px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
-        }
-        .qr-tip {
-            font-size: 0.8rem; color: var(--muted); background: var(--bg);
-            border: 1px dashed var(--blush); border-radius: 10px; padding: 10px 14px;
-        }
+        .alert-item.crit { background: var(--danger-bg); border-color: var(--danger-border); border-left-color: var(--danger); }
+        .error-box { background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger); padding: 12px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; }
+        .ok-box { background: var(--soft-plum); border: 1px solid #DFC5DC; color: var(--plum); padding: 12px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; }
         code { background: var(--soft-plum); padding: 1px 5px; border-radius: 4px; color: var(--plum); font-size: 0.78rem; }
+        svg { vertical-align: middle; }
     </style>
 </head>
 <body>
 <header>
     <div class="header-inner">
-        <a class="brand" href="/">
+        <a class="brand display-font" href="/">
             <span class="logo-mark">TT</span>
             <span>ThreadTrace</span>
         </a>
         <nav class="view-switcher" aria-label="Workspace Switcher">
-            <a class="switch-tab" href="/passports/DPP-NORDIC-2026-001">Digital Product Passport</a>
-            <a class="switch-tab active" href="/">Supply-Chain &amp; DPP Platform</a>
+            <a class="switch-tab" id="navPassportLink" href="/passports/DPP-NORDIC-2026-001">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM18 18h3v3h-3z"/></svg>
+                Digital Product Passport
+            </a>
+            <a class="switch-tab active" href="/">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                Supply-Chain &amp; DPP Platform
+            </a>
         </nav>
         <div class="nav-links">
             <a class="btn" href="/swagger-ui.html" target="_blank">Swagger API ↗</a>
@@ -191,23 +229,23 @@
 <main>
     <section class="kpi-strip">
         <div class="stat-card">
-            <div class="stat-label">Active Passports</div>
+            <div class="stat-top"><span class="stat-label">Active Passports</span><span class="icon-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h7v7h-7z"/></svg></span></div>
             <div class="stat-value" id="kpiPassports">—</div>
             <div class="stat-sub">Redis Edge Cached (QA4)</div>
         </div>
         <div class="stat-card">
-            <div class="stat-label">Tracked Supply Lots</div>
+            <div class="stat-top"><span class="stat-label">Tracked Supply Lots</span><span class="icon-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span></div>
             <div class="stat-value" id="kpiLots">—</div>
             <div class="stat-sub">SHA-256 Hash-Chained</div>
         </div>
         <div class="stat-card">
-            <div class="stat-label">Compliance Alerts</div>
+            <div class="stat-top"><span class="stat-label">Compliance Alerts</span><span class="icon-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span></div>
             <div class="stat-value" id="kpiAlerts">—</div>
             <div class="stat-sub">30-Day Expiry Observer</div>
         </div>
         <div class="stat-card">
-            <div class="stat-label">Active Audience Scope</div>
-            <div class="stat-value" id="kpiRole" style="font-size:1.25rem;">ADMIN</div>
+            <div class="stat-top"><span class="stat-label">Active Audience Scope</span><span class="icon-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span></div>
+            <div class="stat-value" id="kpiRole" style="font-size:1.3rem;">ADMIN</div>
             <div class="stat-sub" id="kpiUser">JWT Authenticated</div>
         </div>
     </section>
@@ -227,22 +265,94 @@
     </section>
 
     <div class="grid">
+        <!-- NEW: Interactive Dynamic Fibre Blend & Mass-Balance Studio -->
+        <section class="card span-12">
+            <div class="card-head">
+                <div class="card-title-wrap">
+                    <span class="icon-badge"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span>
+                    <h2>Interactive Product Blend &amp; Mass-Balance Studio</h2>
+                </div>
+                <span class="tag">Dynamic FR2 · FR4 · FR7 Live Creator</span>
+            </div>
+            <div class="studio-grid">
+                <div class="slider-box">
+                    <div class="field">
+                        <label>Style Code</label>
+                        <input type="text" id="studioStyle" value="ST-2026-ECO-TEE"/>
+                    </div>
+                    <div class="field">
+                        <label>Passport Code</label>
+                        <input type="text" id="studioPassport" value="DPP-CUSTOM-2026-002"/>
+                    </div>
+                    <div class="field">
+                        <label>Total Input Batch (kg)</label>
+                        <input type="number" id="studioQty" value="500" min="50" max="5000"/>
+                    </div>
+                </div>
+
+                <div class="slider-box">
+                    <div class="field">
+                        <label>
+                            <span>Organic Cotton Blend</span>
+                            <span id="orgVal" style="color:var(--plum); font-weight:800;">75%</span>
+                        </label>
+                        <input type="range" id="blendSlider" min="0" max="100" value="75" oninput="syncSliders()"/>
+                        <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--muted);">
+                            <span>Organic: <strong id="orgKg">375 kg</strong></span>
+                            <span>Recycled Poly: <strong id="recVal" style="color:var(--orchid);">25%</strong> (<strong id="recKg">125 kg</strong>)</span>
+                        </div>
+                        <div class="blend-preview">
+                            <div class="blend-org" id="barOrg" style="width:75%"></div>
+                            <div class="blend-rec" id="barRec" style="width:25%"></div>
+                        </div>
+                    </div>
+                    <div class="field" style="margin-top:4px;">
+                        <label>
+                            <span>Cutting Process Loss % (Max Allowed: 12%)</span>
+                            <span id="lossVal" style="color:var(--plum); font-weight:800;">8%</span>
+                        </label>
+                        <input type="range" id="lossSlider" min="0" max="25" value="8" oninput="syncSliders()"/>
+                        <div id="lossStatus" class="loss-ok">&#10003; Within 12% Mass-Balance Limit — Output: 460 kg</div>
+                    </div>
+                </div>
+
+                <div class="slider-box" style="justify-content:space-between; height:100%;">
+                    <div>
+                        <div style="font-size:0.86rem; font-weight:700; color:var(--plum); margin-bottom:6px;">Live Backend Execution</div>
+                        <p style="font-size:0.8rem; color:var(--muted);">
+                            Drag the sliders to customize any garment's Organic/Recycled ratio and Cutting Loss, then publish a real hash-chained lot &amp; live QR Passport. Drag loss &gt; 12% to test live FR4 Mass-Balance flagging!
+                        </p>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <button class="btn primary" style="justify-content:center; padding:11px;" onclick="publishCustomProduct()">
+                            + Create Lot &amp; Publish Live Passport
+                        </button>
+                        <div id="studioResult" style="font-size:0.8rem;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel 1: Passports & Audience Proxy -->
         <section class="card span-6">
             <div class="card-head">
-                <h2>Digital Product Passports &amp; Audience Proxy</h2>
+                <div class="card-title-wrap">
+                    <span class="icon-badge"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h7v7h-7z"/></svg></span>
+                    <h2>Digital Product Passports &amp; Audience Proxy</h2>
+                </div>
                 <span class="tag">FR7 · FR8 · QA3 · QA4</span>
             </div>
-            <div id="passportList">Loading passports...</div>
-            <div class="qr-tip">
-                <strong>Mobile QR Tip:</strong> QR encodes <code th:text="${publicBaseUrl} + '/passports/{code}'">http://localhost:8080/passports/{code}</code>.
-                To scan from a phone on the same Wi-Fi, set <code>THREADTRACE_PUBLIC_BASE_URL=http://&lt;your-PC-IP&gt;:8080</code> in <code>.env</code>.
-            </div>
+            <div id="passportList" style="display:flex; flex-direction:column; gap:10px;">Loading passports...</div>
             <div id="passportAudienceOut" class="output">Click "Inspect Role View" above to compare PUBLIC vs BRAND vs AUDITOR projections (or test Brand Verde 403 cross-brand refusal).</div>
         </section>
 
+        <!-- Panel 2: Traceability, Integrity & Footprint -->
         <section class="card span-6">
             <div class="card-head">
-                <h2>Lineage Tracer, SHA-256 Verifier &amp; Footprint</h2>
+                <div class="card-title-wrap">
+                    <span class="icon-badge"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span>
+                    <h2>Lineage Tracer, SHA-256 Verifier &amp; Footprint</h2>
+                </div>
                 <span class="tag">FR2 · FR3 · FR6 · FR10</span>
             </div>
             <select id="lotSelect"></select>
@@ -256,9 +366,13 @@
             <div id="traceOut" class="output">Select a lot above to run Recursive CTE Backward/Forward Trace, SHA-256 Integrity Check, or Visitor Footprint Roll-up.</div>
         </section>
 
+        <!-- Panel 3: Evidence & Expiry Alerts -->
         <section class="card span-7">
             <div class="card-head">
-                <h2>Compliance Evidence &amp; 30-Day Expiry Alerts</h2>
+                <div class="card-title-wrap">
+                    <span class="icon-badge"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+                    <h2>Compliance Evidence &amp; 30-Day Expiry Alerts</h2>
+                </div>
                 <span class="tag">FR5 · Observer Pattern</span>
             </div>
             <div style="display:flex; gap:8px;">
@@ -268,9 +382,13 @@
             <div id="alertsList" style="display:flex; flex-direction:column; gap:10px;">Loading alerts...</div>
         </section>
 
+        <!-- Panel 4: Bulk CSV/Excel Import -->
         <section class="card span-5">
             <div class="card-head">
-                <h2>Bulk Factory Import (CSV / Excel)</h2>
+                <div class="card-title-wrap">
+                    <span class="icon-badge"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+                    <h2>Bulk Factory Import (CSV / Excel)</h2>
+                </div>
                 <span class="tag">FR9 · Adapter Pattern</span>
             </div>
             <p style="font-size:0.84rem; color:var(--muted);">
@@ -286,6 +404,118 @@
 <script>
 let jwtToken = null;
 let currentUser = null;
+let cachedLots = [];
+
+function syncSliders() {
+    const org = parseInt(document.getElementById('blendSlider').value, 10);
+    const rec = 100 - org;
+    const total = parseFloat(document.getElementById('studioQty').value) || 500;
+    const loss = parseInt(document.getElementById('lossSlider').value, 10);
+    const outQty = Math.round(total * (100 - loss) / 100);
+
+    document.getElementById('orgVal').textContent = org + '%';
+    document.getElementById('recVal').textContent = rec + '%';
+    document.getElementById('orgKg').textContent = Math.round(total * org / 100) + ' kg';
+    document.getElementById('recKg').textContent = Math.round(total * rec / 100) + ' kg';
+    document.getElementById('barOrg').style.width = org + '%';
+    document.getElementById('barRec').style.width = rec + '%';
+    document.getElementById('lossVal').textContent = loss + '%';
+
+    const statusEl = document.getElementById('lossStatus');
+    if (loss > 12) {
+        statusEl.className = 'loss-warn';
+        statusEl.innerHTML = `&#9888; Exceeds 12% Cutting Limit! Mass Balance will FLAG this lot — Output: ${outQty} kg`;
+    } else {
+        statusEl.className = 'loss-ok';
+        statusEl.innerHTML = `&#10003; Within 12% Mass-Balance Limit — Output: ${outQty} kg`;
+    }
+}
+
+async function publishCustomProduct() {
+    const resBox = document.getElementById('studioResult');
+    const orgLot = cachedLots.find(l => l.lotCode === 'LOT-FAB-ORG-001');
+    const recLot = cachedLots.find(l => l.lotCode === 'LOT-FAB-REC-002');
+    if (!orgLot || !recLot) {
+        resBox.innerHTML = `<div class="error-box">Sign in as Admin or Factory Ops first to create custom lots.</div>`;
+        return;
+    }
+
+    const styleCode = document.getElementById('studioStyle').value.trim() || 'ST-CUSTOM';
+    const passportCode = document.getElementById('studioPassport').value.trim() || ('DPP-CUSTOM-' + Math.floor(Math.random()*900+100));
+    const total = parseFloat(document.getElementById('studioQty').value) || 500;
+    const orgPct = parseInt(document.getElementById('blendSlider').value, 10);
+    const recPct = 100 - orgPct;
+    const lossPct = parseInt(document.getElementById('lossSlider').value, 10);
+
+    const orgKg = Math.max(1, Math.round(total * orgPct / 100));
+    const recKg = Math.max(1, Math.round(total * recPct / 100));
+    const actualInput = (orgPct > 0 ? orgKg : 0) + (recPct > 0 ? recKg : 0);
+    const outQty = Math.max(1, Math.round(actualInput * (100 - lossPct) / 100));
+    const lotCode = 'LOT-CUSTOM-' + Date.now().toString().slice(-5);
+
+    const inputs = [];
+    if (orgPct > 0) inputs.push({ parentLotId: orgLot.id, quantityUsed: orgKg });
+    if (recPct > 0) inputs.push({ parentLotId: recLot.id, quantityUsed: recKg });
+
+    resBox.innerHTML = `<div class="ok-box">Executing Mass Balance &amp; publishing passport...</div>`;
+
+    const tr = await api('/api/v1/lots/transform', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            processStep: 'CUT',
+            brandId: '11111111-1111-1111-1111-111111111111',
+            inputs,
+            outputs: [{
+                lotCode,
+                styleCode,
+                materialType: 'CUSTOM_ORGANIC_RECYCLED_BLEND',
+                unit: 'KG',
+                quantity: outQty,
+                claimedOrganicPct: orgPct,
+                claimedRecycledPct: recPct
+            }],
+            violationModeOverride: 'FLAG'
+        })
+    });
+
+    if (!tr.ok) {
+        resBox.innerHTML = `<div class="error-box">Transform failed (HTTP ${tr.status}): ${JSON.stringify(tr.data)}</div>`;
+        return;
+    }
+
+    const createdLot = tr.data.createdLots[0];
+    const pp = await api('/api/v1/passports', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            passportCode,
+            lotId: createdLot.id,
+            styleCode,
+            shipmentRef: 'SHP-EU-CUSTOM-' + Date.now().toString().slice(-4),
+            fibreComposition: `${orgPct}% Certified Organic Cotton, ${recPct}% Certified Recycled Polyester`,
+            additionalAttributes: {
+                customBlendCreated: true,
+                cuttingLossPercent: lossPct + '%',
+                massBalanceFlagged: tr.data.flagged
+            }
+        })
+    });
+
+    if (!pp.ok) {
+        resBox.innerHTML = `<div class="error-box">Passport publish failed (HTTP ${pp.status}): ${JSON.stringify(pp.data)}</div>`;
+        return;
+    }
+
+    await Promise.all([loadPassports(), loadLots()]);
+    const flagMsg = tr.data.flagged ? ` (&#9888; FLAGGED: ${tr.data.flagReason})` : ' (&#10003; Mass Balance Passed)';
+    resBox.innerHTML = `
+        <div class="${tr.data.flagged ? 'error-box' : 'ok-box'}">
+            Published <strong>${passportCode}</strong> v${pp.data.version}${flagMsg}<br/>
+            <a href="/passports/${passportCode}" style="color:inherit; text-decoration:underline; font-weight:800;">Open New Live Passport &amp; QR →</a>
+        </div>`;
+    document.getElementById('studioPassport').value = 'DPP-CUSTOM-2026-' + Math.floor(Math.random()*899 + 100);
+}
 
 async function api(path, options = {}) {
     const headers = Object.assign({}, options.headers || {});
@@ -317,7 +547,7 @@ async function loginAs(username, password, btnEl) {
 
 async function loadPassports() {
     const el = document.getElementById('passportList');
-    const res = await api('/api/v1/passports?size=10');
+    const res = await api('/api/v1/passports?size=20');
     if (!res.ok) {
         el.innerHTML = `<div class="error-box">HTTP ${res.status}: ${JSON.stringify(res.data)}</div>`;
         document.getElementById('kpiPassports').textContent = '0';
@@ -360,9 +590,11 @@ async function loadLots() {
     if (!res.ok) {
         sel.innerHTML = `<option value="">HTTP ${res.status} — No accessible lots</option>`;
         document.getElementById('kpiLots').textContent = '0';
+        cachedLots = [];
         return;
     }
     const items = res.data.content || [];
+    cachedLots = items;
     document.getElementById('kpiLots').textContent = res.data.totalElements ?? items.length;
     if (items.length === 0) {
         sel.innerHTML = `<option value="">No lots visible for ${currentUser.username}</option>`;
@@ -439,6 +671,7 @@ async function uploadImport() {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+    syncSliders();
     const firstBtn = document.querySelector('.role-btns .btn');
     loginAs('admin', 'admin123', firstBtn);
 });
