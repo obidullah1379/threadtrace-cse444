@@ -3,30 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ThreadTrace — Enterprise Supply-Chain &amp; DPP Portal</title>
+    <title>ThreadTrace — Supply-Chain &amp; DPP Platform</title>
     <style>
         :root {
-            --bg: #f8fafc;
-            --surface: #ffffff;
-            --surface-2: #f1f5f9;
-            --ink: #0f172a;
-            --ink-2: #334155;
-            --muted: #64748b;
-            --border: #e2e8f0;
-            --accent: #2563eb;
-            --accent-hover: #1d4ed8;
-            --accent-soft: #eff6ff;
-            --accent-border: #bfdbfe;
-            --indigo: #4f46e5;
-            --ok: #0f766e;
-            --ok-bg: #f0fdfa;
-            --ok-border: #99f6e4;
-            --warn: #b45309;
-            --warn-bg: #fffbeb;
-            --warn-border: #fde68a;
-            --danger: #b91c1c;
-            --danger-bg: #fef2f2;
-            --danger-border: #fecaca;
+            --plum: #522157;
+            --mauve: #8B4C70;
+            --orchid: #C2649A;
+            --blush: #E4C7B7;
+            --stone: #E4DFD9;
+            --bg: #FAF8F6;
+            --surface: #FFFFFF;
+            --ink: #241427;
+            --ink-2: #4A354E;
+            --muted: #78667B;
+            --border: #E4DFD9;
+            --soft-plum: #F7EFF6;
+            --soft-blush: #FBF4F0;
+            --danger: #9F1239;
+            --danger-bg: #FFF1F2;
+            --danger-border: #FECDD3;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -43,56 +38,78 @@
             position: sticky; top: 0; z-index: 20;
         }
         .header-inner {
-            max-width: 1440px; margin: 0 auto; padding: 14px 28px;
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+            max-width: 1440px; margin: 0 auto; padding: 12px 28px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
         }
-        .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; color: var(--ink); }
+        .brand {
+            display: flex; align-items: center; gap: 10px;
+            font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; color: var(--plum); text-decoration: none;
+        }
         .logo-mark {
-            width: 32px; height: 32px; border-radius: 9px; background: var(--ink); color: #fff;
+            width: 32px; height: 32px; border-radius: 9px;
+            background: linear-gradient(135deg, var(--plum), var(--mauve)); color: #fff;
             display: grid; place-items: center; font-size: 0.85rem; font-weight: 800;
         }
-        .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+        /* Seamless View Switcher Pill */
+        .view-switcher {
+            display: inline-flex; align-items: center; padding: 4px;
+            background: var(--bg); border: 1px solid var(--border); border-radius: 999px; gap: 4px;
+        }
+        .switch-tab {
+            padding: 7px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+            text-decoration: none; color: var(--muted); transition: all 0.18s ease;
+        }
+        .switch-tab:hover { color: var(--plum); }
+        .switch-tab.active {
+            background: var(--plum); color: #fff;
+            box-shadow: 0 2px 8px rgba(82, 33, 87, 0.22);
+        }
+        .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
         .btn {
             display: inline-flex; align-items: center; gap: 6px;
             background: var(--surface); color: var(--ink-2); border: 1px solid var(--border);
-            padding: 8px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 600;
+            padding: 8px 14px; border-radius: 9px; font-size: 0.82rem; font-weight: 600;
             cursor: pointer; transition: all 0.15s ease; text-decoration: none;
         }
-        .btn:hover { background: var(--surface-2); border-color: #cbd5e1; color: var(--ink); }
-        .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-        .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
-        .btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+        .btn:hover { background: var(--soft-plum); border-color: var(--mauve); color: var(--plum); }
+        .btn.primary { background: var(--plum); border-color: var(--plum); color: #fff; }
+        .btn.primary:hover { background: var(--mauve); border-color: var(--mauve); color: #fff; }
+        .btn.active { background: var(--orchid); border-color: var(--orchid); color: #fff; }
 
         main { max-width: 1440px; margin: 0 auto; padding: 24px 28px 56px; }
         @media (max-width: 768px) {
             main, .header-inner { padding-left: 16px; padding-right: 16px; }
         }
 
-        /* Top Executive KPI Strip */
-        .kpi-strip {
-            display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px;
-        }
+        /* Executive KPI Strip */
+        .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
         @media (max-width: 900px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 520px) { .kpi-strip { grid-template-columns: 1fr; } }
         .stat-card {
             background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-            padding: 18px 20px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+            padding: 18px 20px; box-shadow: 0 1px 3px rgba(82, 33, 87, 0.03);
+            position: relative; overflow: hidden;
         }
-        .stat-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-        .stat-value { font-size: 1.55rem; font-weight: 800; color: var(--ink); margin-top: 4px; letter-spacing: -0.02em; }
-        .stat-sub { font-size: 0.78rem; color: var(--accent); font-weight: 600; margin-top: 2px; }
+        .stat-card::after {
+            content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--plum), var(--orchid), var(--blush));
+            opacity: 0.7;
+        }
+        .stat-label { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+        .stat-value { font-size: 1.6rem; font-weight: 800; color: var(--plum); margin-top: 4px; letter-spacing: -0.02em; }
+        .stat-sub { font-size: 0.78rem; color: var(--mauve); font-weight: 600; margin-top: 2px; }
 
         /* Role Switcher Bar */
         .role-bar {
             background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
             padding: 16px 22px; margin-bottom: 22px;
             display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+            box-shadow: 0 1px 3px rgba(82, 33, 87, 0.03);
         }
         .role-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
         .status-pill {
             font-size: 0.8rem; font-weight: 700; padding: 6px 14px; border-radius: 999px;
-            background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);
+            background: var(--soft-plum); color: var(--plum); border: 1px solid #DFC5DC;
         }
 
         /* Full-width 12-col Dashboard Grid */
@@ -105,16 +122,16 @@
         .card {
             background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
             padding: 22px 24px; display: flex; flex-direction: column; gap: 14px;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+            box-shadow: 0 1px 3px rgba(82, 33, 87, 0.03);
         }
         .card-head {
             display: flex; justify-content: space-between; align-items: center; gap: 10px;
             padding-bottom: 12px; border-bottom: 1px solid var(--border);
         }
-        .card h2 { font-size: 1.04rem; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+        .card h2 { font-size: 1.04rem; font-weight: 700; color: var(--plum); letter-spacing: -0.01em; }
         .tag {
             font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
-            background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+            background: var(--soft-blush); color: var(--mauve); border: 1px solid var(--blush);
         }
 
         select, input[type="file"] {
@@ -123,7 +140,7 @@
             font-size: 0.88rem; font-weight: 500;
         }
         .output {
-            background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+            background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
             padding: 14px 16px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
             font-size: 0.79rem; color: var(--ink-2); max-height: 320px; overflow: auto; white-space: pre-wrap;
         }
@@ -132,7 +149,7 @@
             padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
         }
         .alert-item {
-            background: var(--warn-bg); border: 1px solid var(--warn-border); border-left: 4px solid var(--warn);
+            background: var(--soft-blush); border: 1px solid var(--blush); border-left: 4px solid var(--mauve);
             color: var(--ink); padding: 11px 14px; border-radius: 10px; font-size: 0.84rem;
         }
         .alert-item.crit {
@@ -143,33 +160,35 @@
             color: var(--danger); padding: 12px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
         }
         .ok-box {
-            background: var(--ok-bg); border: 1px solid var(--ok-border);
-            color: var(--ok); padding: 12px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+            background: var(--soft-plum); border: 1px solid #DFC5DC;
+            color: var(--plum); padding: 12px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
         }
         .qr-tip {
             font-size: 0.8rem; color: var(--muted); background: var(--bg);
-            border: 1px dashed #cbd5e1; border-radius: 10px; padding: 10px 14px;
+            border: 1px dashed var(--blush); border-radius: 10px; padding: 10px 14px;
         }
-        code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; color: var(--ink); font-size: 0.78rem; }
+        code { background: var(--soft-plum); padding: 1px 5px; border-radius: 4px; color: var(--plum); font-size: 0.78rem; }
     </style>
 </head>
 <body>
 <header>
     <div class="header-inner">
-        <div class="brand">
+        <a class="brand" href="/">
             <span class="logo-mark">TT</span>
-            <span>ThreadTrace <span style="font-weight:500; color:var(--muted);">· Supply-Chain &amp; DPP Platform</span></span>
-        </div>
+            <span>ThreadTrace</span>
+        </a>
+        <nav class="view-switcher" aria-label="Workspace Switcher">
+            <a class="switch-tab" href="/passports/DPP-NORDIC-2026-001">Digital Product Passport</a>
+            <a class="switch-tab active" href="/">Supply-Chain &amp; DPP Platform</a>
+        </nav>
         <div class="nav-links">
-            <a class="btn primary" href="/passports/DPP-NORDIC-2026-001" target="_blank">Open Public Passport ↗</a>
-            <a class="btn" href="/swagger-ui.html" target="_blank">Swagger API Docs ↗</a>
-            <a class="btn" href="/actuator/health" target="_blank">System Health ↗</a>
+            <a class="btn" href="/swagger-ui.html" target="_blank">Swagger API ↗</a>
+            <a class="btn" href="/actuator/health" target="_blank">Health ↗</a>
         </div>
     </div>
 </header>
 
 <main>
-    <!-- Executive Summary KPIs -->
     <section class="kpi-strip">
         <div class="stat-card">
             <div class="stat-label">Active Passports</div>
@@ -193,10 +212,9 @@
         </div>
     </section>
 
-    <!-- One-Click JWT Role Switcher -->
     <section class="role-bar">
         <div>
-            <div style="font-weight:700; font-size:0.94rem;">One-Click JWT Role Switcher <span style="font-weight:500; color:var(--muted);">— Test FR8 Audience Views &amp; QA3 Cross-Brand Isolation</span></div>
+            <div style="font-weight:700; font-size:0.94rem; color:var(--plum);">One-Click JWT Role Switcher <span style="font-weight:500; color:var(--muted);">— Test FR8 Audience Views &amp; QA3 Cross-Brand Isolation</span></div>
             <div class="role-btns">
                 <button class="btn" onclick="loginAs('admin','admin123', this)">Admin</button>
                 <button class="btn" onclick="loginAs('factory','factory123', this)">Factory Ops</button>
@@ -209,7 +227,6 @@
     </section>
 
     <div class="grid">
-        <!-- Panel 1: Passports & Audience Proxy -->
         <section class="card span-6">
             <div class="card-head">
                 <h2>Digital Product Passports &amp; Audience Proxy</h2>
@@ -223,7 +240,6 @@
             <div id="passportAudienceOut" class="output">Click "Inspect Role View" above to compare PUBLIC vs BRAND vs AUDITOR projections (or test Brand Verde 403 cross-brand refusal).</div>
         </section>
 
-        <!-- Panel 2: Traceability, Integrity & Footprint -->
         <section class="card span-6">
             <div class="card-head">
                 <h2>Lineage Tracer, SHA-256 Verifier &amp; Footprint</h2>
@@ -240,7 +256,6 @@
             <div id="traceOut" class="output">Select a lot above to run Recursive CTE Backward/Forward Trace, SHA-256 Integrity Check, or Visitor Footprint Roll-up.</div>
         </section>
 
-        <!-- Panel 3: Evidence & Expiry Alerts -->
         <section class="card span-7">
             <div class="card-head">
                 <h2>Compliance Evidence &amp; 30-Day Expiry Alerts</h2>
@@ -253,7 +268,6 @@
             <div id="alertsList" style="display:flex; flex-direction:column; gap:10px;">Loading alerts...</div>
         </section>
 
-        <!-- Panel 4: Bulk CSV/Excel Import -->
         <section class="card span-5">
             <div class="card-head">
                 <h2>Bulk Factory Import (CSV / Excel)</h2>
@@ -322,11 +336,11 @@ async function loadPassports() {
     el.innerHTML = items.map(p => `
         <div class="passport-row">
             <div>
-                <div style="font-weight:700; color:var(--ink);">${p.passportCode} <span class="tag">v${p.version}</span></div>
+                <div style="font-weight:700; color:var(--plum);">${p.passportCode} <span class="tag">v${p.version}</span></div>
                 <div style="font-size:0.8rem; color:var(--muted);">Style: ${p.styleCode} · Shipment: ${p.shipmentRef}</div>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <a class="btn primary" href="/passports/${p.passportCode}" target="_blank">Public Passport</a>
+                <a class="btn primary" href="/passports/${p.passportCode}">Open Passport</a>
                 <a class="btn" href="/passports/${p.passportCode}/qr.png" download="${p.passportCode}-qr.png">QR PNG</a>
                 <button class="btn" onclick="inspectPassport('${p.passportCode}')">Inspect Role View</button>
             </div>
