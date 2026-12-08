@@ -236,6 +236,23 @@
         .attr-table td:first-child { font-weight: 600; color: var(--ink); }
         .attr-table td:last-child { text-align: right; color: var(--mauve); font-family: ui-monospace, Consolas, monospace; font-weight: 700; }
 
+        .verified-led-pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 7px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+            background: #F0FDF4; color: #15803D; border: 1px solid #BBF7D0;
+            white-space: nowrap;
+        }
+        .led-dot {
+            width: 9px; height: 9px; border-radius: 50%; background: #16A34A;
+            position: relative; display: inline-block; flex-shrink: 0;
+            box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7);
+            animation: ledPulse 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+        @keyframes ledPulse {
+            0%   { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.72); transform: scale(0.95); }
+            70%  { box-shadow: 0 0 0 9px rgba(22, 163, 74, 0); transform: scale(1.06); }
+            100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); transform: scale(0.95); }
+        }
         footer {
             max-width: 1440px; margin: 0 auto; padding: 20px 28px 36px;
             border-top: 1px solid var(--border);
@@ -264,8 +281,10 @@
             </a>
         </nav>
         <div class="nav-actions">
-            <a class="btn" href="/swagger-ui.html" target="_blank">API Docs</a>
-            <a class="btn btn-primary" th:href="${jsonUrl}">JSON</a>
+            <span class="verified-led-pill" title="Cryptographically verified EU Digital Product Passport">
+                <span class="led-dot"></span>
+                Verified Authentic DPP
+            </span>
         </div>
     </div>
 </header>

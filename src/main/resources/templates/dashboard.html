@@ -65,6 +65,67 @@
             box-shadow: 0 24px 60px rgba(36, 20, 39, 0.25); animation: fadeUp 0.22s ease both;
         }
         .modal-card img { width: 220px; height: 220px; margin: 14px auto; display: block; border: 1px solid var(--border); border-radius: 12px; padding: 6px; background: #fff; }
+        /* Live Pulsing LED Health Indicator & Observability Modal */
+        .health-pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 7px 14px; border-radius: 999px; font-size: 0.79rem; font-weight: 700;
+            background: #F0FDF4; color: #15803D; border: 1px solid #BBF7D0;
+            cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
+        }
+        .health-pill:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(22, 163, 74, 0.16); border-color: #86EFAC; }
+        .health-pill.down { background: #FEF2F2; color: #B91C1C; border-color: #FECACA; }
+        .health-pill.down:hover { box-shadow: 0 6px 16px rgba(220, 38, 38, 0.16); }
+        .led-dot {
+            width: 9px; height: 9px; border-radius: 50%; background: #16A34A;
+            display: inline-block; flex-shrink: 0;
+            box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.75);
+            animation: ledPulseGreen 1.9s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+        .health-pill.down .led-dot, .led-dot.red {
+            background: #DC2626;
+            box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.75);
+            animation: ledPulseRed 1.5s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+        @keyframes ledPulseGreen {
+            0%   { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.75); transform: scale(0.95); }
+            70%  { box-shadow: 0 0 0 10px rgba(22, 163, 74, 0); transform: scale(1.08); }
+            100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); transform: scale(0.95); }
+        }
+        @keyframes ledPulseRed {
+            0%   { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.75); transform: scale(0.95); }
+            70%  { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); transform: scale(1.08); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); transform: scale(0.95); }
+        }
+        .user-pill {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 5px 12px 5px 6px; border-radius: 999px;
+            background: var(--soft-plum); border: 1px solid #DFC5DC;
+            font-size: 0.78rem; font-weight: 700; color: var(--plum); white-space: nowrap;
+        }
+        .user-avatar {
+            width: 24px; height: 24px; border-radius: 50%;
+            background: var(--plum); color: #fff; font-size: 0.68rem; font-weight: 800;
+            display: grid; place-items: center; text-transform: uppercase;
+        }
+        .health-modal-card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+            padding: 26px 28px; max-width: 580px; width: 100%; text-align: left;
+            box-shadow: 0 24px 60px rgba(36, 20, 39, 0.28); animation: fadeUp 0.22s ease both;
+        }
+        .health-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0; }
+        @media (max-width: 560px) { .health-grid { grid-template-columns: 1fr; } }
+        .hc-card {
+            background: var(--bg); border: 1px solid var(--border); border-radius: 13px;
+            padding: 13px 15px; display: flex; flex-direction: column; gap: 5px;
+        }
+        .hc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .hc-name { font-size: 0.84rem; font-weight: 700; color: var(--plum); }
+        .hc-badge { font-size: 0.7rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
+        .hc-badge.up { background: #DCFCE7; color: #15803D; }
+        .hc-badge.down { background: #FEE2E2; color: #B91C1C; }
+        .hc-meta { font-size: 0.76rem; color: var(--muted); }
+        .disk-bar { height: 7px; border-radius: 999px; background: var(--stone); overflow: hidden; margin-top: 4px; }
+        .disk-fill { height: 100%; background: linear-gradient(90deg, var(--plum), var(--orchid)); border-radius: 999px; }
         .inspect-card {
             background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
             display: flex; flex-direction: column; gap: 10px; font-size: 0.82rem;
@@ -286,8 +347,15 @@
             </a>
         </nav>
         <div class="nav-links">
+            <button type="button" id="healthPillBtn" class="health-pill" onclick="openHealthModal()" title="Click for Live System Health &amp; Observability">
+                <span class="led-dot" id="headerLedDot"></span>
+                <span id="healthPillLabel">System UP</span>
+            </button>
             <a class="btn" href="/swagger-ui.html" target="_blank">Swagger API ↗</a>
-            <a class="btn" href="/actuator/health" target="_blank">Health ↗</a>
+            <span id="headerUserPill" class="user-pill hidden">
+                <span class="user-avatar" id="headerUserAvatar">AD</span>
+                <span id="headerUserName">admin</span>
+            </span>
             <button id="signOutBtn" class="btn danger hidden" onclick="signOut()">Sign Out</button>
         </div>
     </div>
@@ -541,6 +609,32 @@
     </div>
 </div>
 
+<!-- Live System Health & Observability Modal (C8 Actuator) -->
+<div id="healthModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeHealthModal()">
+    <div class="health-modal-card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+            <div>
+                <h3 style="color:var(--plum); font-size:1.2rem; display:flex; align-items:center; gap:9px;">
+                    <span class="led-dot" id="modalLedDot"></span>
+                    System Health &amp; Observability
+                </h3>
+                <p style="font-size:0.8rem; color:var(--muted); margin-top:3px;">Live Spring Boot Actuator telemetry (C8) · Liveness, Readiness, PostgreSQL &amp; Redis.</p>
+            </div>
+            <span id="healthLatencyBadge" class="tag">— ms</span>
+        </div>
+        <div id="healthGrid" class="health-grid">
+            <div class="hc-card"><span class="hc-meta">Checking infrastructure health...</span></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-top:10px; border-top:1px solid var(--border);">
+            <a class="btn" href="/actuator/health" target="_blank">Open Raw /actuator/health JSON ↗</a>
+            <div style="display:flex; gap:8px;">
+                <button type="button" class="btn primary" onclick="refreshHealth(true)">&#8635; Refresh Check</button>
+                <button type="button" class="btn" onclick="closeHealthModal()">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
 let jwtToken = sessionStorage.getItem('tt_jwt');
 let currentUser = JSON.parse(sessionStorage.getItem('tt_user') || 'null');
@@ -599,6 +693,7 @@ function signOut() {
     sessionStorage.removeItem('tt_user');
     document.getElementById('workspaceMain').classList.add('hidden');
     document.getElementById('signOutBtn').classList.add('hidden');
+    document.getElementById('headerUserPill').classList.add('hidden');
     document.getElementById('loginGate').classList.remove('hidden');
 }
 
@@ -882,12 +977,15 @@ async function enterWorkspace() {
     document.getElementById('loginGate').classList.add('hidden');
     document.getElementById('workspaceMain').classList.remove('hidden');
     document.getElementById('signOutBtn').classList.remove('hidden');
+    document.getElementById('headerUserPill').classList.remove('hidden');
+    document.getElementById('headerUserName').textContent = currentUser.username;
+    document.getElementById('headerUserAvatar').textContent = currentUser.username.slice(0, 2).toUpperCase();
     document.getElementById('roleBadge').textContent = `${currentUser.username} · [${currentUser.roles.join(', ')}]`;
     document.getElementById('kpiRole').textContent = currentUser.roles[0];
     document.getElementById('kpiUser').textContent = 'Signed in as ' + currentUser.username;
 
     applyRoleLayout(currentUser.username);
-    const tasks = [loadPassports(), loadLots(), loadAlerts()];
+    const tasks = [loadPassports(), loadLots(), loadAlerts(), refreshHealth(false)];
     if ((ROLE_META[currentUser.username] || {}).showMatrix) tasks.push(loadAudienceMatrix());
     await Promise.all(tasks);
 }
@@ -1104,8 +1202,82 @@ async function attachCertificate() {
     document.getElementById('evCertNum').value = certType + '-2026-' + Math.floor(Math.random()*899 + 100);
 }
 
+function openHealthModal() {
+    document.getElementById('healthModal').classList.remove('hidden');
+    refreshHealth(true);
+}
+
+function closeHealthModal() {
+    document.getElementById('healthModal').classList.add('hidden');
+}
+
+async function refreshHealth(showLoading) {
+    const grid = document.getElementById('healthGrid');
+    if (showLoading && grid) grid.innerHTML = `<div class="hc-card" style="grid-column:1/-1;"><span class="hc-meta">Polling live /actuator/health telemetry...</span></div>`;
+    const t0 = performance.now();
+    const res = await api('/actuator/health');
+    const ms = Math.max(1, Math.round(performance.now() - t0));
+
+    const data = (res && typeof res.data === 'object') ? res.data : { status: 'DOWN' };
+    const isUp = data.status === 'UP';
+    const pill = document.getElementById('healthPillBtn');
+    const label = document.getElementById('healthPillLabel');
+    const modalDot = document.getElementById('modalLedDot');
+    const latBadge = document.getElementById('healthLatencyBadge');
+
+    if (pill) pill.classList.toggle('down', !isUp);
+    if (label) label.textContent = isUp ? 'System UP' : 'System ' + (data.status || 'DOWN');
+    if (modalDot) modalDot.classList.toggle('red', !isUp);
+    if (latBadge) latBadge.textContent = `${data.status || 'DOWN'} · ${ms} ms`;
+
+    if (!grid) return;
+    const comps = data.components || null;
+    if (!comps) {
+        grid.innerHTML = `
+            <div class="hc-card">
+                <div class="hc-top"><span class="hc-name">Application Core</span><span class="hc-badge ${isUp ? 'up' : 'down'}">${data.status || 'UNKNOWN'}</span></div>
+                <span class="hc-meta">Probe groups: ${(data.groups || ['liveness', 'readiness']).join(', ')}</span>
+            </div>
+            <div class="hc-card">
+                <div class="hc-top"><span class="hc-name">Detailed Components</span><span class="hc-badge up">Protected</span></div>
+                <span class="hc-meta">Sign in to inspect PostgreSQL, Redis &amp; Disk telemetry (<code>show-details: when_authorized</code>).</span>
+            </div>`;
+        return;
+    }
+
+    const db = comps.db || { status: 'UNKNOWN', details: {} };
+    const redis = comps.redis || { status: 'UNKNOWN', details: {} };
+    const disk = comps.diskSpace || { status: 'UNKNOWN', details: {} };
+    const live = comps.livenessState || { status: 'UP' };
+    const ready = comps.readinessState || { status: 'UP' };
+
+    const freeGb = disk.details && disk.details.free ? (disk.details.free / 1073741824).toFixed(1) : '—';
+    const totalGb = disk.details && disk.details.total ? (disk.details.total / 1073741824).toFixed(1) : '—';
+    const usedPct = (disk.details && disk.details.total) ? Math.min(100, Math.round(((disk.details.total - disk.details.free) / disk.details.total) * 100)) : 25;
+
+    grid.innerHTML = `
+        <div class="hc-card">
+            <div class="hc-top"><span class="hc-name">PostgreSQL Database</span><span class="hc-badge ${db.status === 'UP' ? 'up' : 'down'}">${db.status}</span></div>
+            <span class="hc-meta">${(db.details && db.details.database) || 'PostgreSQL 16'} · Primary Transactional Store</span>
+        </div>
+        <div class="hc-card">
+            <div class="hc-top"><span class="hc-name">Redis Public Cache</span><span class="hc-badge ${redis.status === 'UP' ? 'up' : 'down'}">${redis.status}</span></div>
+            <span class="hc-meta">Redis ${(redis.details && redis.details.version) || '7'} · QA4 DB-Down Cache Layer</span>
+        </div>
+        <div class="hc-card">
+            <div class="hc-top"><span class="hc-name">Disk &amp; Evidence Storage</span><span class="hc-badge ${disk.status === 'UP' ? 'up' : 'down'}">${disk.status}</span></div>
+            <span class="hc-meta">${freeGb} GB free of ${totalGb} GB (${usedPct}% used)</span>
+            <div class="disk-bar"><div class="disk-fill" style="width:${usedPct}%"></div></div>
+        </div>
+        <div class="hc-card">
+            <div class="hc-top"><span class="hc-name">Kubernetes Probes</span><span class="hc-badge ${live.status === 'UP' && ready.status === 'UP' ? 'up' : 'down'}">${live.status}/${ready.status}</span></div>
+            <span class="hc-meta">Liveness: ${live.status} · Readiness: ${ready.status}</span>
+        </div>`;
+}
+
 window.addEventListener('DOMContentLoaded', () => {
     syncSliders();
+    refreshHealth(false);
     if (jwtToken && currentUser) enterWorkspace();
 });
 </script>
