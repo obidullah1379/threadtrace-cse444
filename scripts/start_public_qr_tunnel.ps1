@@ -8,7 +8,7 @@
     powershell -ExecutionPolicy Bypass -File .\scripts\start_public_qr_tunnel.ps1
 #>
 
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"
 
 Write-Host "=== ThreadTrace Public Mobile QR Tunnel (Cloudflare Quick Tunnel) ===" -ForegroundColor Cyan
 
