@@ -59,6 +59,7 @@ services:
       THREADTRACE_SECURITY_JWT_ISSUER: ${JWT_ISSUER:-threadtrace}
       THREADTRACE_STORAGE_MODE: ${THREADTRACE_STORAGE_MODE:-local}
       THREADTRACE_STORAGE_LOCAL_DIR: /app/storage/evidence
+      THREADTRACE_PUBLIC_BASE_URL: ${THREADTRACE_PUBLIC_BASE_URL:-http://localhost:8080}
     volumes:
       - evidence_data:/app/storage/evidence
     ports:
