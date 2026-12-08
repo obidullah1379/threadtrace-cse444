@@ -51,16 +51,11 @@ public class PublicPassportWebController {
         response.setHeader("Cache-Control", "public, max-age=300");
         response.setHeader("X-ThreadTrace-Cache", payload.servedFromCache() ? "HIT" : "MISS");
 
-        List<Integer> versions;
-        try {
-            versions = passportService.listVersions(passportCode).stream()
-                    .map(PassportService.PassportSummaryDto::version)
-                    .toList();
-            if (versions.isEmpty()) versions = List.of(payload.document().version());
-        } catch (Exception ex) {
-            // QA4: Gracefully survive PostgreSQL downtime when served from Redis cache
-            versions = List.of(payload.document().version());
-        }
+        // QA4: Derive sequential versions [1..current] in-memory with ZERO DB queries
+        // so DB-down cache hits never wait on HikariCP connection timeout!
+        List<Integer> versions = java.util.stream.IntStream.rangeClosed(1, Math.max(1, payload.document().version()))
+                .boxed()
+                .toList();
 
         model.addAttribute("passport", payload.document());
         model.addAttribute("availableVersions", versions);
