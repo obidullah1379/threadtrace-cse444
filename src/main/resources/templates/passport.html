@@ -289,6 +289,13 @@
                     Redis Edge Cache HIT
                 </span>
                 <span class="pill">Audience View: PUBLIC</span>
+                <span class="pill" style="gap:4px; padding:3px 8px;" th:if="${availableVersions != null}">
+                    <span style="font-size:0.72rem; color:var(--muted); margin-right:2px;">Versions:</span>
+                    <a th:each="v : ${availableVersions}"
+                       th:href="'/passports/' + ${passport.passportCode} + '?version=' + ${v}"
+                       th:text="'v' + ${v}"
+                       th:style="${v == passport.version} ? 'background:var(--plum);color:#fff;padding:2px 8px;border-radius:999px;text-decoration:none;font-size:0.74rem;' : 'color:var(--plum);padding:2px 7px;border-radius:999px;text-decoration:none;font-size:0.74rem;'">v1</a>
+                </span>
             </div>
         </div>
         <div class="qr-panel">

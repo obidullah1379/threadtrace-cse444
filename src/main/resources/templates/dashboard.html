@@ -33,10 +33,7 @@
             -webkit-font-smoothing: antialiased;
         }
         h1, h2, h3, .display-font { font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif; }
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         header {
             background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(10px);
@@ -47,10 +44,7 @@
             max-width: 1440px; margin: 0 auto; padding: 12px 28px;
             display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
         }
-        .brand {
-            display: flex; align-items: center; gap: 10px;
-            font-weight: 800; font-size: 1.12rem; color: var(--plum); text-decoration: none;
-        }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.12rem; color: var(--plum); text-decoration: none; }
         .logo-mark {
             width: 34px; height: 34px; border-radius: 10px;
             background: linear-gradient(135deg, var(--plum), var(--mauve)); color: #fff;
@@ -67,10 +61,7 @@
             display: inline-flex; align-items: center; gap: 6px;
         }
         .switch-tab:hover { color: var(--plum); background: rgba(82, 33, 87, 0.05); }
-        .switch-tab.active {
-            background: var(--plum); color: #fff;
-            box-shadow: 0 3px 10px rgba(82, 33, 87, 0.28);
-        }
+        .switch-tab.active { background: var(--plum); color: #fff; box-shadow: 0 3px 10px rgba(82, 33, 87, 0.28); }
         .nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
         .btn {
             display: inline-flex; align-items: center; gap: 6px;
@@ -81,15 +72,11 @@
         .btn:hover { background: var(--soft-plum); border-color: var(--mauve); color: var(--plum); transform: translateY(-1px); }
         .btn.primary { background: var(--plum); border-color: var(--plum); color: #fff; }
         .btn.primary:hover { background: var(--mauve); border-color: var(--mauve); color: #fff; box-shadow: 0 6px 16px rgba(82, 33, 87, 0.22); }
-        .btn.active { background: var(--orchid); border-color: var(--orchid); color: #fff; box-shadow: 0 4px 12px rgba(194, 100, 154, 0.32); }
         .btn.danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
         .btn.danger:hover { background: var(--danger); color: #fff; }
 
         /* Real JWT Login Gate Screen */
-        .login-wrap {
-            max-width: 520px; margin: 56px auto; padding: 0 18px;
-            animation: fadeUp 0.45s ease both;
-        }
+        .login-wrap { max-width: 540px; margin: 52px auto; padding: 0 18px; animation: fadeUp 0.45s ease both; }
         .login-card {
             background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
             padding: 36px 34px; box-shadow: 0 18px 42px rgba(82, 33, 87, 0.08);
@@ -99,16 +86,12 @@
             content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
             background: linear-gradient(90deg, var(--plum), var(--mauve), var(--orchid), var(--blush));
         }
-        .login-card h1 { font-size: 1.8rem; color: var(--plum); margin-bottom: 6px; }
+        .login-card h1 { font-size: 1.85rem; color: var(--plum); margin-bottom: 6px; }
         .login-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 22px; }
-        .quick-creds {
-            display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; padding-top: 16px;
-            border-top: 1px dashed var(--border);
-        }
+        .quick-creds { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--border); }
         .cred-chip {
-            font-size: 0.76rem; font-weight: 700; padding: 5px 11px; border-radius: 999px;
-            background: var(--soft-plum); color: var(--plum); border: 1px solid #DFC5DC;
-            cursor: pointer; transition: 0.15s;
+            font-size: 0.76rem; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+            background: var(--soft-plum); color: var(--plum); border: 1px solid #DFC5DC; cursor: pointer; transition: 0.15s;
         }
         .cred-chip:hover { background: var(--plum); color: #fff; }
 
@@ -116,7 +99,6 @@
         @media (max-width: 768px) { main, .header-inner { padding-left: 16px; padding-right: 16px; } }
         .hidden { display: none !important; }
 
-        /* Dynamic Role Workspace Banner */
         .role-banner {
             background: linear-gradient(135deg, var(--surface) 0%, var(--soft-plum) 100%);
             border: 1px solid #DFC5DC; border-left: 5px solid var(--plum);
@@ -126,8 +108,12 @@
         }
         .role-banner h3 { font-size: 1.2rem; color: var(--plum); margin-bottom: 3px; }
         .role-banner p { font-size: 0.85rem; color: var(--ink-2); }
+        .status-pill {
+            font-size: 0.8rem; font-weight: 700; padding: 6px 14px; border-radius: 999px;
+            background: var(--surface); color: var(--plum); border: 1px solid #DFC5DC;
+        }
 
-        .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+        .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
         @media (max-width: 900px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 520px) { .kpi-strip { grid-template-columns: 1fr; } }
         .stat-card {
@@ -137,26 +123,11 @@
             transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
         }
         .stat-card:hover { transform: translateY(-3px); border-color: var(--blush); box-shadow: 0 12px 26px rgba(82, 33, 87, 0.08); }
-        .stat-card::after {
-            content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
-            background: linear-gradient(90deg, var(--plum), var(--orchid), var(--blush));
-        }
+        .stat-card::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--plum), var(--orchid), var(--blush)); }
         .stat-top { display: flex; justify-content: space-between; align-items: center; }
         .stat-label { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
         .stat-value { font-size: 1.7rem; font-weight: 800; color: var(--plum); margin-top: 4px; letter-spacing: -0.02em; }
         .stat-sub { font-size: 0.78rem; color: var(--mauve); font-weight: 600; margin-top: 2px; }
-
-        .role-bar {
-            background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-            padding: 16px 22px; margin-bottom: 22px;
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
-            box-shadow: 0 2px 6px rgba(82, 33, 87, 0.03);
-        }
-        .role-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-        .status-pill {
-            font-size: 0.8rem; font-weight: 700; padding: 6px 14px; border-radius: 999px;
-            background: var(--soft-plum); color: var(--plum); border: 1px solid #DFC5DC;
-        }
 
         .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px; }
         .span-12 { grid-column: span 12; }
@@ -173,21 +144,11 @@
             animation: fadeUp 0.45s ease both;
         }
         .card:hover { transform: translateY(-2px); border-color: var(--blush); box-shadow: 0 14px 30px rgba(82, 33, 87, 0.07); }
-        .card-head {
-            display: flex; justify-content: space-between; align-items: center; gap: 10px;
-            padding-bottom: 12px; border-bottom: 1px solid var(--border);
-        }
+        .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
         .card-title-wrap { display: flex; align-items: center; gap: 10px; }
-        .icon-badge {
-            width: 34px; height: 34px; border-radius: 10px;
-            background: var(--soft-plum); color: var(--plum);
-            display: grid; place-items: center; flex-shrink: 0;
-        }
+        .icon-badge { width: 34px; height: 34px; border-radius: 10px; background: var(--soft-plum); color: var(--plum); display: grid; place-items: center; flex-shrink: 0; }
         .card h2 { font-size: 1.12rem; font-weight: 700; color: var(--plum); }
-        .tag {
-            font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
-            background: var(--soft-blush); color: var(--mauve); border: 1px solid var(--blush);
-        }
+        .tag { font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--soft-blush); color: var(--mauve); border: 1px solid var(--blush); }
 
         .studio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
         @media (max-width: 960px) { .studio-grid { grid-template-columns: 1fr; } }
@@ -195,21 +156,15 @@
         .field:last-child { margin-bottom: 0; }
         .field label { font-size: 0.8rem; font-weight: 700; color: var(--ink-2); display: flex; justify-content: space-between; }
         input[type="text"], input[type="password"], input[type="number"], select, input[type="file"] {
-            width: 100%; padding: 10px 12px; border-radius: 9px;
-            background: var(--bg); color: var(--ink); border: 1px solid var(--border);
-            font-size: 0.88rem; font-weight: 500; transition: border-color 0.15s ease;
+            width: 100%; padding: 10px 12px; border-radius: 9px; background: var(--bg); color: var(--ink);
+            border: 1px solid var(--border); font-size: 0.88rem; font-weight: 500;
         }
         input:focus, select:focus { outline: none; border-color: var(--orchid); background: #fff; }
-        input[type="range"] {
-            -webkit-appearance: none; appearance: none; width: 100%; height: 8px;
-            border-radius: 999px; background: var(--stone); outline: none; cursor: pointer;
-        }
+        input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 999px; background: var(--stone); outline: none; cursor: pointer; }
         input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%;
-            background: var(--plum); border: 3px solid #fff;
-            box-shadow: 0 2px 8px rgba(82, 33, 87, 0.35); cursor: grab; transition: transform 0.15s ease;
+            background: var(--plum); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(82, 33, 87, 0.35); cursor: grab;
         }
-        input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); background: var(--orchid); }
         .blend-preview { height: 12px; border-radius: 999px; overflow: hidden; display: flex; background: var(--stone); margin-top: 4px; }
         .blend-org { background: linear-gradient(90deg, var(--plum), var(--mauve)); transition: width 0.12s ease; }
         .blend-rec { background: linear-gradient(90deg, var(--orchid), var(--blush)); transition: width 0.12s ease; }
@@ -217,26 +172,48 @@
         .loss-ok { color: var(--plum); font-weight: 700; font-size: 0.8rem; }
         .loss-warn { color: var(--danger); font-weight: 700; font-size: 0.8rem; }
 
+        /* Visual Flow Graph & SHA-256 Chain Blocks */
+        .visual-stage { background: var(--bg); border: 1px solid var(--border); border-radius: 13px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+        .flow-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .flow-node {
+            background: var(--surface); border: 1px solid #DFC5DC; border-top: 3px solid var(--plum);
+            border-radius: 11px; padding: 10px 13px; min-width: 155px; font-size: 0.78rem;
+            box-shadow: 0 2px 8px rgba(82, 33, 87, 0.05);
+        }
+        .flow-node strong { display: block; color: var(--plum); font-size: 0.84rem; }
+        .flow-arrow { color: var(--orchid); font-weight: 900; font-size: 1.1rem; }
+        .hash-block {
+            background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--plum);
+            border-radius: 10px; padding: 10px 14px; font-size: 0.78rem;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+        }
+        .hash-mono { font-family: ui-monospace, Consolas, monospace; font-size: 0.73rem; color: var(--mauve); background: var(--soft-plum); padding: 2px 7px; border-radius: 5px; }
+
+        /* 3-Column Audience Comparison Matrix */
+        .matrix-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        @media (max-width: 820px) { .matrix-grid { grid-template-columns: 1fr; } }
+        .matrix-col { background: var(--bg); border: 1px solid var(--border); border-radius: 13px; padding: 15px; }
+        .matrix-col h4 { color: var(--plum); font-size: 0.9rem; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+        .m-row { display: flex; justify-content: space-between; font-size: 0.8rem; padding: 5px 0; border-bottom: 1px dashed var(--border); }
+        .m-row:last-child { border-bottom: none; }
+        .m-yes { color: var(--plum); font-weight: 700; }
+        .m-no { color: var(--danger); font-weight: 700; }
+
+        /* Data Table for Bulk Import */
+        .data-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; background: var(--surface); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+        .data-table th { background: var(--soft-plum); color: var(--plum); text-align: left; padding: 9px 10px; font-weight: 700; }
+        .data-table td { padding: 8px 10px; border-top: 1px solid var(--border); color: var(--ink-2); }
+
         .output {
             background: var(--bg); border: 1px solid var(--border); border-radius: 11px;
             padding: 14px 16px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-            font-size: 0.79rem; color: var(--ink-2); max-height: 310px; overflow: auto; white-space: pre-wrap;
+            font-size: 0.78rem; color: var(--ink-2); max-height: 260px; overflow: auto; white-space: pre-wrap;
         }
-        .passport-row {
-            background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
-            padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-        }
-        .alert-item {
-            background: var(--soft-blush); border: 1px solid var(--blush); border-left: 4px solid var(--mauve);
-            color: var(--ink); padding: 11px 14px; border-radius: 10px; font-size: 0.84rem;
-        }
+        .passport-row { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .alert-item { background: var(--soft-blush); border: 1px solid var(--blush); border-left: 4px solid var(--mauve); color: var(--ink); padding: 11px 14px; border-radius: 10px; font-size: 0.84rem; }
         .alert-item.crit { background: var(--danger-bg); border-color: var(--danger-border); border-left-color: var(--danger); }
         .error-box { background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger); padding: 12px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; }
         .ok-box { background: var(--soft-plum); border: 1px solid #DFC5DC; color: var(--plum); padding: 12px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; }
-        .audit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-        @media (max-width: 700px) { .audit-grid { grid-template-columns: 1fr; } }
-        .audit-tile { background: var(--soft-blush); border: 1px solid var(--blush); border-radius: 12px; padding: 14px; }
-        .audit-tile strong { display: block; color: var(--plum); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
         code { background: var(--soft-plum); padding: 1px 5px; border-radius: 4px; color: var(--plum); font-size: 0.78rem; }
         svg { vertical-align: middle; }
     </style>
@@ -266,27 +243,21 @@
     </div>
 </header>
 
-<!-- REAL JWT LOGIN GATE (shown when signed out) -->
+<!-- STRICT RBAC JWT LOGIN GATE -->
 <section id="loginGate" class="login-wrap">
     <div class="login-card">
         <h1>Sign in to ThreadTrace</h1>
-        <p class="login-sub">Authenticate with Spring Security JWT Bearer Auth. Your workspace dynamically adapts to your assigned supply-chain role (FR8 / QA3).</p>
+        <p class="login-sub">
+            Consumers scan public QR passports without logging in. Supply-chain personnel sign in with separate JWT credentials so each role strictly accesses only its authorized workspace (FR8 / QA3).
+        </p>
         <form onsubmit="handleLoginSubmit(event)">
-            <div class="field">
-                <label>Username</label>
-                <input type="text" id="loginUser" value="admin" required/>
-            </div>
-            <div class="field">
-                <label>Password</label>
-                <input type="password" id="loginPass" value="admin123" required/>
-            </div>
+            <div class="field"><label>Username</label><input type="text" id="loginUser" value="admin" required/></div>
+            <div class="field"><label>Password</label><input type="password" id="loginPass" value="admin123" required/></div>
             <div id="loginError" class="error-box hidden" style="margin-bottom:12px;"></div>
-            <button type="submit" class="btn primary" style="width:100%; justify-content:center; padding:12px; font-size:0.9rem;">
-                Sign In with JWT →
-            </button>
+            <button type="submit" class="btn primary" style="width:100%; justify-content:center; padding:12px; font-size:0.9rem;">Sign In with JWT →</button>
         </form>
         <div class="quick-creds">
-            <span style="width:100%; font-size:0.75rem; color:var(--muted); font-weight:600;">Quick-Fill Demo Credentials (Click to fill):</span>
+            <span style="width:100%; font-size:0.75rem; color:var(--muted); font-weight:600;">CSE 444 Demo Accounts (Click to prefill credentials, then Sign In):</span>
             <button type="button" class="cred-chip" onclick="fillCreds('admin','admin123')">Admin</button>
             <button type="button" class="cred-chip" onclick="fillCreds('factory','factory123')">Factory Ops</button>
             <button type="button" class="cred-chip" onclick="fillCreds('brand_nordic','nordic123')">Brand Nordic</button>
@@ -296,14 +267,17 @@
     </div>
 </section>
 
-<!-- AUTHENTICATED DYNAMIC ROLE WORKSPACE -->
+<!-- AUTHENTICATED STRICT ROLE-SCOPED WORKSPACE -->
 <main id="workspaceMain" class="hidden">
     <section class="role-banner">
         <div>
-            <h3 id="workspaceTitle">Admin Workspace</h3>
-            <p id="workspaceDesc">Full system access across factory creation, mass balance, brand scoping, and compliance audits.</p>
+            <h3 id="workspaceTitle">Workspace</h3>
+            <p id="workspaceDesc">Role-scoped access active. Sign out to log in as a different supply-chain account.</p>
         </div>
-        <span id="roleBadge" class="status-pill">Authenticated</span>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <span id="roleBadge" class="status-pill">Authenticated</span>
+            <button class="btn danger" onclick="signOut()">Sign Out / Switch Account</button>
+        </div>
     </section>
 
     <section class="kpi-strip">
@@ -329,38 +303,24 @@
         </div>
     </section>
 
-    <section class="role-bar">
-        <div>
-            <div style="font-weight:700; font-size:0.94rem; color:var(--plum);">Quick Role Switcher <span style="font-weight:500; color:var(--muted);">— Switch JWT persona to see the entire workspace adapt dynamically</span></div>
-            <div class="role-btns">
-                <button class="btn" data-user="admin" onclick="loginAs('admin','admin123')">Admin</button>
-                <button class="btn" data-user="factory" onclick="loginAs('factory','factory123')">Factory Ops</button>
-                <button class="btn" data-user="brand_nordic" onclick="loginAs('brand_nordic','nordic123')">Brand Nordic</button>
-                <button class="btn" data-user="brand_verde" onclick="loginAs('brand_verde','verde123')">Brand Verde (403 Test)</button>
-                <button class="btn" data-user="auditor" onclick="loginAs('auditor','auditor123')">EU Auditor</button>
-            </div>
-        </div>
-        <button class="btn danger" onclick="signOut()">Lock / Sign Out</button>
-    </section>
-
     <div class="grid">
-        <!-- Auditor-Only Confidential Insights Panel (dynamically shown for AUDITOR/ADMIN) -->
-        <section id="panelAuditor" class="card span-12 hidden">
+        <!-- 3-Column Audience Comparison Matrix (ADMIN & AUDITOR ONLY) -->
+        <section id="panelAudienceMatrix" class="card span-12 hidden">
             <div class="card-head">
                 <div class="card-title-wrap">
                     <span class="icon-badge"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-                    <h2>Confidential Auditor Disclosure (Unredacted FR8 View)</h2>
+                    <h2>3-Column Audience Redaction Matrix (PUBLIC vs BRAND vs AUDITOR)</h2>
                 </div>
-                <span class="tag">AUDITOR ONLY · Hidden from PUBLIC &amp; BRAND</span>
+                <span class="tag">FR8 · QA3 Live Proof</span>
             </div>
-            <div id="auditorTiles" class="audit-grid">Loading confidential audit fields...</div>
+            <div id="audienceMatrix" class="matrix-grid">Loading live audience comparison...</div>
         </section>
 
-        <!-- Studio Panel (dynamically shown ONLY for ADMIN & FACTORY roles!) -->
-        <section id="panelStudio" class="card span-12">
+        <!-- Interactive Blend & Mass-Balance Studio (ADMIN & FACTORY ONLY) -->
+        <section id="panelStudio" class="card span-12 hidden">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="icon-badge"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span>
+                    <span class="icon-badge"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg></span>
                     <h2>Interactive Product Blend &amp; Mass-Balance Studio</h2>
                 </div>
                 <span class="tag">FACTORY &amp; ADMIN · FR2 · FR4 · FR7</span>
@@ -413,24 +373,27 @@
             <div id="passportAudienceOut" class="output">Click "Inspect Role View" above to see the exact JSON projection for your active role.</div>
         </section>
 
-        <!-- Panel 2: Traceability, Integrity & Footprint -->
+        <!-- Panel 2: Visual Lineage Flow Graph, SHA-256 Chain Cards & Footprint -->
         <section id="panelTrace" class="card span-6">
             <div class="card-head">
                 <div class="card-title-wrap">
                     <span class="icon-badge"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span>
-                    <h2>Lineage Tracer, SHA-256 Verifier &amp; Footprint</h2>
+                    <h2>Visual Lineage Graph, SHA-256 Chain &amp; Footprint</h2>
                 </div>
                 <span class="tag">FR2 · FR3 · FR6 · FR10</span>
             </div>
             <select id="lotSelect"></select>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button class="btn primary" onclick="runTrace('backward')">&#8592; Backward Trace</button>
-                <button class="btn" onclick="runTrace('forward')">Forward Trace &#8594;</button>
-                <button class="btn" onclick="runVerify()">&#10003; Verify SHA-256</button>
+                <button class="btn primary" onclick="runTrace('backward')">&#8592; Backward Graph</button>
+                <button class="btn" onclick="runTrace('forward')">Forward Graph &#8594;</button>
+                <button class="btn" onclick="runVerify()">&#10003; SHA-256 Chain</button>
                 <button class="btn" onclick="runFootprint('BY_MASS')">Footprint (Mass)</button>
-                <button class="btn" onclick="runFootprint('BY_PIECE_COUNT')">Footprint (Pieces)</button>
+                <button class="btn" onclick="toggleRawJson()">Raw JSON</button>
             </div>
-            <div id="traceOut" class="output">Select a lot above to run Recursive CTE Backward/Forward Trace, SHA-256 Integrity Check, or Footprint Roll-up.</div>
+            <div id="visualTraceStage" class="visual-stage">
+                <span style="font-size:0.84rem; color:var(--muted);">Select a lot and click <strong>Backward Graph</strong>, <strong>Forward Graph</strong>, or <strong>SHA-256 Chain</strong> to render a live visual diagram.</span>
+            </div>
+            <div id="traceOut" class="output hidden"></div>
         </section>
 
         <!-- Panel 3: Evidence & Expiry Alerts -->
@@ -449,8 +412,8 @@
             <div id="alertsList" style="display:flex; flex-direction:column; gap:10px;">Loading alerts...</div>
         </section>
 
-        <!-- Panel 4: Bulk CSV/Excel Import (ADMIN & FACTORY ONLY) -->
-        <section id="panelImport" class="card span-5">
+        <!-- Panel 4: Bulk CSV/Excel Import with Sample CSV + Results Table (ADMIN & FACTORY ONLY) -->
+        <section id="panelImport" class="card span-5 hidden">
             <div class="card-head">
                 <div class="card-title-wrap">
                     <span class="icon-badge"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
@@ -458,10 +421,13 @@
                 </div>
                 <span class="tag">FACTORY &amp; ADMIN · FR9</span>
             </div>
-            <p style="font-size:0.84rem; color:var(--muted);">Upload daily factory cutting reports or packing lists (<code>.csv</code> or <code>.xlsx</code>). Rejected rows return row numbers and reasons.</p>
+            <p style="font-size:0.84rem; color:var(--muted);">Upload daily factory cutting reports (<code>.csv</code> / <code>.xlsx</code>). Download the sample CSV below (contains 1 valid + 1 invalid row) to test live validation.</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn" onclick="downloadSampleCsv()">&#8595; Download Sample CSV</button>
+            </div>
             <input type="file" id="importFile" accept=".csv,.xlsx"/>
             <div><button class="btn primary" onclick="uploadImport()">Upload &amp; Validate File</button></div>
-            <div id="importOut" class="output">No file uploaded yet.</div>
+            <div id="importResultVisual"></div>
         </section>
     </div>
 </main>
@@ -474,28 +440,28 @@ let cachedLots = [];
 const ROLE_META = {
     admin: {
         title: 'Administrator Full-Control Workspace',
-        desc: 'Unrestricted access: create custom blends, run bulk factory imports, inspect confidential auditor pricing/worker counts, and verify hash chains.',
-        showStudio: true, showImport: true, showAuditor: true, canScan: true
+        desc: 'Authorized for full platform management: Blend Studio, Bulk Import, 3-Column Audience Matrix, Lineage Graph, and SHA-256 Integrity Audits.',
+        showStudio: true, showImport: true, showMatrix: true, canScan: true
     },
     factory: {
         title: 'Factory Operations Floor Workspace',
-        desc: 'Production write access: blend raw fabric lots with Mass-Balance validation, upload daily CSV/Excel reports, and publish Digital Product Passports.',
-        showStudio: true, showImport: true, showAuditor: false, canScan: true
+        desc: 'Scoped to production floor operations: Blend Studio, Bulk CSV/Excel Import, and Lineage Tracing. Confidential Auditor pricing is restricted.',
+        showStudio: true, showImport: true, showMatrix: false, canScan: true
     },
     brand_nordic: {
         title: 'Brand Nordic Buyer Workspace (Tenant-Scoped)',
-        desc: 'Read-only buyer view scoped strictly to Brand Nordic lots & passports. Supplier codes visible; confidential factory pricing & worker counts redacted.',
-        showStudio: false, showImport: false, showAuditor: false, canScan: false
+        desc: 'Read-only buyer view strictly scoped to Brand Nordic lots & passports. Write tools and confidential factory pricing/worker counts are hidden.',
+        showStudio: false, showImport: false, showMatrix: false, canScan: false
     },
     brand_verde: {
         title: 'Brand Verde Isolation Workspace (Cross-Brand QA3 Demo)',
-        desc: 'Strict tenant isolation: Brand Verde sees 0 Brand Nordic lots/passports and receives HTTP 403 Forbidden if attempting cross-brand access.',
-        showStudio: false, showImport: false, showAuditor: false, canScan: false
+        desc: 'Strict tenant isolation: Brand Verde sees 0 Brand Nordic lots/passports and receives HTTP 403 Forbidden on any cross-brand access attempt.',
+        showStudio: false, showImport: false, showMatrix: false, canScan: false
     },
     auditor: {
         title: 'EU Compliance Auditor Workspace (Full Unredacted Access)',
-        desc: 'Independent audit access: reveals confidential supplier pricing, exact street addresses, worker counts, SHA-256 hash-chain proofs, and expiry alerts.',
-        showStudio: false, showImport: false, showAuditor: true, canScan: true
+        desc: 'Independent audit scope: reveals 3-Column Audience Comparison (confidential pricing, street addresses, worker counts), SHA-256 proofs, and expiry alerts.',
+        showStudio: false, showImport: false, showMatrix: true, canScan: true
     }
 };
 
@@ -512,7 +478,7 @@ async function handleLoginSubmit(e) {
     errEl.classList.add('hidden');
     const ok = await loginAs(u, p);
     if (!ok) {
-        errEl.textContent = 'Invalid credentials. Try one of the demo credential chips below.';
+        errEl.textContent = 'Invalid username or password. Select one of the demo account chips below.';
         errEl.classList.remove('hidden');
     }
 }
@@ -533,32 +499,163 @@ function applyRoleLayout(username) {
     document.getElementById('workspaceDesc').textContent = cfg.desc;
     document.getElementById('panelStudio').classList.toggle('hidden', !cfg.showStudio);
     document.getElementById('panelImport').classList.toggle('hidden', !cfg.showImport);
-    document.getElementById('panelAuditor').classList.toggle('hidden', !cfg.showAuditor);
+    document.getElementById('panelAudienceMatrix').classList.toggle('hidden', !cfg.showMatrix);
     document.getElementById('scanExpiryBtn').classList.toggle('hidden', !cfg.canScan);
 
-    // Adjust alerts card span cleanly when Import card is hidden
     const alertsCard = document.getElementById('panelAlerts');
     alertsCard.classList.toggle('span-12', !cfg.showImport);
     alertsCard.classList.toggle('span-7', cfg.showImport);
-
-    document.querySelectorAll('.role-btns .btn').forEach(b => {
-        b.classList.toggle('active', b.getAttribute('data-user') === username);
-    });
 }
 
-async function loadAuditorDisclosure() {
-    const el = document.getElementById('auditorTiles');
-    const res = await api('/api/v1/passports/DPP-NORDIC-2026-001/view');
-    if (!res.ok || !res.data.auditorDetails) {
-        el.innerHTML = `<div class="error-box">Confidential auditor disclosure unavailable.</div>`;
-        return;
-    }
-    const ad = res.data.auditorDetails;
+async function loadAudienceMatrix() {
+    const el = document.getElementById('audienceMatrix');
+    const [pubRes, audRes] = await Promise.all([
+        fetch('/api/v1/public/passports/DPP-NORDIC-2026-001').then(r => r.json()),
+        api('/api/v1/passports/DPP-NORDIC-2026-001/view')
+    ]);
+    if (!audRes.ok) { el.innerHTML = `<div class="error-box">Matrix unavailable (HTTP ${audRes.status})</div>`; return; }
+    const aud = audRes.data;
+    const ad = aud.auditorDetails || {};
+    const bd = aud.brandDetails || {};
+
     el.innerHTML = `
-        <div class="audit-tile"><strong>Confidential Exact Addresses</strong>${(ad.exactStreetAddresses || []).join('<br/>') || 'N/A'}</div>
-        <div class="audit-tile"><strong>Supplier Unit Pricing (USD)</strong>${(ad.supplierUnitPricesUsd || []).map(p => '$' + p).join(' · ') || 'N/A'}</div>
-        <div class="audit-tile"><strong>Factory Worker Counts &amp; Events</strong>Workers: ${(ad.workerCounts || []).join(', ') || 'N/A'}<br/>Hash-Chained Events Verified: ${ad.totalEventsChecked}</div>
+        <div class="matrix-col">
+            <h4>PUBLIC View (QR Consumer)</h4>
+            <div class="m-row"><span>Fibre &amp; Verified Claims</span><span class="m-yes">&#10003; ${pubRes.verifiedOrganicPct}% / ${pubRes.verifiedRecycledPct}%</span></div>
+            <div class="m-row"><span>Supplier Internal Codes</span><span class="m-no">&#10007; Redacted</span></div>
+            <div class="m-row"><span>Exact Street Addresses</span><span class="m-no">&#10007; Redacted</span></div>
+            <div class="m-row"><span>Supplier Unit Pricing</span><span class="m-no">&#10007; Redacted</span></div>
+            <div class="m-row"><span>Factory Worker Count</span><span class="m-no">&#10007; Redacted</span></div>
+        </div>
+        <div class="matrix-col">
+            <h4>BRAND View (Tenant-Scoped)</h4>
+            <div class="m-row"><span>Fibre &amp; Verified Claims</span><span class="m-yes">&#10003; Own Brand Only</span></div>
+            <div class="m-row"><span>Supplier Internal Codes</span><span class="m-yes">&#10003; ${(bd.supplierCodes || []).slice(0,2).join(', ')}</span></div>
+            <div class="m-row"><span>Exact Street Addresses</span><span class="m-no">&#10007; Redacted</span></div>
+            <div class="m-row"><span>Supplier Unit Pricing</span><span class="m-no">&#10007; Redacted</span></div>
+            <div class="m-row"><span>Other Brand's Lots</span><span class="m-no">&#10007; HTTP 403 Refused</span></div>
+        </div>
+        <div class="matrix-col" style="background:var(--soft-blush); border-color:var(--blush);">
+            <h4>AUDITOR View (Unredacted)</h4>
+            <div class="m-row"><span>Fibre &amp; Verified Claims</span><span class="m-yes">&#10003; Full Access</span></div>
+            <div class="m-row"><span>Supplier Codes</span><span class="m-yes">&#10003; ${(bd.supplierCodes || []).length} Suppliers</span></div>
+            <div class="m-row"><span>Exact Street Addresses</span><span class="m-yes">&#10003; ${(ad.exactStreetAddresses || []).length} Revealed</span></div>
+            <div class="m-row"><span>Supplier Unit Pricing</span><span class="m-yes">&#10003; ${(ad.supplierUnitPricesUsd || []).map(p => '$'+p).join(', ')}</span></div>
+            <div class="m-row"><span>Factory Worker Count</span><span class="m-yes">&#10003; ${(ad.workerCounts || []).join(', ')} Workers</span></div>
+        </div>
     `;
+}
+
+function toggleRawJson() {
+    document.getElementById('traceOut').classList.toggle('hidden');
+}
+
+async function runTrace(dir) {
+    const id = document.getElementById('lotSelect').value; if (!id) return;
+    const res = await api(`/api/v1/lots/${id}/trace/${dir}?maxDepth=10`);
+    document.getElementById('traceOut').textContent = JSON.stringify(res.data, null, 2);
+    const stage = document.getElementById('visualTraceStage');
+    if (!res.ok) { stage.innerHTML = `<div class="error-box">HTTP ${res.status}</div>`; return; }
+
+    const d = res.data;
+    const nodesHtml = (d.lots || []).map((l, idx) => `
+        <div class="flow-node">
+            <strong>${l.lotCode}</strong>
+            <div>${l.materialType}</div>
+            <div style="color:var(--muted);">${l.quantity} ${l.unit} · <span style="color:var(--mauve); font-weight:700;">${l.status}</span></div>
+        </div>
+        ${idx < d.lots.length - 1 ? '<span class="flow-arrow">&#8594;</span>' : ''}
+    `).join('');
+
+    stage.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="color:var(--plum); font-size:0.86rem;">${d.direction} LINEAGE GRAPH · ${d.totalLotsInPath} Lots (${d.maxDepthReached} Levels)</strong>
+            <span class="tag">&#9889; Traced in ${d.elapsedMs} ms (Target &lt; 2000 ms)</span>
+        </div>
+        <div class="flow-chain">${nodesHtml}</div>
+    `;
+}
+
+async function runVerify() {
+    const id = document.getElementById('lotSelect').value; if (!id) return;
+    const [verRes, evRes] = await Promise.all([
+        api(`/api/v1/lots/${id}/verify?includeLineage=true`),
+        api(`/api/v1/lots/${id}/events?size=10`)
+    ]);
+    document.getElementById('traceOut').textContent = JSON.stringify(verRes.data, null, 2);
+    const stage = document.getElementById('visualTraceStage');
+    if (!verRes.ok) { stage.innerHTML = `<div class="error-box">HTTP ${verRes.status}</div>`; return; }
+
+    const v = verRes.data;
+    const events = (evRes.ok && evRes.data.content) ? evRes.data.content : [];
+    const blocksHtml = events.map(ev => `
+        <div class="hash-block">
+            <div><strong>#${ev.sequenceNo} ${ev.eventType}</strong> · ${ev.quantity} ${ev.unit}</div>
+            <div>
+                <span class="hash-mono">prev: ${ev.previousHash.slice(0,10)}…</span>
+                <span style="color:var(--orchid); font-weight:800;"> &#8594; </span>
+                <span class="hash-mono">hash: ${ev.eventHash.slice(0,12)}…</span>
+            </div>
+        </div>
+    `).join('');
+
+    stage.innerHTML = `
+        <div class="${v.intact ? 'ok-box' : 'error-box'}">
+            ${v.intact ? '&#10003; CRYPTOGRAPHIC SHA-256 HASH-CHAIN INTACT' : '&#10007; TAMPERING DETECTED'} — ${v.eventsChecked} Lineage Events Verified
+        </div>
+        ${blocksHtml}
+    `;
+}
+
+async function runFootprint(strategy) {
+    const id = document.getElementById('lotSelect').value; if (!id) return;
+    const res = await api(`/api/v1/lots/${id}/footprint?strategy=${strategy}`);
+    document.getElementById('traceOut').textContent = JSON.stringify(res.data, null, 2);
+    const stage = document.getElementById('visualTraceStage');
+    if (!res.ok) { stage.innerHTML = `<div class="error-box">HTTP ${res.status}</div>`; return; }
+    const f = res.data;
+    stage.innerHTML = `
+        <div class="ok-box">Visitor Footprint Roll-up (${f.allocationStrategy}) across ${f.lotsInLineage} Lots (~${f.estimatedPieces} pieces)</div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; text-align:center;">
+            <div class="flow-node"><strong>${f.waterLitersPerPiece} L</strong><div>Water / Piece</div></div>
+            <div class="flow-node"><strong>${f.energyKwhPerPiece} kWh</strong><div>Energy / Piece</div></div>
+            <div class="flow-node"><strong>${f.co2eKgPerPiece} kg</strong><div>CO2e / Piece</div></div>
+        </div>
+    `;
+}
+
+function downloadSampleCsv() {
+    const uniqueSuffix = Date.now().toString().slice(-4);
+    const csv = [
+        'lotCode,parentLotCode,brandId,styleCode,materialType,processStep,quantity,unit,organicPct,recycledPct',
+        `LOT-IMPORT-${uniqueSuffix},,11111111-1111-1111-1111-111111111111,ST-2026-CSV,ORGANIC_COTTON,RECEIVE,250,KG,100,0`,
+        `LOT-BAD-${uniqueSuffix},,11111111-1111-1111-1111-111111111111,ST-2026-CSV,ORGANIC_COTTON,RECEIVE,-50,KG,100,0`
+    ].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `factory-cutting-sample-${uniqueSuffix}.csv`;
+    a.click();
+}
+
+async function uploadImport() {
+    const input = document.getElementById('importFile');
+    const out = document.getElementById('importResultVisual');
+    if (!input.files || !input.files[0]) { out.innerHTML = `<div class="error-box">Select a .csv or .xlsx file first.</div>`; return; }
+    const fd = new FormData();
+    fd.append('file', input.files[0]);
+    const res = await api('/api/v1/imports/factory-report', { method: 'POST', body: fd });
+    if (!res.ok) { out.innerHTML = `<div class="error-box">HTTP ${res.status}: ${JSON.stringify(res.data)}</div>`; return; }
+
+    const r = res.data;
+    const rejRows = (r.rejections || []).map(x => `<tr><td>Row ${x.rowNumber}</td><td><strong>${x.lotCode || '—'}</strong></td><td style="color:var(--danger);">${x.reason}</td></tr>`).join('');
+    out.innerHTML = `
+        <div class="ok-box" style="margin-bottom:10px;">
+            Processed <strong>${r.filename}</strong>: ${r.importedRows} Imported &#10003; · ${r.rejectedRows} Rejected &#10007; (Total: ${r.totalRows})
+        </div>
+        ${rejRows ? `<table class="data-table"><thead><tr><th>Row</th><th>Lot Code</th><th>Rejection Reason</th></tr></thead><tbody>${rejRows}</tbody></table>` : ''}
+    `;
+    await loadLots();
 }
 
 function syncSliders() {
@@ -567,7 +664,6 @@ function syncSliders() {
     const total = parseFloat(document.getElementById('studioQty').value) || 500;
     const loss = parseInt(document.getElementById('lossSlider').value, 10);
     const outQty = Math.round(total * (100 - loss) / 100);
-
     document.getElementById('orgVal').textContent = org + '%';
     document.getElementById('recVal').textContent = rec + '%';
     document.getElementById('orgKg').textContent = Math.round(total * org / 100) + ' kg';
@@ -575,7 +671,6 @@ function syncSliders() {
     document.getElementById('barOrg').style.width = org + '%';
     document.getElementById('barRec').style.width = rec + '%';
     document.getElementById('lossVal').textContent = loss + '%';
-
     const statusEl = document.getElementById('lossStatus');
     if (loss > 12) {
         statusEl.className = 'loss-warn';
@@ -590,17 +685,14 @@ async function publishCustomProduct() {
     const resBox = document.getElementById('studioResult');
     const orgLot = cachedLots.find(l => l.lotCode === 'LOT-FAB-ORG-001');
     const recLot = cachedLots.find(l => l.lotCode === 'LOT-FAB-REC-002');
-    if (!orgLot || !recLot) {
-        resBox.innerHTML = `<div class="error-box">Sign in as Admin or Factory Ops first to create custom lots.</div>`;
-        return;
-    }
+    if (!orgLot || !recLot) { resBox.innerHTML = `<div class="error-box">Base lots unavailable for this role.</div>`; return; }
+
     const styleCode = document.getElementById('studioStyle').value.trim() || 'ST-CUSTOM';
     const passportCode = document.getElementById('studioPassport').value.trim() || ('DPP-CUSTOM-' + Math.floor(Math.random()*900+100));
     const total = parseFloat(document.getElementById('studioQty').value) || 500;
     const orgPct = parseInt(document.getElementById('blendSlider').value, 10);
     const recPct = 100 - orgPct;
     const lossPct = parseInt(document.getElementById('lossSlider').value, 10);
-
     const orgKg = Math.max(1, Math.round(total * orgPct / 100));
     const recKg = Math.max(1, Math.round(total * recPct / 100));
     const actualInput = (orgPct > 0 ? orgKg : 0) + (recPct > 0 ? recKg : 0);
@@ -612,14 +704,10 @@ async function publishCustomProduct() {
     if (recPct > 0) inputs.push({ parentLotId: recLot.id, quantityUsed: recKg });
 
     resBox.innerHTML = `<div class="ok-box">Executing Mass Balance &amp; publishing passport...</div>`;
-
     const tr = await api('/api/v1/lots/transform', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-            processStep: 'CUT',
-            brandId: '11111111-1111-1111-1111-111111111111',
-            inputs,
+            processStep: 'CUT', brandId: '11111111-1111-1111-1111-111111111111', inputs,
             outputs: [{ lotCode, styleCode, materialType: 'CUSTOM_ORGANIC_RECYCLED_BLEND', unit: 'KG', quantity: outQty, claimedOrganicPct: orgPct, claimedRecycledPct: recPct }],
             violationModeOverride: 'FLAG'
         })
@@ -628,8 +716,7 @@ async function publishCustomProduct() {
 
     const createdLot = tr.data.createdLots[0];
     const pp = await api('/api/v1/passports', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
             passportCode, lotId: createdLot.id, styleCode,
             shipmentRef: 'SHP-EU-CUSTOM-' + Date.now().toString().slice(-4),
@@ -657,12 +744,10 @@ async function api(path, options = {}) {
 
 async function loginAs(username, password) {
     const res = await api('/api/v1/auth/token', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password })
     });
     if (!res.ok) return false;
-
     jwtToken = res.data.accessToken;
     currentUser = res.data;
     sessionStorage.setItem('tt_jwt', jwtToken);
@@ -681,9 +766,7 @@ async function enterWorkspace() {
 
     applyRoleLayout(currentUser.username);
     const tasks = [loadPassports(), loadLots(), loadAlerts()];
-    if ((ROLE_META[currentUser.username] || {}).showAuditor) {
-        tasks.push(loadAuditorDisclosure());
-    }
+    if ((ROLE_META[currentUser.username] || {}).showMatrix) tasks.push(loadAudienceMatrix());
     await Promise.all(tasks);
 }
 
@@ -730,24 +813,6 @@ async function loadLots() {
     sel.innerHTML = items.map(l => `<option value="${l.id}">${l.lotCode} — ${l.materialType} (${l.quantity} ${l.unit}) [${l.status}]</option>`).join('');
 }
 
-async function runTrace(dir) {
-    const id = document.getElementById('lotSelect').value; if (!id) return;
-    const res = await api(`/api/v1/lots/${id}/trace/${dir}?maxDepth=10`);
-    document.getElementById('traceOut').textContent = `HTTP ${res.status} — ${dir.toUpperCase()} TRACE:\n` + JSON.stringify(res.data, null, 2);
-}
-
-async function runVerify() {
-    const id = document.getElementById('lotSelect').value; if (!id) return;
-    const res = await api(`/api/v1/lots/${id}/verify?includeLineage=true`);
-    document.getElementById('traceOut').textContent = `HTTP ${res.status} — SHA-256 HASH-CHAIN INTEGRITY:\n` + JSON.stringify(res.data, null, 2);
-}
-
-async function runFootprint(strategy) {
-    const id = document.getElementById('lotSelect').value; if (!id) return;
-    const res = await api(`/api/v1/lots/${id}/footprint?strategy=${strategy}`);
-    document.getElementById('traceOut').textContent = `HTTP ${res.status} — FOOTPRINT ROLL-UP (${strategy}):\n` + JSON.stringify(res.data, null, 2);
-}
-
 async function loadAlerts() {
     const el = document.getElementById('alertsList');
     const res = await api('/api/v1/evidence/alerts?size=10');
@@ -764,22 +829,9 @@ async function scanExpiry() {
     alert(`Expiry scan complete (HTTP ${res.status}): ${JSON.stringify(res.data)}`);
 }
 
-async function uploadImport() {
-    const input = document.getElementById('importFile');
-    const out = document.getElementById('importOut');
-    if (!input.files || !input.files[0]) { out.textContent = 'Please select a .csv or .xlsx file first.'; return; }
-    const fd = new FormData();
-    fd.append('file', input.files[0]);
-    const res = await api('/api/v1/imports/factory-report', { method: 'POST', body: fd });
-    out.textContent = `HTTP ${res.status}:\n` + JSON.stringify(res.data, null, 2);
-    await loadLots();
-}
-
 window.addEventListener('DOMContentLoaded', () => {
     syncSliders();
-    if (jwtToken && currentUser) {
-        enterWorkspace();
-    }
+    if (jwtToken && currentUser) enterWorkspace();
 });
 </script>
 </body>
