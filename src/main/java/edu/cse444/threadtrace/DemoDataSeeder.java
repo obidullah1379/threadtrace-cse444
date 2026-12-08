@@ -148,7 +148,7 @@ public class DemoDataSeeder implements CommandLineRunner {
                 "60% Certified Organic Cotton, 40% Certified Recycled Polyester",
                 "Machine wash cold 30C inside-out. Do not bleach. Free seam repair at Nordic Wear stores.",
                 "Return to any EU textile take-back bin. Separable cotton/poly blend certified for fibre-to-fibre recycling.",
-                Map.of("season", "AW2026", "euEsprReady", true, "repairabilityIndex", "8.9/10")
+                Map.of("productCategory", "Hoodie", "season", "AW2026", "euEsprReady", true, "repairabilityIndex", "8.9/10")
         ));
 
         log.info("Demo seed complete! Open http://localhost:8080/passports/DPP-NORDIC-2026-001");

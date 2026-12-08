@@ -460,8 +460,20 @@
             </div>
             <div class="studio-grid">
                 <div class="slider-box">
+                    <div class="field">
+                        <label>Product Category</label>
+                        <select id="studioCategory">
+                            <option value="T-Shirt">T-Shirt</option>
+                            <option value="Hoodie">Hoodie</option>
+                            <option value="Denim Jacket">Denim Jacket</option>
+                            <option value="Polo Shirt">Polo Shirt</option>
+                            <option value="Knit Sweater">Knit Sweater</option>
+                            <option value="Trousers / Chinos">Trousers / Chinos</option>
+                            <option value="Outerwear Coat">Outerwear Coat</option>
+                        </select>
+                    </div>
                     <div class="field"><label>Style Code</label><input type="text" id="studioStyle" value="ST-2026-ECO-TEE"/></div>
-                    <div class="field"><label>Passport Code</label><input type="text" id="studioPassport" value="DPP-CUSTOM-2026-002"/></div>
+                    <div class="field"><label>Passport Code</label><input type="text" id="studioPassport" value="DPP-CUSTOM-2026-003"/></div>
                     <div class="field"><label>Total Input Batch (kg)</label><input type="number" id="studioQty" value="500" min="50" max="5000"/></div>
                 </div>
                 <div class="slider-box">
@@ -482,8 +494,16 @@
                 </div>
                 <div class="slider-box" style="justify-content:space-between; height:100%;">
                     <div>
-                        <div style="font-size:0.86rem; font-weight:700; color:var(--plum); margin-bottom:6px;">Live Backend Execution</div>
-                        <p style="font-size:0.8rem; color:var(--muted);">Adjust sliders to customize blend ratio &amp; cutting loss, then publish a real hash-chained lot &amp; live QR Passport.</p>
+                        <div style="font-size:0.86rem; font-weight:700; color:var(--plum); margin-bottom:6px;">Sample Photo &amp; Live Publish</div>
+                        <div class="field" style="margin-bottom:10px;">
+                            <label>Product Sample Image (.jpg / .png / .webp)</label>
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <img id="studioImgPreview" src="/images/garment-preview.jpg" alt="Sample preview"
+                                     style="width:50px; height:50px; border-radius:10px; object-fit:cover; border:1px solid var(--border); flex-shrink:0;"/>
+                                <input type="file" id="studioImageFile" accept="image/jpeg,image/png,image/webp" onchange="previewStudioImage(this)" style="padding:7px 9px; font-size:0.78rem;"/>
+                            </div>
+                        </div>
+                        <p style="font-size:0.78rem; color:var(--muted);">Upload a custom sample photo (optional) and publish a hash-chained lot &amp; live QR Passport.</p>
                     </div>
                     <div style="display:flex; flex-direction:column; gap:8px;">
                         <button class="btn primary" style="justify-content:center; padding:11px;" onclick="publishCustomProduct()">+ Create Lot &amp; Publish Live Passport</button>
@@ -898,12 +918,24 @@ function syncSliders() {
     }
 }
 
+function previewStudioImage(input) {
+    const img = document.getElementById('studioImgPreview');
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => { img.src = e.target.result; };
+        reader.readAsDataURL(input.files[0]);
+    } else {
+        img.src = '/images/garment-preview.jpg';
+    }
+}
+
 async function publishCustomProduct() {
     const resBox = document.getElementById('studioResult');
     const orgLot = cachedLots.find(l => l.lotCode === 'LOT-FAB-ORG-001');
     const recLot = cachedLots.find(l => l.lotCode === 'LOT-FAB-REC-002');
     if (!orgLot || !recLot) { resBox.innerHTML = `<div class="error-box">Base lots unavailable for this role.</div>`; return; }
 
+    const category = document.getElementById('studioCategory').value || 'Hoodie';
     const styleCode = document.getElementById('studioStyle').value.trim() || 'ST-CUSTOM';
     const passportCode = document.getElementById('studioPassport').value.trim() || ('DPP-CUSTOM-' + Math.floor(Math.random()*900+100));
     const total = parseFloat(document.getElementById('studioQty').value) || 500;
@@ -916,6 +948,20 @@ async function publishCustomProduct() {
     const outQty = Math.max(1, Math.round(actualInput * (100 - lossPct) / 100));
     const lotCode = 'LOT-CUSTOM-' + Date.now().toString().slice(-5);
 
+    let uploadedImageUrl = null;
+    const fileInput = document.getElementById('studioImageFile');
+    if (fileInput && fileInput.files && fileInput.files[0]) {
+        resBox.innerHTML = `<div class="ok-box">Uploading sample product photo...</div>`;
+        const fd = new FormData();
+        fd.append('file', fileInput.files[0]);
+        const upRes = await api('/api/v1/passports/media', { method: 'POST', body: fd });
+        if (!upRes.ok) {
+            resBox.innerHTML = `<div class="error-box">Image upload failed (HTTP ${upRes.status}): ${JSON.stringify(upRes.data)}</div>`;
+            return;
+        }
+        uploadedImageUrl = upRes.data.imageUrl;
+    }
+
     const inputs = [];
     if (orgPct > 0) inputs.push({ parentLotId: orgLot.id, quantityUsed: orgKg });
     if (recPct > 0) inputs.push({ parentLotId: recLot.id, quantityUsed: recKg });
@@ -925,27 +971,36 @@ async function publishCustomProduct() {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
             processStep: 'CUT', brandId: '11111111-1111-1111-1111-111111111111', inputs,
-            outputs: [{ lotCode, styleCode, materialType: 'CUSTOM_ORGANIC_RECYCLED_BLEND', unit: 'KG', quantity: outQty, claimedOrganicPct: orgPct, claimedRecycledPct: recPct }],
+            outputs: [{ lotCode, styleCode, materialType: category.toUpperCase().replace(/[^A-Z0-9]+/g, '_') + '_BLEND', unit: 'KG', quantity: outQty, claimedOrganicPct: orgPct, claimedRecycledPct: recPct }],
             violationModeOverride: 'FLAG'
         })
     });
     if (!tr.ok) { resBox.innerHTML = `<div class="error-box">HTTP ${tr.status}: ${JSON.stringify(tr.data)}</div>`; return; }
 
     const createdLot = tr.data.createdLots[0];
+    const attrs = {
+        productCategory: category,
+        customBlendCreated: true,
+        cuttingLossPercent: lossPct + '%',
+        massBalanceFlagged: tr.data.flagged
+    };
+    if (uploadedImageUrl) attrs.productImageUrl = uploadedImageUrl;
+
     const pp = await api('/api/v1/passports', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
             passportCode, lotId: createdLot.id, styleCode,
             shipmentRef: 'SHP-EU-CUSTOM-' + Date.now().toString().slice(-4),
             fibreComposition: `${orgPct}% Certified Organic Cotton, ${recPct}% Certified Recycled Polyester`,
-            additionalAttributes: { customBlendCreated: true, cuttingLossPercent: lossPct + '%', massBalanceFlagged: tr.data.flagged }
+            additionalAttributes: attrs
         })
     });
     if (!pp.ok) { resBox.innerHTML = `<div class="error-box">HTTP ${pp.status}: ${JSON.stringify(pp.data)}</div>`; return; }
 
     await Promise.all([loadPassports(), loadLots()]);
+    if (fileInput) { fileInput.value = ''; document.getElementById('studioImgPreview').src = '/images/garment-preview.jpg'; }
     const flagMsg = tr.data.flagged ? ` (&#9888; FLAGGED: ${tr.data.flagReason})` : ' (&#10003; Mass Balance Passed)';
-    resBox.innerHTML = `<div class="${tr.data.flagged ? 'error-box' : 'ok-box'}">Published <strong>${passportCode}</strong> v${pp.data.version}${flagMsg}<br/><a href="/passports/${passportCode}" style="color:inherit; text-decoration:underline; font-weight:800;">Open New Live Passport &amp; QR →</a></div>`;
+    resBox.innerHTML = `<div class="${tr.data.flagged ? 'error-box' : 'ok-box'}">Published <strong>${passportCode}</strong> (${category}) v${pp.data.version}${flagMsg}<br/><a href="/passports/${passportCode}" style="color:inherit; text-decoration:underline; font-weight:800;">Open New Live Passport &amp; QR →</a></div>`;
     document.getElementById('studioPassport').value = 'DPP-CUSTOM-2026-' + Math.floor(Math.random()*899 + 100);
 }
 

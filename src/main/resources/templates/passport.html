@@ -291,7 +291,9 @@
 
 <div class="container">
     <section class="hero">
-        <img class="garment-thumb" src="/images/garment-preview.jpg" alt="Garment Preview" loading="lazy"/>
+        <img class="garment-thumb"
+             th:src="${passport.additionalAttributes != null && passport.additionalAttributes['productImageUrl'] != null ? passport.additionalAttributes['productImageUrl'] : '/images/garment-preview.jpg'}"
+             alt="Garment Preview" loading="lazy"/>
         <div style="flex:1; min-width:260px;">
             <div class="eyebrow">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -312,6 +314,8 @@
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                     Redis Edge Cache HIT
                 </span>
+                <span class="pill" th:if="${passport.additionalAttributes != null && passport.additionalAttributes['productCategory'] != null}"
+                      th:text="'Category: ' + ${passport.additionalAttributes['productCategory']}">Category: Hoodie</span>
                 <span class="pill">Audience View: PUBLIC</span>
                 <span class="pill" style="gap:4px; padding:3px 8px;" th:if="${availableVersions != null}">
                     <span style="font-size:0.72rem; color:var(--muted); margin-right:2px;">Versions:</span>
