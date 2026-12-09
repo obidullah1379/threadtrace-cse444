@@ -21,6 +21,10 @@
             --soft-blush: #FBF4F0;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
         body {
             font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Inter, sans-serif;
             background: var(--bg);
@@ -147,6 +151,45 @@
             .container, .header-inner { padding-left: 16px; padding-right: 16px; }
             .hero { padding: 24px 20px; }
             .hero h1 { font-size: 1.7rem; }
+        }
+        @media (max-width: 768px) {
+            .header-inner { padding: 10px 14px; gap: 10px; justify-content: space-between; }
+            .brand { font-size: 1rem; }
+            .logo-img { width: 32px; height: 32px; }
+            .verified-led-pill { font-size: 0.72rem; padding: 5px 10px; }
+            .view-switcher { order: 3; width: 100%; justify-content: space-between; }
+            .switch-tab { flex: 1; justify-content: center; padding: 7px 8px; font-size: 0.74rem; text-align: center; }
+            .switch-tab svg { display: none; }
+            .container { padding: 16px 14px 40px; }
+            .hero { padding: 20px 16px; gap: 16px; flex-direction: column; align-items: stretch; }
+            .hero > div { min-width: 0 !important; width: 100%; }
+            .garment-thumb { width: 88px; height: 88px; }
+            .eyebrow { font-size: 0.68rem; padding: 4px 10px; flex-wrap: wrap; }
+            .hero h1 { font-size: 1.5rem; word-break: break-word; }
+            .hero-meta { gap: 8px 14px; font-size: 0.82rem; }
+            .hero-meta span { word-break: break-word; }
+            .pills { gap: 6px; margin-top: 12px; }
+            .pill { font-size: 0.72rem; padding: 4px 10px; max-width: 100%; }
+            .qr-panel { flex-direction: column; align-items: center; text-align: center; width: 100%; padding: 16px 14px; gap: 12px; }
+            .qr-panel img { width: 150px; height: 150px; }
+            .qr-info { align-items: center; width: 100%; }
+            .qr-info-sub { max-width: 100%; }
+            .qr-btns { width: 100%; justify-content: center; flex-wrap: wrap; }
+            .bento { gap: 14px; margin-top: 14px; }
+            .card { padding: 18px 16px; border-radius: 16px; min-width: 0; }
+            .card-head { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 14px; padding-bottom: 10px; }
+            .card-title-wrap { width: 100%; }
+            .card h2 { font-size: 1.05rem; line-height: 1.3; width: 100%; }
+            .subtitle { white-space: normal; align-self: flex-start; font-size: 0.72rem; }
+            .comp-headline { font-size: 0.92rem; }
+            .bar-grid, .cert-grid, .info-stack { grid-template-columns: 1fr; }
+            .kpi-row { grid-template-columns: 1fr; gap: 10px; }
+            .kpi { display: flex; align-items: center; justify-content: space-between; text-align: left; padding: 13px 15px; gap: 10px; }
+            .kpi-ic { margin-bottom: 0; }
+            .kpi strong { font-size: 1.15rem; }
+            .attr-table td { font-size: 0.82rem; word-break: break-word; padding: 9px 4px; }
+            footer { padding: 18px 14px 28px; flex-direction: column; align-items: flex-start; }
+            footer > div { flex-wrap: wrap; gap: 10px 14px !important; }
         }
 
         .card {
