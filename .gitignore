@@ -8,6 +8,7 @@ target/
 .env
 .env.local
 /storage/
+/report_assets/
 *.log
 
 ### STS / IntelliJ / VS Code ###
