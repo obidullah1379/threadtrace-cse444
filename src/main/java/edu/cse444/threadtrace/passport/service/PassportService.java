@@ -252,6 +252,53 @@ public class PassportService {
         }
     }
 
+    public record PublicCatalogItem(
+            String passportCode,
+            String styleCode,
+            int version,
+            String productCategory,
+            String productImageUrl,
+            BigDecimal verifiedOrganicPct,
+            BigDecimal verifiedRecycledPct
+    ) {}
+
+    public List<PublicCatalogItem> listPublicCatalog(Pageable pageable) {
+        return passportRepository.findByLatestTrue(pageable).getContent().stream()
+                .map(p -> {
+                    String category = inferCategory(p.getStyleCode());
+                    String imageUrl = "/images/garment-preview.jpg";
+                    BigDecimal orgPct = BigDecimal.ZERO;
+                    BigDecimal recPct = BigDecimal.ZERO;
+                    try {
+                        PassportDocument pub = objectMapper.readValue(p.getPublicPayloadJson(), PassportDocument.class);
+                        if (pub.verifiedOrganicPct() != null) orgPct = pub.verifiedOrganicPct();
+                        if (pub.verifiedRecycledPct() != null) recPct = pub.verifiedRecycledPct();
+                        if (pub.additionalAttributes() != null) {
+                            Object cat = pub.additionalAttributes().get("productCategory");
+                            if (cat != null && !cat.toString().isBlank()) category = cat.toString();
+                            Object img = pub.additionalAttributes().get("productImageUrl");
+                            if (img != null && !img.toString().isBlank()) imageUrl = img.toString();
+                        }
+                    } catch (Exception ignored) {
+                        // Fall back to safe defaults
+                    }
+                    return new PublicCatalogItem(p.getPassportCode(), p.getStyleCode(), p.getVersion(),
+                            category, imageUrl, orgPct, recPct);
+                })
+                .toList();
+    }
+
+    private String inferCategory(String styleCode) {
+        if (styleCode == null) return "Apparel";
+        String s = styleCode.toUpperCase();
+        if (s.contains("HOODIE")) return "Hoodie";
+        if (s.contains("TEE") || s.contains("SHIRT")) return "T-Shirt";
+        if (s.contains("DENIM") || s.contains("JACKET")) return "Denim Jacket";
+        if (s.contains("POLO")) return "Polo Shirt";
+        if (s.contains("SWEATER") || s.contains("KNIT")) return "Knit Sweater";
+        return "Apparel";
+    }
+
     public Page<PassportSummaryDto> listPassports(UUID brandIdOrNull, Pageable pageable) {
         Page<DigitalProductPassport> page = (brandIdOrNull != null)
                 ? passportRepository.findByBrandIdAndLatestTrue(brandIdOrNull, pageable)

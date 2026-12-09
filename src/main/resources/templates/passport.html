@@ -93,24 +93,75 @@
 
         .container { max-width: 1440px; margin: 0 auto; padding: 26px 28px 56px; }
 
-        .catalog-bar {
-            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-            margin-bottom: 16px; padding: 11px 16px;
-            background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-            box-shadow: 0 2px 6px rgba(82, 33, 87, 0.03);
+        /* Slide-Over E-Commerce Style Product Passport Directory Drawer */
+        .catalog-trigger {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 7px 14px; border-radius: 999px; font-size: 0.79rem; font-weight: 700;
+            background: var(--soft-plum); color: var(--plum); border: 1px solid #DFC5DC;
+            cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
         }
-        .catalog-label {
-            font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
-            color: var(--muted); margin-right: 4px; white-space: nowrap;
+        .catalog-trigger:hover { background: var(--plum); color: #fff; border-color: var(--plum); transform: translateY(-1px); box-shadow: 0 5px 14px rgba(82, 33, 87, 0.22); }
+        .catalog-count {
+            background: var(--plum); color: #fff; font-size: 0.68rem; font-weight: 800;
+            padding: 1px 7px; border-radius: 999px; transition: all 0.2s ease;
         }
-        .catalog-chip {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
-            text-decoration: none; color: var(--ink-2); background: var(--bg);
-            border: 1px solid var(--border); transition: all 0.18s ease;
+        .catalog-trigger:hover .catalog-count { background: #fff; color: var(--plum); }
+        .drawer-backdrop {
+            position: fixed; inset: 0; background: rgba(36, 20, 39, 0.48);
+            backdrop-filter: blur(4px); z-index: 90; opacity: 0; pointer-events: none;
+            transition: opacity 0.24s ease;
         }
-        .catalog-chip:hover { border-color: var(--mauve); color: var(--plum); background: var(--soft-plum); }
-        .catalog-chip.active { background: var(--plum); color: #fff; border-color: var(--plum); box-shadow: 0 3px 10px rgba(82, 33, 87, 0.24); }
+        .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+        .catalog-drawer {
+            position: fixed; top: 0; right: 0; bottom: 0; width: 430px; max-width: 94vw;
+            background: var(--surface); border-left: 1px solid var(--border);
+            box-shadow: -16px 0 42px rgba(36, 20, 39, 0.18);
+            z-index: 100; display: flex; flex-direction: column;
+            transform: translateX(100%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .catalog-drawer.open { transform: translateX(0); }
+        .drawer-head {
+            padding: 20px 22px 16px; border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+        }
+        .drawer-head h3 { font-family: Georgia, serif; font-size: 1.2rem; color: var(--plum); }
+        .drawer-head p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+        .drawer-close {
+            width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border);
+            background: var(--bg); color: var(--ink-2); font-size: 1.1rem; cursor: pointer;
+            display: grid; place-items: center; flex-shrink: 0;
+        }
+        .drawer-close:hover { background: var(--soft-plum); color: var(--plum); border-color: var(--mauve); }
+        .drawer-controls { padding: 14px 22px; border-bottom: 1px solid var(--border); background: var(--bg); display: flex; flex-direction: column; gap: 10px; }
+        .drawer-search {
+            width: 100%; padding: 9px 13px; border-radius: 10px; border: 1px solid var(--border);
+            background: var(--surface); color: var(--ink); font-size: 0.84rem; outline: none;
+        }
+        .drawer-search:focus { border-color: var(--orchid); }
+        .cat-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+        .cat-tab {
+            padding: 5px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+            border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+            cursor: pointer; transition: all 0.16s ease;
+        }
+        .cat-tab:hover { border-color: var(--mauve); color: var(--plum); }
+        .cat-tab.active { background: var(--plum); color: #fff; border-color: var(--plum); }
+        .drawer-body { padding: 16px 22px 28px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 11px; }
+        .prod-card {
+            display: flex; align-items: center; gap: 13px; padding: 12px;
+            border-radius: 14px; border: 1px solid var(--border); background: var(--bg);
+            text-decoration: none; color: inherit; transition: all 0.2s ease;
+        }
+        .prod-card:hover { transform: translateY(-2px); border-color: var(--orchid); background: var(--surface); box-shadow: 0 8px 20px rgba(82, 33, 87, 0.08); }
+        .prod-card.current { background: var(--soft-plum); border-color: var(--plum); }
+        .prod-card img { width: 64px; height: 64px; border-radius: 11px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; background: #fff; }
+        .prod-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+        .prod-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+        .prod-cat { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--mauve); background: var(--soft-blush); border: 1px solid var(--blush); padding: 1px 8px; border-radius: 999px; }
+        .prod-viewing { font-size: 0.66rem; font-weight: 800; color: #fff; background: var(--plum); padding: 2px 8px; border-radius: 999px; }
+        .prod-style { font-size: 0.92rem; font-weight: 800; color: var(--plum); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .prod-code { font-size: 0.74rem; color: var(--muted); font-family: ui-monospace, Consolas, monospace; }
+        .prod-claims { font-size: 0.72rem; font-weight: 600; color: var(--ink-2); }
         .hero {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -167,24 +218,75 @@
         @media (max-width: 960px) {
             .col-7, .col-5, .col-6 { grid-column: span 12; }
             .container, .header-inner { padding-left: 16px; padding-right: 16px; }
-            .catalog-bar {
-            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-            margin-bottom: 16px; padding: 11px 16px;
-            background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-            box-shadow: 0 2px 6px rgba(82, 33, 87, 0.03);
+            /* Slide-Over E-Commerce Style Product Passport Directory Drawer */
+        .catalog-trigger {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 7px 14px; border-radius: 999px; font-size: 0.79rem; font-weight: 700;
+            background: var(--soft-plum); color: var(--plum); border: 1px solid #DFC5DC;
+            cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
         }
-        .catalog-label {
-            font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
-            color: var(--muted); margin-right: 4px; white-space: nowrap;
+        .catalog-trigger:hover { background: var(--plum); color: #fff; border-color: var(--plum); transform: translateY(-1px); box-shadow: 0 5px 14px rgba(82, 33, 87, 0.22); }
+        .catalog-count {
+            background: var(--plum); color: #fff; font-size: 0.68rem; font-weight: 800;
+            padding: 1px 7px; border-radius: 999px; transition: all 0.2s ease;
         }
-        .catalog-chip {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
-            text-decoration: none; color: var(--ink-2); background: var(--bg);
-            border: 1px solid var(--border); transition: all 0.18s ease;
+        .catalog-trigger:hover .catalog-count { background: #fff; color: var(--plum); }
+        .drawer-backdrop {
+            position: fixed; inset: 0; background: rgba(36, 20, 39, 0.48);
+            backdrop-filter: blur(4px); z-index: 90; opacity: 0; pointer-events: none;
+            transition: opacity 0.24s ease;
         }
-        .catalog-chip:hover { border-color: var(--mauve); color: var(--plum); background: var(--soft-plum); }
-        .catalog-chip.active { background: var(--plum); color: #fff; border-color: var(--plum); box-shadow: 0 3px 10px rgba(82, 33, 87, 0.24); }
+        .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+        .catalog-drawer {
+            position: fixed; top: 0; right: 0; bottom: 0; width: 430px; max-width: 94vw;
+            background: var(--surface); border-left: 1px solid var(--border);
+            box-shadow: -16px 0 42px rgba(36, 20, 39, 0.18);
+            z-index: 100; display: flex; flex-direction: column;
+            transform: translateX(100%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .catalog-drawer.open { transform: translateX(0); }
+        .drawer-head {
+            padding: 20px 22px 16px; border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+        }
+        .drawer-head h3 { font-family: Georgia, serif; font-size: 1.2rem; color: var(--plum); }
+        .drawer-head p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+        .drawer-close {
+            width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border);
+            background: var(--bg); color: var(--ink-2); font-size: 1.1rem; cursor: pointer;
+            display: grid; place-items: center; flex-shrink: 0;
+        }
+        .drawer-close:hover { background: var(--soft-plum); color: var(--plum); border-color: var(--mauve); }
+        .drawer-controls { padding: 14px 22px; border-bottom: 1px solid var(--border); background: var(--bg); display: flex; flex-direction: column; gap: 10px; }
+        .drawer-search {
+            width: 100%; padding: 9px 13px; border-radius: 10px; border: 1px solid var(--border);
+            background: var(--surface); color: var(--ink); font-size: 0.84rem; outline: none;
+        }
+        .drawer-search:focus { border-color: var(--orchid); }
+        .cat-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+        .cat-tab {
+            padding: 5px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+            border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+            cursor: pointer; transition: all 0.16s ease;
+        }
+        .cat-tab:hover { border-color: var(--mauve); color: var(--plum); }
+        .cat-tab.active { background: var(--plum); color: #fff; border-color: var(--plum); }
+        .drawer-body { padding: 16px 22px 28px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 11px; }
+        .prod-card {
+            display: flex; align-items: center; gap: 13px; padding: 12px;
+            border-radius: 14px; border: 1px solid var(--border); background: var(--bg);
+            text-decoration: none; color: inherit; transition: all 0.2s ease;
+        }
+        .prod-card:hover { transform: translateY(-2px); border-color: var(--orchid); background: var(--surface); box-shadow: 0 8px 20px rgba(82, 33, 87, 0.08); }
+        .prod-card.current { background: var(--soft-plum); border-color: var(--plum); }
+        .prod-card img { width: 64px; height: 64px; border-radius: 11px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; background: #fff; }
+        .prod-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+        .prod-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+        .prod-cat { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--mauve); background: var(--soft-blush); border: 1px solid var(--blush); padding: 1px 8px; border-radius: 999px; }
+        .prod-viewing { font-size: 0.66rem; font-weight: 800; color: #fff; background: var(--plum); padding: 2px 8px; border-radius: 999px; }
+        .prod-style { font-size: 0.92rem; font-weight: 800; color: var(--plum); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .prod-code { font-size: 0.74rem; color: var(--muted); font-family: ui-monospace, Consolas, monospace; }
+        .prod-claims { font-size: 0.72rem; font-weight: 600; color: var(--ink-2); }
         .hero { padding: 24px 20px; }
             .hero h1 { font-size: 1.7rem; }
         }
@@ -197,24 +299,75 @@
             .switch-tab { flex: 1; justify-content: center; padding: 7px 8px; font-size: 0.74rem; text-align: center; }
             .switch-tab svg { display: none; }
             .container { padding: 16px 14px 40px; }
-            .catalog-bar {
-            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-            margin-bottom: 16px; padding: 11px 16px;
-            background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-            box-shadow: 0 2px 6px rgba(82, 33, 87, 0.03);
+            /* Slide-Over E-Commerce Style Product Passport Directory Drawer */
+        .catalog-trigger {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 7px 14px; border-radius: 999px; font-size: 0.79rem; font-weight: 700;
+            background: var(--soft-plum); color: var(--plum); border: 1px solid #DFC5DC;
+            cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
         }
-        .catalog-label {
-            font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
-            color: var(--muted); margin-right: 4px; white-space: nowrap;
+        .catalog-trigger:hover { background: var(--plum); color: #fff; border-color: var(--plum); transform: translateY(-1px); box-shadow: 0 5px 14px rgba(82, 33, 87, 0.22); }
+        .catalog-count {
+            background: var(--plum); color: #fff; font-size: 0.68rem; font-weight: 800;
+            padding: 1px 7px; border-radius: 999px; transition: all 0.2s ease;
         }
-        .catalog-chip {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
-            text-decoration: none; color: var(--ink-2); background: var(--bg);
-            border: 1px solid var(--border); transition: all 0.18s ease;
+        .catalog-trigger:hover .catalog-count { background: #fff; color: var(--plum); }
+        .drawer-backdrop {
+            position: fixed; inset: 0; background: rgba(36, 20, 39, 0.48);
+            backdrop-filter: blur(4px); z-index: 90; opacity: 0; pointer-events: none;
+            transition: opacity 0.24s ease;
         }
-        .catalog-chip:hover { border-color: var(--mauve); color: var(--plum); background: var(--soft-plum); }
-        .catalog-chip.active { background: var(--plum); color: #fff; border-color: var(--plum); box-shadow: 0 3px 10px rgba(82, 33, 87, 0.24); }
+        .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+        .catalog-drawer {
+            position: fixed; top: 0; right: 0; bottom: 0; width: 430px; max-width: 94vw;
+            background: var(--surface); border-left: 1px solid var(--border);
+            box-shadow: -16px 0 42px rgba(36, 20, 39, 0.18);
+            z-index: 100; display: flex; flex-direction: column;
+            transform: translateX(100%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .catalog-drawer.open { transform: translateX(0); }
+        .drawer-head {
+            padding: 20px 22px 16px; border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+        }
+        .drawer-head h3 { font-family: Georgia, serif; font-size: 1.2rem; color: var(--plum); }
+        .drawer-head p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+        .drawer-close {
+            width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border);
+            background: var(--bg); color: var(--ink-2); font-size: 1.1rem; cursor: pointer;
+            display: grid; place-items: center; flex-shrink: 0;
+        }
+        .drawer-close:hover { background: var(--soft-plum); color: var(--plum); border-color: var(--mauve); }
+        .drawer-controls { padding: 14px 22px; border-bottom: 1px solid var(--border); background: var(--bg); display: flex; flex-direction: column; gap: 10px; }
+        .drawer-search {
+            width: 100%; padding: 9px 13px; border-radius: 10px; border: 1px solid var(--border);
+            background: var(--surface); color: var(--ink); font-size: 0.84rem; outline: none;
+        }
+        .drawer-search:focus { border-color: var(--orchid); }
+        .cat-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+        .cat-tab {
+            padding: 5px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+            border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+            cursor: pointer; transition: all 0.16s ease;
+        }
+        .cat-tab:hover { border-color: var(--mauve); color: var(--plum); }
+        .cat-tab.active { background: var(--plum); color: #fff; border-color: var(--plum); }
+        .drawer-body { padding: 16px 22px 28px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 11px; }
+        .prod-card {
+            display: flex; align-items: center; gap: 13px; padding: 12px;
+            border-radius: 14px; border: 1px solid var(--border); background: var(--bg);
+            text-decoration: none; color: inherit; transition: all 0.2s ease;
+        }
+        .prod-card:hover { transform: translateY(-2px); border-color: var(--orchid); background: var(--surface); box-shadow: 0 8px 20px rgba(82, 33, 87, 0.08); }
+        .prod-card.current { background: var(--soft-plum); border-color: var(--plum); }
+        .prod-card img { width: 64px; height: 64px; border-radius: 11px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; background: #fff; }
+        .prod-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+        .prod-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+        .prod-cat { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--mauve); background: var(--soft-blush); border: 1px solid var(--blush); padding: 1px 8px; border-radius: 999px; }
+        .prod-viewing { font-size: 0.66rem; font-weight: 800; color: #fff; background: var(--plum); padding: 2px 8px; border-radius: 999px; }
+        .prod-style { font-size: 0.92rem; font-weight: 800; color: var(--plum); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .prod-code { font-size: 0.74rem; color: var(--muted); font-family: ui-monospace, Consolas, monospace; }
+        .prod-claims { font-size: 0.72rem; font-weight: 600; color: var(--ink-2); }
         .hero { padding: 20px 16px; gap: 16px; flex-direction: column; align-items: stretch; }
             .hero > div { min-width: 0 !important; width: 100%; }
             .garment-thumb { width: 88px; height: 88px; }
@@ -378,6 +531,11 @@
             </a>
         </nav>
         <div class="nav-actions">
+            <button type="button" id="openCatalogBtn" class="catalog-trigger" onclick="openCatalogDrawer()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                <span>Products</span>
+                <span id="catalogCountBadge" class="catalog-count">—</span>
+            </button>
             <span class="verified-led-pill" title="Cryptographically verified EU Digital Product Passport">
                 <span class="led-dot"></span>
                 Verified Authentic DPP
@@ -387,7 +545,6 @@
 </header>
 
 <div class="container">
-    <nav id="publicCatalogBar" class="catalog-bar" style="display:none;" aria-label="Browse Published Product Passports"></nav>
     <section class="hero">
         <img class="garment-thumb"
              th:src="${passport.additionalAttributes != null && passport.additionalAttributes['productImageUrl'] != null ? passport.additionalAttributes['productImageUrl'] : '/images/garment-preview.jpg'}"
@@ -574,8 +731,30 @@
     </div>
 </footer>
 
+<!-- Slide-Over Category-Organized Product Passport Directory Drawer -->
+<div id="catalogBackdrop" class="drawer-backdrop" onclick="closeCatalogDrawer()"></div>
+<aside id="catalogDrawer" class="catalog-drawer" aria-label="Product Passport Directory">
+    <div class="drawer-head">
+        <div>
+            <h3>Product Passport Directory</h3>
+            <p>Browse verified garments by category &amp; inspect live DPPs.</p>
+        </div>
+        <button type="button" class="drawer-close" onclick="closeCatalogDrawer()" aria-label="Close directory">&#10005;</button>
+    </div>
+    <div class="drawer-controls">
+        <input type="text" id="catalogSearch" class="drawer-search" placeholder="Search style code, passport ID, or category..." oninput="renderCatalogItems()"/>
+        <div id="catalogCatTabs" class="cat-tabs"></div>
+    </div>
+    <div id="catalogDrawerBody" class="drawer-body">
+        <div style="font-size:0.84rem; color:var(--muted);">Loading published product passports...</div>
+    </div>
+</aside>
+
 <script th:inline="javascript">
 const activePassportCode = /*[[${passport.passportCode}]]*/ 'DPP-NORDIC-2026-001';
+let catalogItems = [];
+let activeCategory = 'All';
+
 function copyLink(btn) {
     navigator.clipboard.writeText(window.location.href).then(() => {
         const old = btn.textContent;
@@ -583,19 +762,85 @@ function copyLink(btn) {
         setTimeout(() => btn.textContent = old, 1500);
     });
 }
-fetch('/api/v1/public/passports')
-    .then(r => r.ok ? r.json() : [])
-    .then(items => {
-        if (!Array.isArray(items) || items.length === 0) return;
-        const bar = document.getElementById('publicCatalogBar');
-        const chips = items.map(p => {
-            const isCurrent = p.passportCode === activePassportCode;
-            return `<a class="catalog-chip ${isCurrent ? 'active' : ''}" href="/passports/${p.passportCode}">${p.styleCode} <span style="opacity:0.75; font-weight:600;">(${p.passportCode})</span></a>`;
-        }).join('');
-        bar.innerHTML = `<span class="catalog-label">Published Passports (${items.length}):</span>${chips}`;
-        bar.style.display = 'flex';
-    })
-    .catch(() => {});
+
+function openCatalogDrawer() {
+    document.getElementById('catalogBackdrop').classList.add('open');
+    document.getElementById('catalogDrawer').classList.add('open');
+    if (catalogItems.length === 0) loadPublicCatalog();
+}
+
+function closeCatalogDrawer() {
+    document.getElementById('catalogBackdrop').classList.remove('open');
+    document.getElementById('catalogDrawer').classList.remove('open');
+}
+
+function selectCategory(cat) {
+    activeCategory = cat;
+    renderCategoryTabs();
+    renderCatalogItems();
+}
+
+function renderCategoryTabs() {
+    const counts = { All: catalogItems.length };
+    catalogItems.forEach(p => {
+        const c = p.productCategory || 'Apparel';
+        counts[c] = (counts[c] || 0) + 1;
+    });
+    const tabsEl = document.getElementById('catalogCatTabs');
+    tabsEl.innerHTML = Object.keys(counts).map(cat =>
+        `<button type="button" class="cat-tab ${activeCategory === cat ? 'active' : ''}" onclick="selectCategory('${cat.replace(/'/g, "\\'")}')">${cat} (${counts[cat]})</button>`
+    ).join('');
+}
+
+function renderCatalogItems() {
+    const body = document.getElementById('catalogDrawerBody');
+    const q = (document.getElementById('catalogSearch').value || '').trim().toLowerCase();
+    const filtered = catalogItems.filter(p => {
+        const catOk = activeCategory === 'All' || (p.productCategory || 'Apparel') === activeCategory;
+        const text = `${p.styleCode} ${p.passportCode} ${p.productCategory}`.toLowerCase();
+        return catOk && (!q || text.includes(q));
+    });
+    if (filtered.length === 0) {
+        body.innerHTML = `<div style="font-size:0.84rem; color:var(--muted); padding:16px 0;">No matching product passports found.</div>`;
+        return;
+    }
+    body.innerHTML = filtered.map(p => {
+        const isCurrent = p.passportCode === activePassportCode;
+        return `
+            <a class="prod-card ${isCurrent ? 'current' : ''}" href="/passports/${p.passportCode}">
+                <img src="${p.productImageUrl || '/images/garment-preview.jpg'}" alt="${p.styleCode}" loading="lazy"/>
+                <div class="prod-meta">
+                    <div class="prod-top">
+                        <span class="prod-cat">${p.productCategory || 'Apparel'}</span>
+                        ${isCurrent ? '<span class="prod-viewing">Viewing</span>' : `<span style="font-size:0.7rem; color:var(--muted); font-weight:700;">v${p.version}</span>`}
+                    </div>
+                    <div class="prod-style">${p.styleCode}</div>
+                    <div class="prod-code">${p.passportCode}</div>
+                    <div class="prod-claims">Organic ${p.verifiedOrganicPct}% · Recycled ${p.verifiedRecycledPct}%</div>
+                </div>
+            </a>`;
+    }).join('');
+}
+
+function loadPublicCatalog() {
+    fetch('/api/v1/public/passports')
+        .then(r => r.ok ? r.json() : [])
+        .then(items => {
+            if (!Array.isArray(items)) return;
+            catalogItems = items;
+            const badge = document.getElementById('catalogCountBadge');
+            if (badge) badge.textContent = items.length;
+            renderCategoryTabs();
+            renderCatalogItems();
+        })
+        .catch(() => {
+            const badge = document.getElementById('catalogCountBadge');
+            if (badge) badge.textContent = '1';
+        });
+}
+
+document.addEventListener('DOMContentLoaded', loadPublicCatalog);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCatalogDrawer(); });
 </script>
 </body>
 </html>
