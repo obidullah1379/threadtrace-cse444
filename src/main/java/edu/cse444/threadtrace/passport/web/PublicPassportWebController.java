@@ -60,7 +60,7 @@ public class PublicPassportWebController {
         model.addAttribute("passport", payload.document());
         model.addAttribute("availableVersions", versions);
         model.addAttribute("servedFromCache", payload.servedFromCache());
-        model.addAttribute("qrUrl", "/passports/" + passportCode + "/qr.png");
+        model.addAttribute("qrUrl", "/passports/" + passportCode + "/qr.png?b=" + Math.abs(properties.passport().publicBaseUrl().hashCode()));
         model.addAttribute("jsonUrl", "/api/v1/public/passports/" + passportCode + (version != null ? "?version=" + version : ""));
         return "passport";
     }
@@ -70,7 +70,8 @@ public class PublicPassportWebController {
         String url = properties.passport().publicBaseUrl() + "/passports/" + passportCode;
         byte[] png = qrCodeService.generatePng(url, 240);
         return ResponseEntity.ok()
-                .cacheControl(CacheControl.maxAge(24, TimeUnit.HOURS).cachePublic())
+                .cacheControl(CacheControl.noStore())
+                .header("X-ThreadTrace-QR-Target", url)
                 .contentType(MediaType.IMAGE_PNG)
                 .body(png);
     }
