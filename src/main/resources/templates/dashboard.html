@@ -531,7 +531,16 @@
                 </div>
                 <span class="tag">FR7 · FR8 · QA3 · QA4</span>
             </div>
+            <div id="passportToolbar" class="hidden" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <input type="text" id="passportSearch" placeholder="Search passport ID, style code, or shipment..." oninput="passportPage=1; renderPassportsPage()" style="flex:1; min-width:180px; padding:8px 12px; font-size:0.82rem;"/>
+                <span id="passportCountLabel" style="font-size:0.76rem; font-weight:700; color:var(--muted); white-space:nowrap;"></span>
+            </div>
             <div id="passportList" style="display:flex; flex-direction:column; gap:10px;">Loading passports...</div>
+            <div id="passportPager" class="hidden" style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:4px; border-top:1px dashed var(--border);">
+                <button type="button" id="ppPrevBtn" class="btn" style="padding:6px 12px; font-size:0.78rem;" onclick="changePassportPage(-1)">&#8592; Prev</button>
+                <span id="ppPageInfo" style="font-size:0.78rem; font-weight:700; color:var(--plum);">Page 1 of 1</span>
+                <button type="button" id="ppNextBtn" class="btn" style="padding:6px 12px; font-size:0.78rem;" onclick="changePassportPage(1)">Next &#8594;</button>
+            </div>
             <div id="passportInspectVisual" class="inspect-card">
                 <span style="color:var(--muted);">Click <strong>Inspect Role View</strong> on any passport above to see its structured audience-scoped projection.</span>
             </div>
@@ -1062,19 +1071,71 @@ async function enterWorkspace() {
     await Promise.all(tasks);
 }
 
+let cachedPassports = [];
+let passportPage = 1;
+const PASSPORTS_PER_PAGE = 3;
+
 async function loadPassports() {
     const el = document.getElementById('passportList');
-    const res = await api('/api/v1/passports?size=20');
-    if (!res.ok) { el.innerHTML = `<div class="error-box">HTTP ${res.status}</div>`; document.getElementById('kpiPassports').textContent = '0'; return; }
+    const toolbar = document.getElementById('passportToolbar');
+    const pager = document.getElementById('passportPager');
+    const res = await api('/api/v1/passports?size=100');
+    if (!res.ok) {
+        el.innerHTML = `<div class="error-box">HTTP ${res.status}</div>`;
+        document.getElementById('kpiPassports').textContent = '0';
+        toolbar.classList.add('hidden');
+        pager.classList.add('hidden');
+        return;
+    }
     const items = res.data.content || [];
+    cachedPassports = items;
+    passportPage = 1;
     document.getElementById('kpiPassports').textContent = res.data.totalElements ?? items.length;
     if (items.length === 0) {
+        toolbar.classList.add('hidden');
+        pager.classList.add('hidden');
         el.innerHTML = `
             <div class="error-box">0 passports visible for ${currentUser.username} — Per-Brand Isolation is active.</div>
             <div style="margin-top:8px;"><button class="btn primary" onclick="inspectPassport('DPP-NORDIC-2026-001')">Test Cross-Brand Access on DPP-NORDIC-2026-001 (Expect 403)</button></div>`;
         return;
     }
-    el.innerHTML = items.map(p => `
+    toolbar.classList.remove('hidden');
+    renderPassportsPage();
+}
+
+function changePassportPage(delta) {
+    passportPage += delta;
+    renderPassportsPage();
+}
+
+function renderPassportsPage() {
+    const el = document.getElementById('passportList');
+    const pager = document.getElementById('passportPager');
+    const q = (document.getElementById('passportSearch')?.value || '').trim().toLowerCase();
+    const filtered = cachedPassports.filter(p => {
+        if (!q) return true;
+        return `${p.passportCode} ${p.styleCode} ${p.shipmentRef}`.toLowerCase().includes(q);
+    });
+    const totalPages = Math.max(1, Math.ceil(filtered.length / PASSPORTS_PER_PAGE));
+    if (passportPage < 1) passportPage = 1;
+    if (passportPage > totalPages) passportPage = totalPages;
+
+    const start = (passportPage - 1) * PASSPORTS_PER_PAGE;
+    const slice = filtered.slice(start, start + PASSPORTS_PER_PAGE);
+    const countLabel = document.getElementById('passportCountLabel');
+    if (countLabel) {
+        countLabel.textContent = filtered.length === 0
+            ? '0 matches'
+            : `Showing ${start + 1}–${start + slice.length} of ${filtered.length}`;
+    }
+
+    if (slice.length === 0) {
+        el.innerHTML = `<div style="font-size:0.84rem; color:var(--muted); padding:10px 0;">No passports match "${q}".</div>`;
+        pager.classList.add('hidden');
+        return;
+    }
+
+    el.innerHTML = slice.map(p => `
         <div class="passport-row" data-passport-row="${p.passportCode}">
             <div style="display:flex; align-items:center; gap:12px;">
                 <img class="qr-mini" src="/passports/${p.passportCode}/qr.png" alt="QR ${p.passportCode}" title="Click to enlarge QR" onclick="openQrModal('${p.passportCode}')"/>
@@ -1089,6 +1150,15 @@ async function loadPassports() {
                 <button class="btn" data-inspect-btn="${p.passportCode}" onclick="inspectPassport('${p.passportCode}')">Inspect Role View</button>
             </div>
         </div>`).join('');
+
+    if (filtered.length > PASSPORTS_PER_PAGE) {
+        pager.classList.remove('hidden');
+        document.getElementById('ppPageInfo').textContent = `Page ${passportPage} of ${totalPages}`;
+        document.getElementById('ppPrevBtn').disabled = passportPage <= 1;
+        document.getElementById('ppNextBtn').disabled = passportPage >= totalPages;
+    } else {
+        pager.classList.add('hidden');
+    }
 }
 
 function openQrModal(code) {
