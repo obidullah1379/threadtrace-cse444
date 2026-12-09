@@ -373,7 +373,17 @@
         </p>
         <form onsubmit="handleLoginSubmit(event)">
             <div class="field"><label>Username</label><input type="text" id="loginUser" value="admin" required/></div>
-            <div class="field"><label>Password</label><input type="password" id="loginPass" value="admin123" required/></div>
+            <div class="field">
+                <label>Password</label>
+                <div style="position:relative; display:flex; align-items:center;">
+                    <input type="password" id="loginPass" value="admin123" required style="padding-right:42px;"/>
+                    <button type="button" id="togglePassBtn" onclick="togglePasswordVisibility()" aria-label="Show or hide password"
+                            style="position:absolute; right:8px; background:none; border:none; cursor:pointer; color:var(--muted); padding:4px; display:grid; place-items:center;">
+                        <svg id="eyeIconShow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <svg id="eyeIconHide" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                    </button>
+                </div>
+            </div>
             <div id="loginError" class="error-box hidden" style="margin-bottom:12px;"></div>
             <button type="submit" class="btn primary" style="width:100%; justify-content:center; padding:12px; font-size:0.9rem;">Sign In with JWT →</button>
         </form>
@@ -686,6 +696,14 @@ const ROLE_META = {
         showStudio: false, showImport: false, showMatrix: true, canScan: true
     }
 };
+
+function togglePasswordVisibility() {
+    const inp = document.getElementById('loginPass');
+    const isHidden = inp.type === 'password';
+    inp.type = isHidden ? 'text' : 'password';
+    document.getElementById('eyeIconShow').classList.toggle('hidden', isHidden);
+    document.getElementById('eyeIconHide').classList.toggle('hidden', !isHidden);
+}
 
 function fillCreds(u, p) {
     document.getElementById('loginUser').value = u;

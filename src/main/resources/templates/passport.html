@@ -93,6 +93,24 @@
 
         .container { max-width: 1440px; margin: 0 auto; padding: 26px 28px 56px; }
 
+        .catalog-bar {
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+            margin-bottom: 16px; padding: 11px 16px;
+            background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+            box-shadow: 0 2px 6px rgba(82, 33, 87, 0.03);
+        }
+        .catalog-label {
+            font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+            color: var(--muted); margin-right: 4px; white-space: nowrap;
+        }
+        .catalog-chip {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+            text-decoration: none; color: var(--ink-2); background: var(--bg);
+            border: 1px solid var(--border); transition: all 0.18s ease;
+        }
+        .catalog-chip:hover { border-color: var(--mauve); color: var(--plum); background: var(--soft-plum); }
+        .catalog-chip.active { background: var(--plum); color: #fff; border-color: var(--plum); box-shadow: 0 3px 10px rgba(82, 33, 87, 0.24); }
         .hero {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -149,7 +167,25 @@
         @media (max-width: 960px) {
             .col-7, .col-5, .col-6 { grid-column: span 12; }
             .container, .header-inner { padding-left: 16px; padding-right: 16px; }
-            .hero { padding: 24px 20px; }
+            .catalog-bar {
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+            margin-bottom: 16px; padding: 11px 16px;
+            background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+            box-shadow: 0 2px 6px rgba(82, 33, 87, 0.03);
+        }
+        .catalog-label {
+            font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+            color: var(--muted); margin-right: 4px; white-space: nowrap;
+        }
+        .catalog-chip {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+            text-decoration: none; color: var(--ink-2); background: var(--bg);
+            border: 1px solid var(--border); transition: all 0.18s ease;
+        }
+        .catalog-chip:hover { border-color: var(--mauve); color: var(--plum); background: var(--soft-plum); }
+        .catalog-chip.active { background: var(--plum); color: #fff; border-color: var(--plum); box-shadow: 0 3px 10px rgba(82, 33, 87, 0.24); }
+        .hero { padding: 24px 20px; }
             .hero h1 { font-size: 1.7rem; }
         }
         @media (max-width: 768px) {
@@ -161,7 +197,25 @@
             .switch-tab { flex: 1; justify-content: center; padding: 7px 8px; font-size: 0.74rem; text-align: center; }
             .switch-tab svg { display: none; }
             .container { padding: 16px 14px 40px; }
-            .hero { padding: 20px 16px; gap: 16px; flex-direction: column; align-items: stretch; }
+            .catalog-bar {
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+            margin-bottom: 16px; padding: 11px 16px;
+            background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+            box-shadow: 0 2px 6px rgba(82, 33, 87, 0.03);
+        }
+        .catalog-label {
+            font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+            color: var(--muted); margin-right: 4px; white-space: nowrap;
+        }
+        .catalog-chip {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+            text-decoration: none; color: var(--ink-2); background: var(--bg);
+            border: 1px solid var(--border); transition: all 0.18s ease;
+        }
+        .catalog-chip:hover { border-color: var(--mauve); color: var(--plum); background: var(--soft-plum); }
+        .catalog-chip.active { background: var(--plum); color: #fff; border-color: var(--plum); box-shadow: 0 3px 10px rgba(82, 33, 87, 0.24); }
+        .hero { padding: 20px 16px; gap: 16px; flex-direction: column; align-items: stretch; }
             .hero > div { min-width: 0 !important; width: 100%; }
             .garment-thumb { width: 88px; height: 88px; }
             .eyebrow { font-size: 0.68rem; padding: 4px 10px; flex-wrap: wrap; }
@@ -333,6 +387,7 @@
 </header>
 
 <div class="container">
+    <nav id="publicCatalogBar" class="catalog-bar" style="display:none;" aria-label="Browse Published Product Passports"></nav>
     <section class="hero">
         <img class="garment-thumb"
              th:src="${passport.additionalAttributes != null && passport.additionalAttributes['productImageUrl'] != null ? passport.additionalAttributes['productImageUrl'] : '/images/garment-preview.jpg'}"
@@ -519,7 +574,8 @@
     </div>
 </footer>
 
-<script>
+<script th:inline="javascript">
+const activePassportCode = /*[[${passport.passportCode}]]*/ 'DPP-NORDIC-2026-001';
 function copyLink(btn) {
     navigator.clipboard.writeText(window.location.href).then(() => {
         const old = btn.textContent;
@@ -527,6 +583,19 @@ function copyLink(btn) {
         setTimeout(() => btn.textContent = old, 1500);
     });
 }
+fetch('/api/v1/public/passports')
+    .then(r => r.ok ? r.json() : [])
+    .then(items => {
+        if (!Array.isArray(items) || items.length === 0) return;
+        const bar = document.getElementById('publicCatalogBar');
+        const chips = items.map(p => {
+            const isCurrent = p.passportCode === activePassportCode;
+            return `<a class="catalog-chip ${isCurrent ? 'active' : ''}" href="/passports/${p.passportCode}">${p.styleCode} <span style="opacity:0.75; font-weight:600;">(${p.passportCode})</span></a>`;
+        }).join('');
+        bar.innerHTML = `<span class="catalog-label">Published Passports (${items.length}):</span>${chips}`;
+        bar.style.display = 'flex';
+    })
+    .catch(() => {});
 </script>
 </body>
 </html>

@@ -80,6 +80,16 @@ public class PassportApiController {
                 .body(payload.document());
     }
 
+    public record PublicCatalogItem(String passportCode, String styleCode, int version) {}
+
+    @GetMapping("/api/v1/public/passports")
+    @Operation(summary = "List publicly browsable Digital Product Passports (strictly non-confidential catalog summary)")
+    public List<PublicCatalogItem> listPublicCatalog(@PageableDefault(size = 20) Pageable pageable) {
+        return passportService.listPassports(null, pageable).getContent().stream()
+                .map(p -> new PublicCatalogItem(p.passportCode(), p.styleCode(), p.version()))
+                .toList();
+    }
+
     @GetMapping("/api/v1/public/passports/{passportCode}")
     @Operation(summary = "Public cached Digital Product Passport JSON (zero confidential fields; DB-down resilient via Redis)")
     public ResponseEntity<PassportDocument> getPublicJson(
