@@ -541,10 +541,6 @@
                 <span id="ppPageInfo" style="font-size:0.78rem; font-weight:700; color:var(--plum);">Page 1 of 1</span>
                 <button type="button" id="ppNextBtn" class="btn" style="padding:6px 12px; font-size:0.78rem;" onclick="changePassportPage(1)">Next &#8594;</button>
             </div>
-            <div id="passportInspectVisual" class="inspect-card">
-                <span style="color:var(--muted);">Click <strong>Inspect Role View</strong> on any passport above to see its structured audience-scoped projection.</span>
-            </div>
-            <div id="passportAudienceOut" class="output hidden"></div>
         </section>
 
         <!-- Panel 2: Visual Lineage Flow Graph, SHA-256 Chain Cards & Footprint -->
@@ -643,6 +639,22 @@
         <div style="display:flex; gap:8px; justify-content:center;">
             <a id="qrModalDownload" class="btn primary" href="#" download>Download PNG</a>
             <button type="button" class="btn" onclick="closeQrModal()">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Role Projection Inspect Modal (FR8 / QA3) -->
+<div id="inspectModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeInspectModal()">
+    <div class="health-modal-card" style="max-width:620px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px;">
+            <h3 id="inspectModalTitle" style="color:var(--plum); font-size:1.15rem;">Audience Role Projection</h3>
+            <button type="button" class="btn" style="padding:4px 10px;" onclick="closeInspectModal()">&#10005;</button>
+        </div>
+        <div id="passportInspectVisual"></div>
+        <div id="passportAudienceOut" class="output hidden" style="margin-top:12px;"></div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px; padding-top:10px; border-top:1px solid var(--border);">
+            <button type="button" class="btn" onclick="document.getElementById('passportAudienceOut').classList.toggle('hidden')">Toggle Raw JSON</button>
+            <button type="button" class="btn primary" onclick="closeInspectModal()">Close</button>
         </div>
     </div>
 </div>
@@ -1174,6 +1186,10 @@ function closeQrModal() {
     document.getElementById('qrModal').classList.add('hidden');
 }
 
+function closeInspectModal() {
+    document.getElementById('inspectModal').classList.add('hidden');
+}
+
 async function inspectPassport(code) {
     document.querySelectorAll('[data-passport-row]').forEach(r => {
         r.classList.toggle('selected-row', r.getAttribute('data-passport-row') === code);
@@ -1183,6 +1199,12 @@ async function inspectPassport(code) {
     });
     const visual = document.getElementById('passportInspectVisual');
     const out = document.getElementById('passportAudienceOut');
+    const titleEl = document.getElementById('inspectModalTitle');
+    titleEl.textContent = `${code} — Role Projection (${currentUser.username})`;
+    visual.innerHTML = `<div style="font-size:0.84rem; color:var(--muted); padding:10px 0;">Loading audience-scoped passport projection...</div>`;
+    out.classList.add('hidden');
+    document.getElementById('inspectModal').classList.remove('hidden');
+
     const res = await api(`/api/v1/passports/${code}/view`);
     out.textContent = `HTTP ${res.status} (${currentUser.username}):\n` + JSON.stringify(res.data, null, 2);
 
@@ -1204,11 +1226,7 @@ async function inspectPassport(code) {
 
     visual.innerHTML = `
         <div class="kv-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-                <strong style="color:var(--plum); font-size:0.9rem;">${d.passportCode} — Role Projection (${currentUser.username})</strong>
-                <button type="button" class="btn" style="padding:5px 10px; font-size:0.74rem;" onclick="document.getElementById('passportAudienceOut').classList.toggle('hidden')">Toggle Raw JSON</button>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">${pills}</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">${pills}</div>
             <div class="kv-grid">
                 <div class="kv-item"><span>Style / Shipment</span><strong>${d.styleCode} · ${d.shipmentRef}</strong></div>
                 <div class="kv-item"><span>Fibre Composition</span><strong>${d.fibreComposition || '—'}</strong></div>
